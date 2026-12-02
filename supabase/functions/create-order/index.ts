@@ -29,7 +29,7 @@ Deno.serve(async (req: Request) => {
     const {
       customer_name, phone, address, district, note,
       items, subtotal, delivery_charge, total,
-      payment_method, trx_id, screenshot_url,
+      payment_method, trx_id,
     } = body ?? {};
 
     // Server-side validation at the boundary
@@ -39,7 +39,7 @@ Deno.serve(async (req: Request) => {
       typeof address !== "string" || !address.trim() ||
       typeof district !== "string" || !district.trim() ||
       !Array.isArray(items) || items.length === 0 ||
-      !["cod", "bkash", "nagad", "rocket"].includes(payment_method)
+      !["cod", "bkash", "nagad"].includes(payment_method)
     ) {
       return json({ error: "Invalid order data" }, 400);
     }
@@ -89,7 +89,6 @@ Deno.serve(async (req: Request) => {
         total: cleanTotal,
         payment_method,
         trx_id: typeof trx_id === "string" ? trx_id.trim().slice(0, 60) : null,
-        screenshot_url: typeof screenshot_url === "string" ? screenshot_url.trim().slice(0, 500) : null,
         status: "pending",
       })
       .select("order_code, created_at")
@@ -98,7 +97,7 @@ Deno.serve(async (req: Request) => {
     if (error) return json({ error: error.message }, 500);
 
     const lines = cleanItems.map((i) => `${i.name} x${i.quantity} = ৳${i.price * i.quantity}`).join("\n");
-    const payLabel = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad", rocket: "Rocket" }[payment_method as "cod"] || payment_method;
+    const payLabel = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad" }[payment_method as "cod"] || payment_method;
     const dhaka = new Date().toLocaleString("en-GB", {
       timeZone: "Asia/Dhaka", hour12: true,
       day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",

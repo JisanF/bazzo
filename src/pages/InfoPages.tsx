@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { Reveal } from '../components/Reveal';
-import { Mail, MapPin, Phone, MessageCircle, Facebook, Send, ChevronDown } from 'lucide-react';
+import { Mail, MapPin, Phone, MessageCircle, Facebook, Send, ChevronDown, Music2 } from 'lucide-react';
 
 export function AboutPage() {
   const { lang } = useStore();
@@ -43,8 +43,8 @@ export function AboutPage() {
           </div>
           <p>
             {lang === 'bn'
-              ? 'ক্যাশ অন ডেলিভারি, বিকাশ, নগদ ও রকেটে পেমেন্ট সুবিধা এবং ২৪-৭২ ঘণ্টায় সারাদেশে ডেলিভারি — বাজ্জো আপনার বিশ্বাসের যোগ্য হতে প্রতিদিন কাজ করে।'
-              : 'With Cash on Delivery, bKash, Nagad and Rocket payment options, and 24-72 hour nationwide delivery, Bazzo works every day to earn your trust.'}
+              ? 'ক্যাশ অন ডেলিভারি, বিকাশ ও নগদে পেমেন্ট সুবিধা এবং ২৪-৭২ ঘণ্টায় সারাদেশে ডেলিভারি — বাজ্জো আপনার বিশ্বাসের যোগ্য হতে প্রতিদিন কাজ করে।'
+              : 'With Cash on Delivery, bKash and Nagad payment options, and 24-72 hour nationwide delivery, Bazzo works every day to earn your trust.'}
           </p>
         </div>
       </Reveal>
@@ -68,9 +68,10 @@ export function ContactPage() {
           {[
             { icon: Phone, title: 'Phone', value: '+8801344224546' },
             { icon: MessageCircle, title: 'WhatsApp', value: '+' + settings.whatsapp_number, href: `https://wa.me/${settings.whatsapp_number}` },
-            { icon: Mail, title: 'Email', value: 'support@bazzo.com', href: 'mailto:support@bazzo.com' },
-            { icon: Facebook, title: 'Facebook', value: 'facebook.com/bazzo.bd', href: settings.facebook_link },
-            { icon: MapPin, title: 'Address', value: 'Khulna, Bangladesh' },
+            { icon: Mail, title: 'Email', value: 'bazzobd@gmail.com', href: 'mailto:bazzobd@gmail.com' },
+            { icon: Facebook, title: 'Facebook', value: '@bazzobd', href: 'https://www.facebook.com/bazzobd' },
+            { icon: Music2, title: 'TikTok', value: '@bazzobd', href: 'https://www.tiktok.com/@bazzobd' },
+            { icon: MapPin, title: 'Address', value: 'Press Club Khulna, Khulna, Bangladesh', href: 'https://www.google.com/maps/search/?api=1&query=Khulna+Press+Club' },
           ].map((c) => (
             <a
               key={c.title}
@@ -110,6 +111,13 @@ export function ContactPage() {
             </div>
           )}
         </form>
+        <iframe
+          title="Press Club Khulna map"
+          src="https://www.google.com/maps?q=Khulna+Press+Club&output=embed"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="mt-8 h-72 w-full rounded-3xl border-0 shadow-sm sm:h-96 md:col-span-2"
+        />
       </div>
     </div>
   );
@@ -125,8 +133,8 @@ const FAQS = [
   {
     q: 'What payment methods do you accept?',
     bnQ: 'কোন কোন পেমেন্ট মেথড আছে?',
-    a: 'Cash on Delivery, plus manual bKash / Nagad / Rocket send money. For mobile payments, send the money and enter the TrxID at checkout.',
-    bnA: 'ক্যাশ অন ডেলিভারি, এবং বিকাশ / নগদ / রকেট সেন্ড মানি। মোবাইল ব্যাংকিংয়ে টাকা পাঠিয়ে চেকআউটে TrxID লিখুন।',
+    a: 'Cash on Delivery, plus manual bKash / Nagad send money. For mobile payments, send the money and enter the TrxID at checkout.',
+    bnA: 'ক্যাশ অন ডেলিভারি, এবং বিকাশ / নগদ সেন্ড মানি। মোবাইল ব্যাংকিংয়ে টাকা পাঠিয়ে চেকআউটে TrxID লিখুন।',
   },
   {
     q: 'Are the products authentic?',
@@ -205,8 +213,8 @@ export function PrivacyPage() {
     {
       t: 'Payment Information',
       bnT: 'পেমেন্ট তথ্য',
-      a: 'We never see or store your bKash/Nagad/Rocket PIN or password. For mobile payments we only store the Transaction ID you provide.',
-      bnA: 'আমরা কখনো আপনার বিকাশ/নগদ/রকেট PIN দেখি বা সংরক্ষণ করি না। শুধু আপনার দেওয়া TrxID সংরক্ষণ করা হয়।',
+      a: 'We never see or store your bKash/Nagad PIN or password. For mobile payments we only store the Transaction ID you provide.',
+      bnA: 'আমরা কখনো আপনার বিকাশ/নগদ PIN দেখি বা সংরক্ষণ করি না। শুধু আপনার দেওয়া TrxID সংরক্ষণ করা হয়।',
     },
     {
       t: 'Cookies & Local Storage',
@@ -217,8 +225,8 @@ export function PrivacyPage() {
     {
       t: 'Contact',
       bnT: 'যোগাযোগ',
-      a: 'For any privacy question, email support@bazzo.com or call +8801344224546.',
-      bnA: 'গোপনীয়তা নিয়ে প্রশ্ন থাকলে support@bazzo.com এ ইমেইল করুন বা +৮৮০১৩৪৪২২৪৫৪৬ এ কল করুন।'
+      a: 'For any privacy question, email bazzobd@gmail.com or call +8801344224546.',
+      bnA: 'গোপনীয়তা নিয়ে প্রশ্ন থাকলে bazzobd@gmail.com এ ইমেইল করুন বা +৮৮০১৩৪৪২২৪৫৪৬ এ কল করুন।'
     },
   ];
 

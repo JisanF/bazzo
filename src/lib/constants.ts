@@ -10,7 +10,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   delivery_inside_khulna: 60,
   delivery_outside_khulna: 120,
   whatsapp_number: '8801344224546',
-  facebook_link: 'https://facebook.com/bazzo.bd',
+  facebook_link: 'https://www.facebook.com/bazzobd',
   logo_url: '/BAZZO.png',
   telegram_chat_id: '',
   telegram_bot_token: '',

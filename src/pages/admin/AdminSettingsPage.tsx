@@ -68,12 +68,10 @@ export function AdminSettingsPage() {
     { key: 'tagline_bn', label: 'Tagline (Bangla)' },
     { key: 'bkash_number', label: 'bKash Number' },
     { key: 'nagad_number', label: 'Nagad Number' },
-    { key: 'rocket_number', label: 'Rocket Number' },
     { key: 'delivery_inside_khulna', label: 'Delivery Charge — Inside Khulna (৳)' },
     { key: 'delivery_outside_khulna', label: 'Delivery Charge — Outside Khulna (৳)' },
     { key: 'whatsapp_number', label: 'WhatsApp Number (8801...)' },
     { key: 'facebook_link', label: 'Facebook Page Link' },
-    { key: 'logo_url', label: 'Logo Image URL (leave empty to use text logo)' },
   ];
 
   return (

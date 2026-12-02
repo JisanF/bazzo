@@ -34,9 +34,8 @@ export interface OrderFormData {
   address: string;
   district: string;
   note: string;
-  payment_method: 'cod' | 'bkash' | 'nagad' | 'rocket';
+  payment_method: 'cod' | 'bkash' | 'nagad';
   trx_id: string;
-  screenshot_url: string;
 }
 
 export interface OrderRecord {

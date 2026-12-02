@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { CATEGORIES } from '../lib/types';
 import { TextLogo } from './Header';
-import { Facebook, MessageCircle, Phone, Mail, MapPin } from 'lucide-react';
+import { Facebook, MessageCircle, Phone, Mail, MapPin, Music2 } from 'lucide-react';
 
 export function Footer() {
   const { tr, cat, settings, lang } = useStore();
@@ -40,6 +40,15 @@ export function Footer() {
               aria-label="WhatsApp"
             >
               <MessageCircle size={18} />
+            </a>
+            <a
+              href="https://www.tiktok.com/@bazzobd"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white"
+              aria-label="TikTok"
+            >
+              <Music2 size={18} />
             </a>
           </div>
         </div>
@@ -88,7 +97,7 @@ export function Footer() {
           <ul className="space-y-3 text-sm text-neutral-600">
             <li className="flex items-start gap-3">
               <MapPin size={16} className="mt-0.5 shrink-0 text-flame-500" />
-              {lang === 'bn' ? 'আপনার ঠিকানা, খুলনা, বাংলাদেশ' : 'Your Address, Khulna, Bangladesh'}
+              {lang === 'bn' ? 'খুলনা প্রেস ক্লাব, খুলনা, বাংলাদেশ' : 'Press Club Khulna, Khulna, Bangladesh'}
             </li>
             <li className="flex items-center gap-3">
               <Phone size={16} className="shrink-0 text-flame-500" />
@@ -96,11 +105,11 @@ export function Footer() {
             </li>
             <li className="flex items-center gap-3">
               <Mail size={16} className="shrink-0 text-flame-500" />
-              support@bazzo.com
+              bazzobd@gmail.com
             </li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-2">
-            {['bKash', 'Nagad', 'Rocket', 'COD'].map((p) => (
+            {['bKash', 'Nagad', 'COD'].map((p) => (
               <span key={p} className="rounded-md bg-white px-3 py-1.5 text-xs font-bold text-flame-700 shadow-sm">
                 {p}
               </span>

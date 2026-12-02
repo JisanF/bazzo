@@ -30,7 +30,6 @@ interface AdminOrder {
   total: number;
   payment_method: string;
   trx_id: string | null;
-  screenshot_url: string | null;
   status: OrderStatus;
   created_at: string;
 }
@@ -134,14 +133,6 @@ export function AdminOrdersPage() {
                   {o.trx_id && (
                     <p className="mt-1 text-sm text-neutral-500" dir="ltr">
                       TrxID: <span className="font-bold text-ink">{o.trx_id}</span>
-                      {o.screenshot_url && (
-                        <>
-                          {' • '}
-                          <a href={o.screenshot_url} target="_blank" rel="noreferrer" className="font-semibold text-flame-600 hover:underline">
-                            View screenshot
-                          </a>
-                        </>
-                      )}
                     </p>
                   )}
                   <div className="mt-3 space-y-0.5 text-sm text-neutral-600">

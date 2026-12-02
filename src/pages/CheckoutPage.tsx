@@ -5,13 +5,12 @@ import { useSettings } from '../hooks/useSettings';
 import { formatTaka } from '../lib/constants';
 import { DISTRICTS } from '../lib/types';
 import { FUNCTIONS_URL } from '../lib/supabase';
-import { Banknote, Smartphone, Upload, CheckCircle2, Loader2, ArrowLeft } from 'lucide-react';
+import { Banknote, Smartphone, CheckCircle2, Loader2, ArrowLeft } from 'lucide-react';
 
 const PAY_METHODS = [
   { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
   { id: 'bkash', label: 'bKash (Send Money)', bn: 'বিকাশ (সেন্ড মানি)' },
   { id: 'nagad', label: 'Nagad (Send Money)', bn: 'নগদ (সেন্ড মানি)' },
-  { id: 'rocket', label: 'Rocket (Send Money)', bn: 'রকেট (সেন্ড মানি)' },
 ] as const;
 
 export function CheckoutPage() {
@@ -22,9 +21,8 @@ export function CheckoutPage() {
   const [form, setForm] = useState({
     customer_name: '', phone: '', address: '', district: 'Khulna', note: '',
   });
-  const [payment, setPayment] = useState<'cod' | 'bkash' | 'nagad' | 'rocket'>('cod');
+  const [payment, setPayment] = useState<'cod' | 'bkash' | 'nagad'>('cod');
   const [trxId, setTrxId] = useState('');
-  const [screenshotUrl, setScreenshotUrl] = useState('');
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
   const [placedCode, setPlacedCode] = useState('');
@@ -58,7 +56,6 @@ export function CheckoutPage() {
           subtotal, delivery_charge: delivery, total,
           payment_method: payment,
           trx_id: isManual ? trxId : null,
-          screenshot_url: screenshotUrl || null,
         }),
       });
       const data = await res.json();
@@ -114,8 +111,7 @@ export function CheckoutPage() {
 
   const payNumber =
     payment === 'bkash' ? settings.bkash_number :
-    payment === 'nagad' ? settings.nagad_number :
-    payment === 'rocket' ? settings.rocket_number : '';
+    payment === 'nagad' ? settings.nagad_number : '';
 
   return (
     <div className="mx-auto max-w-8xl px-4 py-10">
@@ -198,7 +194,7 @@ export function CheckoutPage() {
                       Send Money to <span className="text-flame-600">{payNumber}</span>
                     </p>
                     <p className="mt-1 text-xs leading-relaxed text-neutral-500">
-                      {payment === 'bkash' ? 'bKash' : payment === 'nagad' ? 'Nagad' : 'Rocket'} Personal account.
+                      {payment === 'bkash' ? 'bKash' : 'Nagad'} Personal account.
                       Send <strong>৳{total.toLocaleString()}</strong> using the "Send Money" option, then enter the TrxID below.
                     </p>
                   </div>
@@ -210,21 +206,12 @@ export function CheckoutPage() {
                     Copy Number
                   </button>
                 </div>
-                <div className="mt-4 grid gap-4 sm:grid-cols-2">
+                <div className="mt-4">
                   <Field label="Transaction ID (TrxID)" required>
                     <input
                       value={trxId} onChange={(e) => setTrxId(e.target.value)}
                       placeholder="e.g. 9F7HK2LM" dir="ltr" className="input"
                     />
-                  </Field>
-                  <Field label="Screenshot URL (optional)">
-                    <div className="flex items-center gap-2">
-                      <Upload size={16} className="shrink-0 text-neutral-400" />
-                      <input
-                        value={screenshotUrl} onChange={(e) => setScreenshotUrl(e.target.value)}
-                        placeholder="Paste image link" dir="ltr" className="input"
-                      />
-                    </div>
                   </Field>
                 </div>
               </div>
