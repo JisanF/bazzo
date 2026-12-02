@@ -29,13 +29,13 @@ export interface CartItem {
 }
 
 export interface OrderFormData {
-  customer_name: string;
   phone: string;
   address: string;
   district: string;
   note: string;
   payment_method: 'cod' | 'bkash' | 'nagad';
-  trx_id: string;
+  screenshot_base64?: string | null;
+  screenshot_mime?: string | null;
 }
 
 export interface OrderRecord {

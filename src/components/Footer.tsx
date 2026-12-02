@@ -1,77 +1,70 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { supabase } from '../lib/supabase';
 import { useStore } from '../context/StoreContext';
-import { CATEGORIES } from '../lib/types';
 import { TextLogo } from './Header';
-import { Facebook, MessageCircle, Phone, Mail, MapPin, Music2 } from 'lucide-react';
+import { Facebook, MessageCircle, Phone, Mail, MapPin, Music2, ArrowRight, Loader2 } from 'lucide-react';
 
 export function Footer() {
-  const { tr, cat, settings, lang } = useStore();
+  const { tr, settings, lang } = useStore();
+  const [email, setEmail] = useState('');
+  const [subscribeState, setSubscribeState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+
+  const subscribe = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setSubscribeState('loading');
+    const normalizedEmail = email.trim().toLowerCase();
+    const { error } = await supabase.from('email_subscribers').insert({ email: normalizedEmail });
+    if (!error || error.code === '23505') {
+      setEmail('');
+      setSubscribeState('success');
+    } else {
+      setSubscribeState('error');
+    }
+  };
 
   return (
     <footer className="mt-16 border-t border-orange-100 bg-orange-50/50 text-ink">
-      <div className="mx-auto grid max-w-8xl gap-10 px-4 py-14 md:grid-cols-4">
+      <div className="mx-auto grid max-w-8xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
-          <div className="mb-4">
-            <TextLogo />
-          </div>
+          <div className="mb-4"><TextLogo /></div>
           <p className="text-sm leading-relaxed text-neutral-600">
             {lang === 'bn' ? settings.tagline_bn : settings.tagline_en}
           </p>
           <p className="mt-3 text-sm text-neutral-600">
-            {lang === 'bn'
-              ? 'বাংলাদেশের বিশ্বস্ত অনলাইন শপ। ক্যাশ অন ডেলিভারিতে সারা দেশে ডেলিভারি।'
-              : 'Bangladesh\u2019s trusted online store. Cash on delivery nationwide.'}
+            {lang === 'bn' ? 'বাংলাদেশের বিশ্বস্ত অনলাইন শপ। ক্যাশ অন ডেলিভারিতে সারা দেশে ডেলিভারি।' : 'Bangladesh\u2019s trusted online store. Cash on delivery nationwide.'}
           </p>
           <div className="mt-5 flex gap-3">
-            <a
-              href={settings.facebook_link}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white"
-              aria-label="Facebook"
-            >
-              <Facebook size={18} />
-            </a>
-            <a
-              href={`https://wa.me/${settings.whatsapp_number}`}
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white"
-              aria-label="WhatsApp"
-            >
-              <MessageCircle size={18} />
-            </a>
-            <a
-              href="https://www.tiktok.com/@bazzobd"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white"
-              aria-label="TikTok"
-            >
-              <Music2 size={18} />
-            </a>
+            <a href={settings.facebook_link} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white" aria-label="Facebook"><Facebook size={18} /></a>
+            <a href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white" aria-label="WhatsApp"><MessageCircle size={18} /></a>
+            <a href="https://www.tiktok.com/@bazzobd" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white" aria-label="TikTok"><Music2 size={18} /></a>
+          </div>
+          <div className="mt-8">
+            <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
+            <div className="subscribe-glow rounded-2xl p-px">
+              <form onSubmit={subscribe} className="flex overflow-hidden rounded-[15px] bg-white p-1.5">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(event) => { setEmail(event.target.value); setSubscribeState('idle'); }}
+                  placeholder={lang === 'bn' ? 'আপনার ইমেইল' : 'Your email address'}
+                  className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-neutral-400"
+                  aria-label={lang === 'bn' ? 'ইমেইল ঠিকানা' : 'Email address'}
+                />
+                <button type="submit" disabled={subscribeState === 'loading'} className="flex shrink-0 items-center justify-center rounded-xl bg-gradient-flame px-3 py-2 text-white transition hover:opacity-90 disabled:opacity-60" aria-label="Subscribe">
+                  {subscribeState === 'loading' ? <Loader2 size={17} className="animate-spin" /> : <ArrowRight size={17} />}
+                </button>
+              </form>
+            </div>
+            <p className={`mt-2 text-xs font-semibold ${subscribeState === 'error' ? 'text-red-600' : 'text-mint-600'}`}>
+              {subscribeState === 'success' ? (lang === 'bn' ? 'সাবস্ক্রাইব সফল হয়েছে।' : 'You are subscribed.') : subscribeState === 'error' ? (lang === 'bn' ? 'আবার চেষ্টা করুন।' : 'Please try again.') : ''}
+            </p>
           </div>
         </div>
 
         <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">
-            {lang === 'bn' ? 'ক্যাটাগরি' : 'Categories'}
-          </h4>
-          <ul className="space-y-2.5">
-            {CATEGORIES.map((c) => (
-              <li key={c}>
-                <Link to={`/shop?category=${encodeURIComponent(c)}`} className="text-sm text-neutral-600 transition hover:text-flame-600">
-                  {cat(c)}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">
-            {lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}
-          </h4>
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}</h4>
           <ul className="space-y-2.5">
             {[
               { to: '/shop', label: tr('shop') },
@@ -80,41 +73,17 @@ export function Footer() {
               { to: '/contact', label: tr('contact') },
               { to: '/faq', label: tr('faq') },
               { to: '/privacy', label: tr('privacy') },
-            ].map((l) => (
-              <li key={l.to}>
-                <Link to={l.to} className="text-sm text-neutral-600 transition hover:text-flame-600">
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+            ].map((link) => <li key={link.to}><Link to={link.to} className="text-sm text-neutral-600 transition hover:text-flame-600">{link.label}</Link></li>)}
           </ul>
         </div>
 
         <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">
-            {lang === 'bn' ? 'যোগাযোগ' : 'Get in Touch'}
-          </h4>
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ' : 'Get in Touch'}</h4>
           <ul className="space-y-3 text-sm text-neutral-600">
-            <li className="flex items-start gap-3">
-              <MapPin size={16} className="mt-0.5 shrink-0 text-flame-500" />
-              {lang === 'bn' ? 'খুলনা প্রেস ক্লাব, খুলনা, বাংলাদেশ' : 'Press Club Khulna, Khulna, Bangladesh'}
-            </li>
-            <li className="flex items-center gap-3">
-              <Phone size={16} className="shrink-0 text-flame-500" />
-              +8801344224546
-            </li>
-            <li className="flex items-center gap-3">
-              <Mail size={16} className="shrink-0 text-flame-500" />
-              bazzobd@gmail.com
-            </li>
+            <li className="flex items-start gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-flame-500" />{lang === 'bn' ? 'খুলনা প্রেস ক্লাব, খুলনা, বাংলাদেশ' : 'Press Club Khulna, Khulna, Bangladesh'}</li>
+            <li className="flex items-center gap-3"><Phone size={16} className="shrink-0 text-flame-500" />+8801344224546</li>
+            <li className="flex items-center gap-3"><Mail size={16} className="shrink-0 text-flame-500" />bazzobd@gmail.com</li>
           </ul>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {['bKash', 'Nagad', 'COD'].map((p) => (
-              <span key={p} className="rounded-md bg-white px-3 py-1.5 text-xs font-bold text-flame-700 shadow-sm">
-                {p}
-              </span>
-            ))}
-          </div>
         </div>
       </div>
 

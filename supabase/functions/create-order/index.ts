@@ -6,6 +6,13 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Client-Info, Apikey",
 };
 
+const MAX_SCREENSHOT_BYTES = 4 * 1024 * 1024;
+const ALLOWED_SCREENSHOT_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+
+type OrderItem = { id: string; name: string; price: number; quantity: number };
+
+type PaymentMethod = "cod" | "bkash" | "nagad";
+
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -13,11 +20,34 @@ function json(body: unknown, status = 200) {
   });
 }
 
-interface OrderItem {
-  id: string;
-  name: string;
-  price: number;
-  quantity: number;
+function decodedByteLength(value: string): number {
+  const padding = value.endsWith("==") ? 2 : value.endsWith("=") ? 1 : 0;
+  return Math.floor(value.length * 3 / 4) - padding;
+}
+
+function decodeBase64(value: string): Uint8Array {
+  const binary = atob(value);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+  return bytes;
+}
+
+async function sendMessage(token: string, chatId: string, text: string): Promise<boolean> {
+  const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ chat_id: chatId, text }),
+  });
+  return response.ok;
+}
+
+async function sendPhoto(token: string, chatId: string, bytes: Uint8Array, mime: string, caption: string): Promise<boolean> {
+  const form = new FormData();
+  form.append("chat_id", chatId);
+  form.append("caption", caption.slice(0, 1024));
+  form.append("photo", new Blob([bytes], { type: mime }), "payment-screenshot");
+  const response = await fetch(`https://api.telegram.org/bot${token}/sendPhoto`, { method: "POST", body: form });
+  return response.ok;
 }
 
 Deno.serve(async (req: Request) => {
@@ -27,108 +57,92 @@ Deno.serve(async (req: Request) => {
   try {
     const body = await req.json();
     const {
-      customer_name, phone, address, district, note,
-      items, subtotal, delivery_charge, total,
-      payment_method, trx_id,
+      phone, address, district, note, items, subtotal, delivery_charge, total,
+      payment_method, screenshot_base64, screenshot_mime,
     } = body ?? {};
+    const payment = payment_method as PaymentMethod;
 
-    // Server-side validation at the boundary
     if (
-      typeof customer_name !== "string" || !customer_name.trim() ||
       typeof phone !== "string" || !/^01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g, "")) ||
       typeof address !== "string" || !address.trim() ||
       typeof district !== "string" || !district.trim() ||
       !Array.isArray(items) || items.length === 0 ||
-      !["cod", "bkash", "nagad"].includes(payment_method)
-    ) {
-      return json({ error: "Invalid order data" }, 400);
+      !["cod", "bkash", "nagad"].includes(payment)
+    ) return json({ error: "Invalid order data" }, 400);
+
+    let screenshotBytes: Uint8Array | null = null;
+    if (payment !== "cod") {
+      if (
+        typeof screenshot_base64 !== "string" || !screenshot_base64 ||
+        typeof screenshot_mime !== "string" || !ALLOWED_SCREENSHOT_TYPES.has(screenshot_mime) ||
+        decodedByteLength(screenshot_base64) > MAX_SCREENSHOT_BYTES
+      ) return json({ error: "A valid payment screenshot is required" }, 400);
+      try {
+        screenshotBytes = decodeBase64(screenshot_base64);
+      } catch {
+        return json({ error: "A valid payment screenshot is required" }, 400);
+      }
     }
 
-    const cleanItems: OrderItem[] = items.map((it: OrderItem) => ({
-      id: String(it.id),
-      name: String(it.name).slice(0, 200),
-      price: Math.max(0, Math.floor(Number(it.price) || 0)),
-      quantity: Math.min(99, Math.max(1, Math.floor(Number(it.quantity) || 1))),
+    const cleanItems: OrderItem[] = items.map((item: OrderItem) => ({
+      id: String(item.id),
+      name: String(item.name).slice(0, 200),
+      price: Math.max(0, Math.floor(Number(item.price) || 0)),
+      quantity: Math.min(99, Math.max(1, Math.floor(Number(item.quantity) || 1))),
     }));
     const cleanSubtotal = Math.max(0, Math.floor(Number(subtotal) || 0));
     const cleanDelivery = Math.max(0, Math.floor(Number(delivery_charge) || 0));
     const cleanTotal = Math.max(0, Math.floor(Number(total) || 0));
+    const cleanPhone = phone.replace(/[\s-]/g, "");
+    const cleanAddress = address.trim().slice(0, 500);
+    const cleanDistrict = district.trim().slice(0, 80);
 
-    const supabase = createClient(
-      Deno.env.get("SUPABASE_URL")!,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
-    );
+    const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
-    // Telegram credentials saved by the admin in Settings take priority,
-    // then fall back to platform secrets.
     let token = Deno.env.get("TELEGRAM_BOT_TOKEN");
     let chatId = Deno.env.get("TELEGRAM_CHAT_ID");
     try {
-      const { data: cfg } = await supabase
-        .from("settings")
-        .select("telegram_bot_token, telegram_chat_id")
-        .eq("id", 1)
-        .maybeSingle();
-      if (cfg?.telegram_bot_token) token = cfg.telegram_bot_token;
-      if (cfg?.telegram_chat_id) chatId = cfg.telegram_chat_id;
+      const { data: config } = await supabase.from("settings").select("telegram_bot_token, telegram_chat_id").eq("id", 1).maybeSingle();
+      if (config?.telegram_bot_token) token = config.telegram_bot_token;
+      if (config?.telegram_chat_id) chatId = config.telegram_chat_id;
     } catch {
-      // settings lookup must never block order creation
+      // A notification settings lookup must never block order creation.
     }
 
-    const { data, error } = await supabase
-      .from("orders")
-      .insert({
-        customer_name: customer_name.trim().slice(0, 120),
-        phone: phone.replace(/[\s-]/g, ""),
-        address: address.trim().slice(0, 500),
-        district: district.trim().slice(0, 80),
-        note: typeof note === "string" ? note.trim().slice(0, 500) : "",
-        items: cleanItems,
-        subtotal: cleanSubtotal,
-        delivery_charge: cleanDelivery,
-        total: cleanTotal,
-        payment_method,
-        trx_id: typeof trx_id === "string" ? trx_id.trim().slice(0, 60) : null,
-        status: "pending",
-      })
-      .select("order_code, created_at")
-      .single();
+    const { data, error } = await supabase.from("orders").insert({
+      customer_name: "Online customer",
+      phone: cleanPhone,
+      address: cleanAddress,
+      district: cleanDistrict,
+      note: typeof note === "string" ? note.trim().slice(0, 500) : "",
+      items: cleanItems,
+      subtotal: cleanSubtotal,
+      delivery_charge: cleanDelivery,
+      total: cleanTotal,
+      payment_method: payment,
+      status: "pending",
+    }).select("order_code, created_at").single();
 
     if (error) return json({ error: error.message }, 500);
 
-    const lines = cleanItems.map((i) => `${i.name} x${i.quantity} = ৳${i.price * i.quantity}`).join("\n");
-    const payLabel = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad" }[payment_method as "cod"] || payment_method;
-    const dhaka = new Date().toLocaleString("en-GB", {
-      timeZone: "Asia/Dhaka", hour12: true,
-      day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
-    });
-
-    const message =
-`🛒 New Order on Bazzo
-Order ID: ${data.order_code}
-Name: ${customer_name}
-Phone: ${phone}
-Address: ${address}, ${district}
-Products:
-${lines}
-Total: ৳${cleanTotal} (Delivery ৳${cleanDelivery})
-Payment: ${payLabel}${trx_id ? `\nTrxID: ${trx_id}` : ""}
-Time: ${dhaka}`;
+    const lines = cleanItems.map((item) => `${item.name} x${item.quantity} = ৳${item.price * item.quantity}`).join("\n");
+    const payLabel: Record<PaymentMethod, string> = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad" };
+    const dhaka = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka", hour12: true, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+    const message = `🛒 New Order on Bazzo\nOrder ID: ${data.order_code}\nPhone: ${cleanPhone}\nAddress: ${cleanAddress}, ${cleanDistrict}\nProducts:\n${lines}\nTotal: ৳${cleanTotal} (Delivery ৳${cleanDelivery})\nPayment: ${payLabel[payment]}\nTime: ${dhaka}`;
 
     if (token && chatId) {
       try {
-        await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: chatId, text: message }),
-        });
+        const delivered = payment === "cod"
+          ? await sendMessage(token, chatId, message)
+          : await sendPhoto(token, chatId, screenshotBytes!, screenshot_mime, message);
+        if (!delivered) await sendMessage(token, chatId, `${message}\nPayment screenshot attachment could not be delivered.`);
       } catch {
-        // order is already saved; Telegram is best-effort
+        // The order is already saved; Telegram is best-effort.
       }
     }
 
     return json({ ok: true, order_code: data.order_code });
-  } catch (err) {
-    return json({ error: err instanceof Error ? err.message : "Unknown error" }, 500);
+  } catch (error) {
+    return json({ error: error instanceof Error ? error.message : "Unknown error" }, 500);
   }
 });

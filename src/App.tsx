@@ -5,6 +5,7 @@ import { supabaseConfigError } from './lib/supabase';
 import { VisitorTracker } from './components/VisitorTracker';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { HomePage } from './pages/HomePage';
 import { ShopPage } from './pages/ShopPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
@@ -88,6 +89,7 @@ function StorefrontLayout() {
         </Routes>
       </main>
       <Footer />
+      <FloatingWhatsApp />
     </>
   );
 }

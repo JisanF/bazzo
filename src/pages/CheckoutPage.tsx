@@ -5,7 +5,7 @@ import { useSettings } from '../hooks/useSettings';
 import { formatTaka } from '../lib/constants';
 import { DISTRICTS } from '../lib/types';
 import { FUNCTIONS_URL } from '../lib/supabase';
-import { Banknote, Smartphone, CheckCircle2, Loader2, ArrowLeft } from 'lucide-react';
+import { Banknote, Smartphone, CheckCircle2, Loader2, ArrowLeft, Upload, X } from 'lucide-react';
 
 const PAY_METHODS = [
   { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
@@ -13,57 +13,115 @@ const PAY_METHODS = [
   { id: 'nagad', label: 'Nagad (Send Money)', bn: 'নগদ (সেন্ড মানি)' },
 ] as const;
 
+const MAX_SCREENSHOT_BYTES = 4 * 1024 * 1024;
+const ALLOWED_SCREENSHOT_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+type PaymentMethod = (typeof PAY_METHODS)[number]['id'];
+
+type ScreenshotUpload = {
+  base64: string;
+  mime: string;
+  name: string;
+  preview: string;
+};
+
 export function CheckoutPage() {
   const { tr, cart, clearCart, deliveryCharge, lang } = useStore();
   const settings = useSettings();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({
-    customer_name: '', phone: '', address: '', district: 'Khulna', note: '',
-  });
-  const [payment, setPayment] = useState<'cod' | 'bkash' | 'nagad'>('cod');
-  const [trxId, setTrxId] = useState('');
+  const [form, setForm] = useState({ phone: '', address: '', district: 'Khulna', note: '' });
+  const [payment, setPayment] = useState<PaymentMethod>('cod');
+  const [screenshot, setScreenshot] = useState<ScreenshotUpload | null>(null);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
   const [placedCode, setPlacedCode] = useState('');
 
-  const subtotal = useMemo(() => cart.reduce((s, i) => s + i.price * i.quantity, 0), [cart]);
+  const subtotal = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.quantity, 0), [cart]);
   const delivery = cart.length ? deliveryCharge(form.district) : 0;
   const total = subtotal + delivery;
   const isManual = payment !== 'cod';
 
-  const set = (k: keyof typeof form, v: string) => setForm((f) => ({ ...f, [k]: v }));
+  const set = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
 
-  const placeOrder = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleScreenshot = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
     setError('');
 
-    if (!form.customer_name.trim()) return setError('Please enter your full name');
-    if (!/^01[3-9]\d{8}$/.test(form.phone.replace(/[\s-]/g, ''))) {
-      return setError('Please enter a valid 11-digit mobile number (e.g. 01712345678)');
+    if (!ALLOWED_SCREENSHOT_TYPES.includes(file.type)) {
+      setScreenshot(null);
+      setError('Please upload a JPG, PNG, or WebP image.');
+      return;
     }
-    if (!form.address.trim()) return setError('Please enter your full address');
-    if (isManual && !trxId.trim()) return setError('Please enter the Transaction ID (TrxID) after sending money');
+    if (file.size > MAX_SCREENSHOT_BYTES) {
+      setScreenshot(null);
+      setError('Payment screenshot must be smaller than 4 MB.');
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      if (typeof dataUrl !== 'string') {
+        setError('Could not read the payment screenshot. Please try again.');
+        return;
+      }
+      const separator = dataUrl.indexOf(',');
+      if (separator < 0) {
+        setError('Could not read the payment screenshot. Please try again.');
+        return;
+      }
+      setScreenshot({
+        base64: dataUrl.slice(separator + 1),
+        mime: file.type,
+        name: file.name,
+        preview: dataUrl,
+      });
+    };
+    reader.onerror = () => setError('Could not read the payment screenshot. Please try again.');
+    reader.readAsDataURL(file);
+  };
+
+  const placeOrder = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError('');
+
+    if (!/^01[3-9]\d{8}$/.test(form.phone.replace(/[\s-]/g, ''))) {
+      setError('Please enter a valid 11-digit mobile number (e.g. 01712345678)');
+      return;
+    }
+    if (!form.address.trim()) {
+      setError('Please enter your full address');
+      return;
+    }
+    if (isManual && !screenshot) {
+      setError('Please upload the payment screenshot after sending the money');
+      return;
+    }
 
     setPlacing(true);
     try {
-      const res = await fetch(`${FUNCTIONS_URL}/create-order`, {
+      const response = await fetch(`${FUNCTIONS_URL}/create-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
-          items: cart.map((i) => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity })),
-          subtotal, delivery_charge: delivery, total,
+          items: cart.map((item) => ({ id: item.id, name: item.name, price: item.price, quantity: item.quantity })),
+          subtotal,
+          delivery_charge: delivery,
+          total,
           payment_method: payment,
-          trx_id: isManual ? trxId : null,
+          screenshot_base64: isManual ? screenshot?.base64 : null,
+          screenshot_mime: isManual ? screenshot?.mime : null,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Failed to place order');
+      const data: { order_code?: string; error?: string } = await response.json();
+      if (!response.ok || !data.order_code) throw new Error(data.error || 'Failed to place order');
       setPlacedCode(data.order_code);
       clearCart();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong');
+    } catch (requestError) {
+      setError(requestError instanceof Error ? requestError.message : 'Something went wrong');
     } finally {
       setPlacing(false);
     }
@@ -75,9 +133,7 @@ export function CheckoutPage() {
         <CheckCircle2 size={80} className="mx-auto text-mint-500" />
         <h1 className="mt-6 text-3xl font-black text-ink">{tr('orderPlaced')}</h1>
         <p className="mt-3 text-neutral-500">
-          {lang === 'bn'
-            ? 'আমরা আপনার অর্ডার পেয়েছি। শীঘ্রই আমরা কল করে নিশ্চিত করব।'
-            : 'We have received your order. We will call you shortly to confirm.'}
+          {lang === 'bn' ? 'আমরা আপনার অর্ডার পেয়েছি। শীঘ্রই আমরা কল করে নিশ্চিত করব।' : 'We have received your order. We will call you shortly to confirm.'}
         </p>
         <div className="mx-auto mt-6 w-fit rounded-2xl bg-neutral-50 px-8 py-4">
           <p className="text-xs font-bold uppercase tracking-wider text-neutral-400">Order ID</p>
@@ -87,12 +143,8 @@ export function CheckoutPage() {
           {lang === 'bn' ? 'এই নম্বর সংরক্ষণ করুন, অর্ডার ট্র্যাক করতে কাজে লাগবে।' : 'Save this ID — you can use it to track your order.'}
         </p>
         <div className="mt-8 flex justify-center gap-3">
-          <Link to="/track" className="rounded-full bg-gradient-flame px-8 py-3 font-bold text-white">
-            {tr('trackOrder')}
-          </Link>
-          <Link to="/shop" className="rounded-full bg-neutral-100 px-8 py-3 font-bold text-ink">
-            {tr('continueShopping')}
-          </Link>
+          <Link to="/track" className="rounded-full bg-gradient-flame px-8 py-3 font-bold text-white">{tr('trackOrder')}</Link>
+          <Link to="/shop" className="rounded-full bg-neutral-100 px-8 py-3 font-bold text-ink">{tr('continueShopping')}</Link>
         </div>
       </div>
     );
@@ -102,85 +154,49 @@ export function CheckoutPage() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
         <h1 className="text-2xl font-black text-ink">{tr('cartEmpty')}</h1>
-        <button onClick={() => navigate('/shop')} className="mt-6 rounded-full bg-gradient-flame px-8 py-3 font-bold text-white">
-          {tr('continueShopping')}
-        </button>
+        <button onClick={() => navigate('/shop')} className="mt-6 rounded-full bg-gradient-flame px-8 py-3 font-bold text-white">{tr('continueShopping')}</button>
       </div>
     );
   }
 
-  const payNumber =
-    payment === 'bkash' ? settings.bkash_number :
-    payment === 'nagad' ? settings.nagad_number : '';
+  const payNumber = payment === 'bkash' ? settings.bkash_number : payment === 'nagad' ? settings.nagad_number : '';
 
   return (
     <div className="mx-auto max-w-8xl px-4 py-10">
-      <button onClick={() => navigate('/cart')} className="mb-6 flex items-center gap-2 text-sm font-semibold text-neutral-500 hover:text-flame-600">
-        <ArrowLeft size={16} /> Back to Cart
-      </button>
+      <button onClick={() => navigate('/cart')} className="mb-6 flex items-center gap-2 text-sm font-semibold text-neutral-500 hover:text-flame-600"><ArrowLeft size={16} /> Back to Cart</button>
       <h1 className="mb-8 text-3xl font-black text-ink">{tr('checkout')}</h1>
 
       <form onSubmit={placeOrder} className="grid gap-8 lg:grid-cols-3">
         <div className="space-y-6 lg:col-span-2">
-          {/* delivery info */}
           <section className="rounded-2xl border border-neutral-100 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="mb-5 text-lg font-black text-ink">1. Delivery Information</h2>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field label="Full Name" required>
-                <input
-                  value={form.customer_name} onChange={(e) => set('customer_name', e.target.value)}
-                  placeholder="e.g. Md. Rahim Uddin"
-                  className="input"
-                />
-              </Field>
               <Field label="Phone Number" required>
-                <input
-                  value={form.phone} onChange={(e) => set('phone', e.target.value)}
-                  placeholder="01XXXXXXXXX" inputMode="tel" dir="ltr"
-                  className="input"
-                />
+                <input value={form.phone} onChange={(event) => set('phone', event.target.value)} placeholder="01XXXXXXXXX" inputMode="tel" dir="ltr" className="input" />
               </Field>
               <Field label="District" required>
-                <select value={form.district} onChange={(e) => set('district', e.target.value)} className="input">
-                  {DISTRICTS.map((d) => <option key={d} value={d}>{d}</option>)}
+                <select value={form.district} onChange={(event) => set('district', event.target.value)} className="input">
+                  {DISTRICTS.map((district) => <option key={district} value={district}>{district}</option>)}
                 </select>
               </Field>
               <Field label="Full Address" required className="sm:col-span-2">
-                <textarea
-                  value={form.address} onChange={(e) => set('address', e.target.value)}
-                  placeholder="House, road, area, thana..."
-                  rows={2}
-                  className="input resize-none"
-                />
+                <textarea value={form.address} onChange={(event) => set('address', event.target.value)} placeholder="House, road, area, thana..." rows={2} className="input resize-none" />
               </Field>
               <Field label="Order Note (optional)" className="sm:col-span-2">
-                <input
-                  value={form.note} onChange={(e) => set('note', e.target.value)}
-                  placeholder="Any special instruction..."
-                  className="input"
-                />
+                <input value={form.note} onChange={(event) => set('note', event.target.value)} placeholder="Any special instruction..." className="input" />
               </Field>
             </div>
           </section>
 
-          {/* payment */}
           <section className="rounded-2xl border border-neutral-100 bg-white p-4 shadow-sm sm:p-6">
             <h2 className="mb-5 text-lg font-black text-ink">2. Payment Method</h2>
             <div className="grid gap-3 sm:grid-cols-2">
-              {PAY_METHODS.map((m) => (
-                <button
-                  key={m.id} type="button"
-                  onClick={() => setPayment(m.id)}
-                  className={`flex items-center gap-3 rounded-xl border-2 p-4 text-left transition ${
-                    payment === m.id ? 'border-flame-500 bg-flame-50' : 'border-neutral-100 hover:border-neutral-300'
-                  }`}
-                >
-                  {m.id === 'cod'
-                    ? <Banknote size={22} className={payment === m.id ? 'text-flame-600' : 'text-neutral-400'} />
-                    : <Smartphone size={22} className={payment === m.id ? 'text-flame-600' : 'text-neutral-400'} />}
+              {PAY_METHODS.map((method) => (
+                <button key={method.id} type="button" onClick={() => { setPayment(method.id); setError(''); }} className={`flex items-center gap-3 rounded-xl border-2 p-4 text-left transition ${payment === method.id ? 'border-flame-500 bg-flame-50' : 'border-neutral-100 hover:border-neutral-300'}`}>
+                  {method.id === 'cod' ? <Banknote size={22} className={payment === method.id ? 'text-flame-600' : 'text-neutral-400'} /> : <Smartphone size={22} className={payment === method.id ? 'text-flame-600' : 'text-neutral-400'} />}
                   <div>
-                    <p className="text-sm font-bold text-ink">{lang === 'bn' ? m.bn : m.label}</p>
-                    {m.id === 'cod' && <p className="text-xs text-neutral-400">Pay when you receive</p>}
+                    <p className="text-sm font-bold text-ink">{lang === 'bn' ? method.bn : method.label}</p>
+                    {method.id === 'cod' && <p className="text-xs text-neutral-400">Pay when you receive</p>}
                   </div>
                 </button>
               ))}
@@ -190,74 +206,46 @@ export function CheckoutPage() {
               <div className="mt-5 rounded-2xl bg-neutral-50 p-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <p className="text-sm font-bold text-ink">
-                      Send Money to <span className="text-flame-600">{payNumber}</span>
-                    </p>
-                    <p className="mt-1 text-xs leading-relaxed text-neutral-500">
-                      {payment === 'bkash' ? 'bKash' : 'Nagad'} Personal account.
-                      Send <strong>৳{total.toLocaleString()}</strong> using the "Send Money" option, then enter the TrxID below.
-                    </p>
+                    <p className="text-sm font-bold text-ink">Send Money to <span className="text-flame-600">{payNumber}</span></p>
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-500">Send <strong>৳{total.toLocaleString()}</strong> using the Send Money option, then upload the payment screenshot below.</p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => { navigator.clipboard.writeText(payNumber); }}
-                    className="rounded-full bg-gradient-flame px-5 py-2 text-xs font-bold text-white"
-                  >
-                    Copy Number
-                  </button>
+                  <button type="button" onClick={() => navigator.clipboard.writeText(payNumber)} className="rounded-full bg-gradient-flame px-5 py-2 text-xs font-bold text-white">Copy Number</button>
                 </div>
                 <div className="mt-4">
-                  <Field label="Transaction ID (TrxID)" required>
-                    <input
-                      value={trxId} onChange={(e) => setTrxId(e.target.value)}
-                      placeholder="e.g. 9F7HK2LM" dir="ltr" className="input"
-                    />
+                  <Field label="Payment Screenshot" required>
+                    <label className="flex cursor-pointer items-center gap-3 rounded-xl border-2 border-dashed border-orange-200 bg-white p-4 transition hover:border-flame-500">
+                      <Upload size={20} className="shrink-0 text-flame-600" />
+                      <span className="min-w-0 flex-1 text-sm text-neutral-600">{screenshot ? screenshot.name : 'Upload JPG, PNG, or WebP (max 4 MB)'}</span>
+                      <input type="file" accept="image/jpeg,image/png,image/webp" onChange={handleScreenshot} className="sr-only" />
+                    </label>
                   </Field>
+                  {screenshot && (
+                    <div className="relative mt-3 w-fit overflow-hidden rounded-xl border border-orange-100 bg-white p-1">
+                      <img src={screenshot.preview} alt="Payment screenshot preview" className="max-h-40 max-w-full rounded-lg object-contain" />
+                      <button type="button" onClick={() => setScreenshot(null)} className="absolute right-2 top-2 rounded-full bg-white p-1 text-neutral-600 shadow" aria-label="Remove screenshot"><X size={15} /></button>
+                    </div>
+                  )}
                 </div>
               </div>
             )}
           </section>
         </div>
 
-        {/* summary — sticky place-order bar on mobile */}
         <aside className="h-fit rounded-2xl border border-neutral-100 bg-white p-4 shadow-sm sm:p-6 lg:sticky lg:top-40">
           <h2 className="text-lg font-black text-ink">3. Order Summary</h2>
           <div className="mt-4 max-h-56 space-y-3 overflow-y-auto pr-1">
-            {cart.map((i) => (
-              <div key={i.id} className="flex items-center justify-between gap-3 text-sm">
-                <span className="clamp-2 flex-1 font-medium text-neutral-700">{i.name} × {i.quantity}</span>
-                <span className="shrink-0 font-bold">{formatTaka(i.price * i.quantity)}</span>
-              </div>
-            ))}
+            {cart.map((item) => <div key={item.id} className="flex items-center justify-between gap-3 text-sm"><span className="clamp-2 flex-1 font-medium text-neutral-700">{item.name} × {item.quantity}</span><span className="shrink-0 font-bold">{formatTaka(item.price * item.quantity)}</span></div>)}
           </div>
           <div className="mt-4 space-y-2 border-t border-neutral-100 pt-4 text-sm">
-            <div className="flex justify-between">
-              <span className="text-neutral-500">{tr('subtotalLabel')}</span>
-              <span className="font-bold">{formatTaka(subtotal)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-neutral-500">{tr('delivery')} ({form.district})</span>
-              <span className="font-bold">{formatTaka(delivery)}</span>
-            </div>
-            <div className="flex justify-between pt-2 text-lg">
-              <span className="font-bold">{tr('total')}</span>
-              <span className="font-black text-flame-600">{formatTaka(total)}</span>
-            </div>
+            <div className="flex justify-between"><span className="text-neutral-500">{tr('subtotalLabel')}</span><span className="font-bold">{formatTaka(subtotal)}</span></div>
+            <div className="flex justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="font-bold">{formatTaka(delivery)}</span></div>
+            <div className="flex justify-between pt-2 text-lg"><span className="font-bold">{tr('total')}</span><span className="font-black text-flame-600">{formatTaka(total)}</span></div>
           </div>
-
-          {error && (
-            <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>
-          )}
-
-          <button
-            type="submit" disabled={placing}
-            className="sticky bottom-4 z-10 mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-flame py-4 font-bold text-white shadow-lg shadow-orange-500/30 transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60 lg:py-3.5 lg:shadow-none"
-          >
+          {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>}
+          <button type="submit" disabled={placing} className="sticky bottom-4 z-10 mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-gradient-flame py-4 font-bold text-white shadow-lg shadow-orange-500/30 transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60 lg:py-3.5 lg:shadow-none">
             {placing ? <Loader2 size={18} className="animate-spin" /> : <>{tr('placeOrder')} • {formatTaka(total)}</>}
           </button>
-          <p className="mt-3 text-center text-xs text-neutral-400">
-            {lang === 'bn' ? 'অর্ডার করার আগে তথ্য যাচাই করুন' : 'Please verify your information before placing the order'}
-          </p>
+          <p className="mt-3 text-center text-xs text-neutral-400">{lang === 'bn' ? 'অর্ডার করার আগে তথ্য যাচাই করুন' : 'Please verify your information before placing the order'}</p>
         </aside>
       </form>
     </div>
@@ -265,12 +253,5 @@ export function CheckoutPage() {
 }
 
 function Field({ label, required, className = '', children }: { label: string; required?: boolean; className?: string; children: React.ReactNode }) {
-  return (
-    <label className={`block ${className}`}>
-      <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">
-        {label} {required && <span className="text-flame-600">*</span>}
-      </span>
-      {children}
-    </label>
-  );
+  return <label className={`block ${className}`}><span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">{label} {required && <span className="text-flame-600">*</span>}</span>{children}</label>;
 }

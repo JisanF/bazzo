@@ -21,7 +21,7 @@ export function AboutPage() {
         <div className="prose prose-neutral mt-10 max-w-none space-y-5 text-[15px] leading-relaxed text-neutral-600">
           <p>
             {lang === 'bn'
-              ? 'বাজ্জো বাংলাদেশের একটি আধুনিক অনলাইন শপিং প্ল্যাটফর্ম, যেখানে আপনি পাবেন ফ্যাশন, কসমেটিক্স, ইলেকট্রনিক্স, খাবার, গ্রোসারি, হোম প্রোডাক্ট এবং বাচ্চাদের জিনিস — সব একসাথে।'
+              ? 'ব্যাজো বাংলাদেশের একটি আধুনিক অনলাইন শপিং প্ল্যাটফর্ম, যেখানে আপনি পাবেন ফ্যাশন, কসমেটিক্স, ইলেকট্রনিক্স, খাবার, গ্রোসারি, হোম প্রোডাক্ট এবং বাচ্চাদের জিনিস — সব একসাথে।'
               : 'Bazzo is a modern online shopping platform built for Bangladesh. From fashion and cosmetics to electronics, groceries, home essentials and kids products — everything you need, in one trusted place.'}
           </p>
           <p>
@@ -43,7 +43,7 @@ export function AboutPage() {
           </div>
           <p>
             {lang === 'bn'
-              ? 'ক্যাশ অন ডেলিভারি, বিকাশ ও নগদে পেমেন্ট সুবিধা এবং ২৪-৭২ ঘণ্টায় সারাদেশে ডেলিভারি — বাজ্জো আপনার বিশ্বাসের যোগ্য হতে প্রতিদিন কাজ করে।'
+              ? 'ক্যাশ অন ডেলিভারি, বিকাশ ও নগদে পেমেন্ট সুবিধা এবং ২৪-৭২ ঘণ্টায় সারাদেশে ডেলিভারি — ব্যাজো আপনার বিশ্বাসের যোগ্য হতে প্রতিদিন কাজ করে।'
               : 'With Cash on Delivery, bKash and Nagad payment options, and 24-72 hour nationwide delivery, Bazzo works every day to earn your trust.'}
           </p>
         </div>
@@ -133,8 +133,8 @@ const FAQS = [
   {
     q: 'What payment methods do you accept?',
     bnQ: 'কোন কোন পেমেন্ট মেথড আছে?',
-    a: 'Cash on Delivery, plus manual bKash / Nagad send money. For mobile payments, send the money and enter the TrxID at checkout.',
-    bnA: 'ক্যাশ অন ডেলিভারি, এবং বিকাশ / নগদ সেন্ড মানি। মোবাইল ব্যাংকিংয়ে টাকা পাঠিয়ে চেকআউটে TrxID লিখুন।',
+    a: 'Cash on Delivery, plus manual bKash / Nagad send money. For mobile payments, send the money and upload the payment screenshot at checkout.',
+    bnA: 'ক্যাশ অন ডেলিভারি, এবং বিকাশ / নগদ সেন্ড মানি। মোবাইল ব্যাংকিংয়ে টাকা পাঠিয়ে চেকআউটে পেমেন্টের স্ক্রিনশট দিন।',
   },
   {
     q: 'Are the products authentic?',
@@ -201,8 +201,8 @@ export function PrivacyPage() {
     {
       t: 'Information We Collect',
       bnT: 'আমরা যা তথ্য সংগ্রহ করি',
-      a: 'When you place an order, we collect your name, phone number, and delivery address. We also collect basic visit analytics (IP, city, device type) to improve our service.',
-      bnA: 'অর্ডার করার সময় আমরা আপনার নাম, ফোন নম্বর ও ঠিকানা সংগ্রহ করি। সার্ভিস উন্নত করতে সাধারণ ভিজিট তথ্য (IP, শহর, ডিভাইস) সংগ্রহ করা হয়।',
+      a: 'When you place an order, we collect your phone number and delivery address. We also collect basic visit analytics (IP, city, device type) to improve our service.',
+      bnA: 'অর্ডার করার সময় আমরা আপনার ফোন নম্বর ও ঠিকানা সংগ্রহ করি। সার্ভিস উন্নত করতে সাধারণ ভিজিট তথ্য (IP, শহর, ডিভাইস) সংগ্রহ করা হয়।'
     },
     {
       t: 'How We Use Your Information',
@@ -213,8 +213,8 @@ export function PrivacyPage() {
     {
       t: 'Payment Information',
       bnT: 'পেমেন্ট তথ্য',
-      a: 'We never see or store your bKash/Nagad PIN or password. For mobile payments we only store the Transaction ID you provide.',
-      bnA: 'আমরা কখনো আপনার বিকাশ/নগদ PIN দেখি বা সংরক্ষণ করি না। শুধু আপনার দেওয়া TrxID সংরক্ষণ করা হয়।',
+      a: 'We never see or store your bKash/Nagad PIN or password. For mobile payments, the payment screenshot is sent to our order notification inbox.',
+      bnA: 'আমরা কখনো আপনার বিকাশ/নগদ PIN দেখি বা সংরক্ষণ করি না। মোবাইল পেমেন্টের স্ক্রিনশট শুধু অর্ডার নোটিফিকেশনের জন্য পাঠানো হয়।'
     },
     {
       t: 'Cookies & Local Storage',

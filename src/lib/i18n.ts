@@ -21,7 +21,7 @@ const dict = {
   bestSellers: { en: 'Best Sellers', bn: 'বেস্ট সেলার' },
   newArrivals: { en: 'New Arrivals', bn: 'নতুন এসেছে' },
   endsIn: { en: 'Ends in', bn: 'শেষ হবে' },
-  whyBazzo: { en: 'Why Bazzo?', bn: 'কেন বাজ্জো?' },
+  whyBazzo: { en: 'Why Bazzo?', bn: 'কেন ব্যাজো?' },
   testimonials: { en: 'What Customers Say', bn: 'গ্রাহকদের মতামত' },
   viewAll: { en: 'View All', bn: 'সব দেখুন' },
 

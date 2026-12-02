@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { CATEGORIES } from '../lib/types';
-import { Search, ShoppingCart, Heart, Phone, Globe } from 'lucide-react';
+import { Search, ShoppingCart, Heart, Globe } from 'lucide-react';
 
 export function Header() {
   const { lang, setLang, tr, cat, cartCount, wishlist } = useStore();
@@ -24,24 +24,6 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-orange-100/80 bg-white/75 shadow-[0_8px_30px_rgba(255,106,0,0.08)] backdrop-blur-2xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/60">
-      <div className="bg-gradient-flame text-white text-xs">
-        <div className="mx-auto flex max-w-8xl items-center justify-between px-4 py-2">
-          <a href="tel:+8801344224546" className="flex items-center gap-2 font-medium min-w-0">
-            <Phone size={12} className="shrink-0 text-white" />
-            <span className="truncate">
-              {lang === 'bn' ? 'অর্ডারের জন্য কল: +৮৮০১৩৪৪২২৪৫৪৬' : 'Call to order: +8801344224546'}
-            </span>
-          </a>
-          <button
-            onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-semibold transition hover:bg-flame-600"
-          >
-            <Globe size={12} />
-            {lang === 'en' ? 'বাংলা' : 'English'}
-          </button>
-        </div>
-      </div>
-
       <div className="relative mx-auto flex max-w-8xl items-center gap-3 px-3 py-2.5 sm:gap-5 sm:px-4 sm:py-3">
         <Link to="/" className="shrink-0 transition-transform duration-300 hover:scale-105">
           <TextLogo />
@@ -63,6 +45,14 @@ export function Header() {
         </form>
 
         <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
+          <button
+            onClick={() => setLang(lang === 'en' ? 'bn' : 'en')}
+            className="flex items-center gap-1.5 rounded-full bg-flame-50 px-3 py-2 text-xs font-bold text-flame-700 transition hover:bg-flame-100"
+            aria-label="Change language"
+          >
+            <Globe size={15} />
+            {lang === 'en' ? 'বাংলা' : 'English'}
+          </button>
           <Link to="/wishlist" className="relative rounded-full p-2.5 active:scale-90 hover:bg-neutral-100" aria-label="wishlist">
             <Heart size={22} className={wishlist.length ? 'text-flame-600' : ''} />
             {wishlist.length > 0 && (

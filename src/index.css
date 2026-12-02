@@ -86,6 +86,17 @@
   animation: bazzo-pulse-ring 2s infinite;
 }
 
+@keyframes bazzo-subscribe-glow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.subscribe-glow {
+  background: linear-gradient(110deg, #fb923c, #f97316, #ef4444, #fb923c);
+  background-size: 300% 300%;
+  animation: bazzo-subscribe-glow 4s ease infinite;
+}
+
 /* line clamp fallback for browsers without plugin */
 .clamp-2 {
   display: -webkit-box;

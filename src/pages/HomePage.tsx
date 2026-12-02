@@ -259,7 +259,7 @@ export function HomePage() {
         <Reveal>
           <h2 className="text-center text-3xl font-black text-ink md:text-4xl">{tr('whyBazzo')}</h2>
           <p className="mt-3 text-center text-neutral-500">
-            {lang === 'bn' ? 'যে কারণে হাজারো গ্রাহক বাজ্জোকে বিশ্বাস করেন' : 'Why thousands of customers trust Bazzo every day'}
+            {lang === 'bn' ? 'যে কারণে হাজারো গ্রাহক ব্যাজোকে বিশ্বাস করেন' : 'Why thousands of customers trust Bazzo every day'}
           </p>
         </Reveal>
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
