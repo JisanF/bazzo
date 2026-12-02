@@ -144,7 +144,7 @@ export function ShopPage() {
         </div>
         <button
           onClick={() => setFiltersOpen(true)}
-          className="rounded-full bg-ink px-6 py-2.5 text-sm font-bold text-white lg:hidden"
+          className="rounded-full bg-gradient-flame px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-orange-200 lg:hidden"
         >
           {lang === 'bn' ? 'ফিল্টার' : 'Filters'}
         </button>

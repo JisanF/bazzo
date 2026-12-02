@@ -95,7 +95,7 @@ export function AdminOrdersPage() {
           placeholder="Search by phone, name or order ID..."
           className="flex-1 bg-transparent text-sm outline-none"
         />
-        <button onClick={() => load(search)} className="rounded-full bg-ink px-4 py-1.5 text-xs font-bold text-white">
+        <button onClick={() => load(search)} className="rounded-full bg-gradient-flame px-4 py-1.5 text-xs font-bold text-white">
           Search
         </button>
       </div>

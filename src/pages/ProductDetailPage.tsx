@@ -193,7 +193,7 @@ export function ProductDetailPage() {
             <button
               onClick={handleBuyNow}
               disabled={!inStock}
-              className="flex items-center justify-center gap-2 rounded-full bg-ink px-8 py-3.5 font-bold text-white transition hover:bg-neutral-800 disabled:opacity-40"
+              className="flex items-center justify-center gap-2 rounded-full bg-gradient-flame px-8 py-3.5 font-bold text-white shadow-lg shadow-orange-200 transition hover:opacity-90 disabled:opacity-40"
             >
               <Zap size={18} className="text-flame-400" /> {tr('buyNow')}
             </button>

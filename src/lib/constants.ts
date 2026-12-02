@@ -3,7 +3,7 @@ import type { StoreSettings } from './types';
 export const DEFAULT_SETTINGS: StoreSettings = {
   store_name: 'Bazzo',
   tagline_en: 'Everything, in one place.',
-  tagline_bn: 'Sob kichu, ek app e.',
+  tagline_bn: 'সবকিছু, এক জায়গায়।',
   bkash_number: '+8801344224546',
   nagad_number: '+8801344224546',
   rocket_number: '+8801344224546',

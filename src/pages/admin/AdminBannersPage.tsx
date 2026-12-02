@@ -94,7 +94,7 @@ export function AdminBannersPage() {
               <p className="text-sm text-neutral-500">{b.title_bn}</p>
               <p className="mt-1 text-xs text-neutral-400">{b.subtitle_en}</p>
               <div className="mt-4 flex gap-2">
-                <button onClick={() => setEditing(b)} className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-ink py-2 text-xs font-bold text-white">
+                <button onClick={() => setEditing(b)} className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-flame py-2 text-xs font-bold text-white">
                   <Pencil size={13} /> Edit
                 </button>
                 <button onClick={() => remove(b.id)} className="rounded-full border border-red-200 px-4 py-2 text-xs font-bold text-red-500 hover:bg-red-50">
