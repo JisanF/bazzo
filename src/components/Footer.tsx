@@ -8,16 +8,16 @@ export function Footer() {
   const { tr, cat, settings, lang } = useStore();
 
   return (
-    <footer className="mt-16 bg-ink text-white">
+    <footer className="mt-16 border-t border-orange-100 bg-orange-50/50 text-ink">
       <div className="mx-auto grid max-w-8xl gap-10 px-4 py-14 md:grid-cols-4">
         <div>
-          <div className="mb-4 [&_span]:!text-white">
+          <div className="mb-4">
             <TextLogo />
           </div>
-          <p className="text-sm leading-relaxed text-neutral-400">
+          <p className="text-sm leading-relaxed text-neutral-600">
             {lang === 'bn' ? settings.tagline_bn : settings.tagline_en}
           </p>
-          <p className="mt-3 text-sm text-neutral-500">
+          <p className="mt-3 text-sm text-neutral-600">
             {lang === 'bn'
               ? 'বাংলাদেশের বিশ্বস্ত অনলাইন শপ। ক্যাশ অন ডেলিভারিতে সারা দেশে ডেলিভারি।'
               : 'Bangladesh\u2019s trusted online store. Cash on delivery nationwide.'}
@@ -27,7 +27,7 @@ export function Footer() {
               href={settings.facebook_link}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-white/10 p-2.5 transition hover:bg-flame-600"
+              className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-flame-700"
               aria-label="Facebook"
             >
               <Facebook size={18} />
@@ -36,7 +36,7 @@ export function Footer() {
               href={`https://wa.me/${settings.whatsapp_number}`}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-white/10 p-2.5 transition hover:bg-mint-500"
+              className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-flame-700"
               aria-label="WhatsApp"
             >
               <MessageCircle size={18} />
@@ -45,13 +45,13 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">
             {lang === 'bn' ? 'ক্যাটাগরি' : 'Categories'}
           </h4>
           <ul className="space-y-2.5">
             {CATEGORIES.map((c) => (
               <li key={c}>
-                <Link to={`/shop?category=${encodeURIComponent(c)}`} className="text-sm text-neutral-400 transition hover:text-flame-400">
+                <Link to={`/shop?category=${encodeURIComponent(c)}`} className="text-sm text-neutral-600 transition hover:text-flame-600">
                   {cat(c)}
                 </Link>
               </li>
@@ -60,7 +60,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">
             {lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}
           </h4>
           <ul className="space-y-2.5">
@@ -73,7 +73,7 @@ export function Footer() {
               { to: '/privacy', label: tr('privacy') },
             ].map((l) => (
               <li key={l.to}>
-                <Link to={l.to} className="text-sm text-neutral-400 transition hover:text-flame-400">
+                <Link to={l.to} className="text-sm text-neutral-600 transition hover:text-flame-600">
                   {l.label}
                 </Link>
               </li>
@@ -82,10 +82,10 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-white">
+          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">
             {lang === 'bn' ? 'যোগাযোগ' : 'Get in Touch'}
           </h4>
-          <ul className="space-y-3 text-sm text-neutral-400">
+          <ul className="space-y-3 text-sm text-neutral-600">
             <li className="flex items-start gap-3">
               <MapPin size={16} className="mt-0.5 shrink-0 text-flame-500" />
               {lang === 'bn' ? 'আপনার ঠিকানা, খুলনা, বাংলাদেশ' : 'Your Address, Khulna, Bangladesh'}
@@ -101,7 +101,7 @@ export function Footer() {
           </ul>
           <div className="mt-5 flex flex-wrap gap-2">
             {['bKash', 'Nagad', 'Rocket', 'COD'].map((p) => (
-              <span key={p} className="rounded-md bg-white/10 px-3 py-1.5 text-xs font-bold">
+              <span key={p} className="rounded-md bg-white px-3 py-1.5 text-xs font-bold text-flame-700 shadow-sm">
                 {p}
               </span>
             ))}
@@ -109,7 +109,7 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
+      <div className="border-t border-orange-100">
         <div className="mx-auto flex max-w-8xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-neutral-500 sm:flex-row">
           <p>© {new Date().getFullYear()} Bazzo. {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
           <p>{lang === 'bn' ? 'ভালোবাসা দিয়ে তৈরি খুলনায়' : 'Made with care in Khulna'}</p>

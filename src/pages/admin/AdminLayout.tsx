@@ -11,14 +11,24 @@ export function useAdminApi() {
   const [token, setTokenState] = useState(() => localStorage.getItem(STORAGE_KEYS.adminToken) || '');
 
   const api = useCallback(async (action: string, options: RequestInit = {}, query = '') => {
-    const res = await fetch(`${FUNCTIONS_URL}/admin-api?action=${action}${query}`, {
-      ...options,
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${token}`,
-        ...(options.headers || {}),
-      },
-    });
+    if (!FUNCTIONS_URL) {
+      throw new Error('The Supabase connection is missing from this Netlify deployment.');
+    }
+
+    let res: Response;
+    try {
+      res = await fetch(`${FUNCTIONS_URL}/admin-api?action=${action}${query}`, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+          ...(options.headers || {}),
+        },
+      });
+    } catch {
+      throw new Error('Could not reach the admin service. Please redeploy Netlify after checking the Supabase connection settings.');
+    }
+
     const data = await res.json().catch(() => ({}));
     if (res.status === 401) {
       logout();
@@ -54,11 +64,11 @@ export function AdminLayout() {
   const email = localStorage.getItem(STORAGE_KEYS.adminEmail) || '';
 
   return (
-    <div className="flex min-h-screen bg-neutral-50">
-      <aside className="fixed inset-y-0 left-0 z-40 flex w-60 flex-col bg-ink text-white max-lg:hidden">
+    <div className="flex min-h-screen bg-orange-50/40">
+      <aside className="fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-orange-100 bg-white text-ink max-lg:hidden">
         <div className="flex items-center gap-3 px-6 py-6">
-          <img src="/BAZZO.png" alt="Bazzo" className="h-9 w-24 rounded-lg object-cover object-center" />
-          <span className="text-sm font-bold text-neutral-400">admin</span>
+          <img src="/BAZZO.png" alt="Bazzo" className="h-10 w-28 rounded-lg object-contain object-center" />
+          <span className="text-sm font-bold text-flame-600">admin</span>
         </div>
         <nav className="mt-4 flex-1 space-y-1 px-3">
           {NAV.map((n) => (
@@ -66,35 +76,35 @@ export function AdminLayout() {
               key={n.to}
               onClick={() => navigate(n.to)}
               className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                location.pathname.startsWith(n.to) ? 'bg-gradient-flame text-white' : 'text-neutral-400 hover:bg-white/10 hover:text-white'
+                location.pathname.startsWith(n.to) ? 'bg-gradient-flame text-white shadow-lg shadow-orange-200' : 'text-neutral-500 hover:bg-flame-50 hover:text-flame-700'
               }`}
             >
               <n.icon size={18} /> {n.label}
             </button>
           ))}
         </nav>
-        <div className="border-t border-white/10 p-4">
+        <div className="border-t border-orange-100 p-4">
           <p className="truncate px-2 text-xs text-neutral-500">{email}</p>
-          <button onClick={logout} className="mt-2 flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-neutral-400 transition hover:bg-white/10 hover:text-white">
+          <button onClick={logout} className="mt-2 flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-neutral-500 transition hover:bg-flame-50 hover:text-flame-700">
             <LogOut size={18} /> Sign out
           </button>
         </div>
       </aside>
 
       <main className="flex-1 lg:pl-60">
-        <div className="flex items-center gap-2 overflow-x-auto bg-ink px-4 py-3 text-white lg:hidden">
+        <div className="flex items-center gap-2 overflow-x-auto border-b border-orange-100 bg-white px-4 py-3 text-ink lg:hidden">
           {NAV.map((n) => (
             <button
               key={n.to}
               onClick={() => navigate(n.to)}
               className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold ${
-                location.pathname.startsWith(n.to) ? 'bg-gradient-flame' : 'bg-white/10'
+                location.pathname.startsWith(n.to) ? 'bg-gradient-flame text-white shadow-md shadow-orange-200' : 'bg-flame-50 text-neutral-600'
               }`}
             >
               <n.icon size={14} /> {n.label}
             </button>
           ))}
-          <button onClick={logout} className="shrink-0 rounded-full bg-white/10 p-2" aria-label="sign out"><LogOut size={14} /></button>
+          <button onClick={logout} className="shrink-0 rounded-full bg-flame-50 p-2 text-flame-700" aria-label="sign out"><LogOut size={14} /></button>
         </div>
         <div className="p-4 md:p-8">
           <Outlet />

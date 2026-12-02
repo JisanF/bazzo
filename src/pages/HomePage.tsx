@@ -115,7 +115,7 @@ export function HomePage() {
           return (
             <div key={b.id} className={`hero-slide absolute inset-0 ${i === slide ? 'opacity-100' : 'opacity-0'}`}>
               <img src={b.image_url} alt={ht.title} className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-950/80 via-orange-800/45 to-transparent" />
               <div className="absolute inset-0 flex items-center">
                 <div className="mx-auto w-full max-w-8xl px-5 sm:px-6 md:px-10">
                   <div className={`max-w-2xl ${i === slide ? 'animate-[fadeInUp_.8s_ease]' : ''}`}>
@@ -172,8 +172,8 @@ export function HomePage() {
       </section>
 
       {/* marquee strip */}
-      <div className="overflow-hidden bg-ink py-2.5">
-        <div className="flex w-max animate-marquee gap-10 text-sm font-semibold text-white/80">
+      <div className="overflow-hidden bg-flame-50 py-2.5">
+        <div className="flex w-max animate-marquee gap-10 text-sm font-semibold text-flame-800">
           {[0, 1].map((n) => (
             <div key={n} className="flex gap-10">
               {['CASH ON DELIVERY', 'DELIVERY IN 24-72 HOURS', '100% AUTHENTIC', 'EASY RETURNS', 'BEST PRICES IN BANGLADESH'].map((txt) => (
@@ -215,12 +215,12 @@ export function HomePage() {
         <section className="bg-gradient-to-r from-orange-50 via-white to-red-50 py-14">
           <div className="mx-auto max-w-8xl px-4">
             <Reveal>
-              <div className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-ink px-5 py-5 sm:px-6 md:flex-row md:items-center">
+              <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-orange-200 bg-white px-5 py-5 shadow-lg shadow-orange-100 sm:px-6 md:flex-row md:items-center">
                 <div>
-                  <h2 className="text-xl font-black text-white sm:text-2xl md:text-3xl">
+                  <h2 className="text-xl font-black text-flame-700 sm:text-2xl md:text-3xl">
                     ⚡ {tr('flashDeal')}
                   </h2>
-                  <p className="mt-1 text-sm text-neutral-400">
+                  <p className="mt-1 text-sm text-neutral-600">
                     {lang === 'bn' ? 'সীমিত সময়ের জন্য বিশেষ দাম' : 'Limited time, special prices'}
                   </p>
                 </div>

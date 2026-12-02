@@ -25,8 +25,8 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-neutral-100">
-      <div className="bg-ink text-white text-xs">
+    <header className="sticky top-0 z-50 border-b border-orange-100 bg-white/95 backdrop-blur">
+      <div className="bg-gradient-flame text-white text-xs"
         <div className="mx-auto flex max-w-8xl items-center justify-between px-4 py-2">
           <a href="tel:+8801344224546" className="flex items-center gap-2 font-medium min-w-0">
             <Phone size={12} className="shrink-0 text-flame-400" />
@@ -44,28 +44,29 @@ export function Header() {
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-8xl items-center gap-2 px-3 py-2.5 sm:gap-4 sm:px-4 sm:py-3">
-        <button className="lg:hidden -ml-1 p-2 active:scale-90" onClick={() => setMobileOpen(true)} aria-label="menu">
+      <div className="relative mx-auto flex max-w-8xl items-center gap-2 px-3 py-2.5 sm:gap-4 sm:px-4 sm:py-3">
+        <button className="-ml-1 p-2 active:scale-90 lg:hidden" onClick={() => setMobileOpen(true)} aria-label="menu">
           <Menu size={26} />
         </button>
 
-        <Link to="/" className="shrink-0">
-          <TextLogo />
-        </Link>
-
-        <form onSubmit={submitSearch} className="hidden md:flex flex-1 items-center">
-          <div className="flex w-full max-w-2xl items-center overflow-hidden rounded-full border-2 border-neutral-200 focus-within:border-flame-500 transition-colors">
+        <form onSubmit={submitSearch} className="hidden w-full max-w-md items-center md:flex">
+          <div className="group flex h-12 w-full items-center overflow-hidden rounded-full border-2 border-neutral-200 bg-white shadow-sm transition-all duration-300 focus-within:border-flame-500 focus-within:shadow-lg focus-within:shadow-orange-100">
+            <Search size={18} className="ml-4 shrink-0 text-neutral-400 transition-colors group-focus-within:text-flame-600" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={tr('searchPlaceholder')}
-              className="flex-1 bg-transparent px-5 py-2.5 text-sm outline-none"
+              className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
             />
-            <button type="submit" className="bg-gradient-flame px-6 py-2.5 text-white transition hover:opacity-90" aria-label="search">
-              <Search size={18} />
+            <button type="submit" className="mr-1.5 rounded-full bg-gradient-flame px-5 py-2.5 text-xs font-bold text-white transition hover:scale-105 active:scale-95" aria-label="search">
+              Search
             </button>
           </div>
         </form>
+
+        <Link to="/" className="absolute left-1/2 -translate-x-1/2 shrink-0 transition-transform duration-300 hover:scale-105">
+          <TextLogo />
+        </Link>
 
         <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
           <Link to="/wishlist" className="relative rounded-full p-2.5 active:scale-90 hover:bg-neutral-100" aria-label="wishlist">
@@ -89,15 +90,16 @@ export function Header() {
 
       {/* mobile search bar */}
       <form onSubmit={submitSearch} className="border-t border-neutral-100 px-3 pb-3 pt-2 md:hidden">
-        <div className="flex w-full items-center overflow-hidden rounded-full border-2 border-neutral-200 focus-within:border-flame-500 transition-colors">
+        <div className="group flex h-11 w-full items-center overflow-hidden rounded-full border-2 border-neutral-200 bg-white shadow-sm transition-all duration-300 focus-within:border-flame-500 focus-within:shadow-md focus-within:shadow-orange-100">
+          <Search size={17} className="ml-4 shrink-0 text-neutral-400 transition-colors group-focus-within:text-flame-600" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={tr('searchPlaceholder')}
-            className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm outline-none"
+            className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
           />
-          <button type="submit" className="bg-gradient-flame px-5 py-2 text-white" aria-label="search">
-            <Search size={18} />
+          <button type="submit" className="mr-1 rounded-full bg-gradient-flame px-4 py-2 text-xs font-bold text-white active:scale-95" aria-label="search">
+            Go
           </button>
         </div>
       </form>
@@ -181,7 +183,7 @@ export function Header() {
 export function TextLogo({ size = 'text-2xl' }: { size?: string }) {
   const { settings } = useStore();
   if (settings.logo_url) {
-    return <img src={settings.logo_url} alt="Bazzo" className="h-11 w-40 object-cover object-center" />;
+    return <img src={settings.logo_url} alt="Bazzo" className="h-11 w-36 object-contain object-center sm:h-12 sm:w-40" />;
   }
   return (
     <span className={`${size} font-black tracking-tight leading-none select-none`}>
