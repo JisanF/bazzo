@@ -1,0 +1,103 @@
+export interface Product {
+  id: string;
+  name: string;
+  slug: string;
+  description: string;
+  category: string;
+  price: number;
+  old_price: number | null;
+  discount_percent: number;
+  stock: number;
+  images: string[];
+  featured: boolean;
+  bestseller: boolean;
+  new_arrival: boolean;
+  flash_deal: boolean;
+  rating: number;
+  rating_count: number;
+  created_at: string;
+}
+
+export interface CartItem {
+  id: string;
+  name: string;
+  slug: string;
+  price: number;
+  image: string;
+  quantity: number;
+  stock: number;
+}
+
+export interface OrderFormData {
+  customer_name: string;
+  phone: string;
+  address: string;
+  district: string;
+  note: string;
+  payment_method: 'cod' | 'bkash' | 'nagad' | 'rocket';
+  trx_id: string;
+  screenshot_url: string;
+}
+
+export interface OrderRecord {
+  id?: string;
+  order_code: string;
+  customer_name: string;
+  items: Array<{ name: string; quantity: number; price: number }>;
+  subtotal: number;
+  delivery_charge: number;
+  total: number;
+  payment_method: string;
+  status: OrderStatus;
+  created_at: string;
+}
+
+export type OrderStatus = 'pending' | 'confirmed' | 'shipped' | 'delivered' | 'cancelled';
+
+export interface Banner {
+  id: string;
+  image_url: string;
+  title_en: string;
+  title_bn: string;
+  subtitle_en: string;
+  subtitle_bn: string;
+  badge: string;
+  cta_link: string;
+  sort_order: number;
+  active: boolean;
+}
+
+export interface StoreSettings {
+  store_name: string;
+  tagline_en: string;
+  tagline_bn: string;
+  bkash_number: string;
+  nagad_number: string;
+  rocket_number: string;
+  delivery_inside_khulna: number;
+  delivery_outside_khulna: number;
+  whatsapp_number: string;
+  facebook_link: string;
+  logo_url: string;
+  telegram_chat_id: string;
+  telegram_bot_token: string;
+}
+
+export const CATEGORIES = [
+  'Fashion',
+  'Cosmetics',
+  'Food',
+  'Electronics',
+  'Home',
+  'Beauty',
+  'Kids',
+  'Grocery',
+] as const;
+
+export const DISTRICTS = [
+  'Khulna', 'Dhaka', 'Chattogram', 'Sylhet', 'Rajshahi', 'Barishal', 'Rangpur',
+  'Mymensingh', 'Cumilla', 'Jashore', 'Bogura', 'Cox\u2019s Bazar', 'Dinajpur', 'Faridpur',
+  'Gazipur', 'Kushtia', 'Narayanganj', 'Narsingdi', 'Pabna', 'Tangail', 'Other',
+];
+
+export const ORDER_STATUS_FLOW: OrderStatus[] = ['pending', 'confirmed', 'shipped', 'delivered', 'cancelled'];

@@ -1,0 +1,149 @@
+import { useEffect, useState, useCallback } from 'react';
+import { useNavigate, Outlet, useLocation } from 'react-router-dom';
+import { FUNCTIONS_URL } from '../../lib/supabase';
+import { STORAGE_KEYS } from '../../lib/constants';
+import {
+  LayoutDashboard, Package, ShoppingCart, ImageIcon, Settings, Users,
+  LogOut, Loader2,
+} from 'lucide-react';
+
+export function useAdminApi() {
+  const [token, setTokenState] = useState(() => localStorage.getItem(STORAGE_KEYS.adminToken) || '');
+
+  const api = useCallback(async (action: string, options: RequestInit = {}, query = '') => {
+    const res = await fetch(`${FUNCTIONS_URL}/admin-api?action=${action}${query}`, {
+      ...options,
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+        ...(options.headers || {}),
+      },
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.status === 401) {
+      logout();
+      throw new Error('Session expired. Please sign in again.');
+    }
+    if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+    return data;
+  }, [token]);
+
+  const logout = () => {
+    localStorage.removeItem(STORAGE_KEYS.adminToken);
+    localStorage.removeItem(STORAGE_KEYS.adminEmail);
+    setTokenState('');
+    window.location.href = '/admin';
+  };
+
+  return { api, token, logout };
+}
+
+const NAV = [
+  { to: '/admin/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/admin/products', label: 'Products', icon: Package },
+  { to: '/admin/orders', label: 'Orders', icon: ShoppingCart },
+  { to: '/admin/banners', label: 'Banners', icon: ImageIcon },
+  { to: '/admin/visitors', label: 'Visitors', icon: Users },
+  { to: '/admin/settings', label: 'Settings', icon: Settings },
+];
+
+export function AdminLayout() {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { logout } = useAdminApi();
+  const email = localStorage.getItem(STORAGE_KEYS.adminEmail) || '';
+
+  return (
+    <div className="flex min-h-screen bg-neutral-50">
+      <aside className="fixed inset-y-0 left-0 z-40 flex w-60 flex-col bg-ink text-white max-lg:hidden">
+        <div className="flex items-center gap-3 px-6 py-6">
+          <img src="/BAZZO.png" alt="Bazzo" className="h-9 w-24 rounded-lg object-cover object-center" />
+          <span className="text-sm font-bold text-neutral-400">admin</span>
+        </div>
+        <nav className="mt-4 flex-1 space-y-1 px-3">
+          {NAV.map((n) => (
+            <button
+              key={n.to}
+              onClick={() => navigate(n.to)}
+              className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition ${
+                location.pathname.startsWith(n.to) ? 'bg-gradient-flame text-white' : 'text-neutral-400 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <n.icon size={18} /> {n.label}
+            </button>
+          ))}
+        </nav>
+        <div className="border-t border-white/10 p-4">
+          <p className="truncate px-2 text-xs text-neutral-500">{email}</p>
+          <button onClick={logout} className="mt-2 flex w-full items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold text-neutral-400 transition hover:bg-white/10 hover:text-white">
+            <LogOut size={18} /> Sign out
+          </button>
+        </div>
+      </aside>
+
+      <main className="flex-1 lg:pl-60">
+        <div className="flex items-center gap-2 overflow-x-auto bg-ink px-4 py-3 text-white lg:hidden">
+          {NAV.map((n) => (
+            <button
+              key={n.to}
+              onClick={() => navigate(n.to)}
+              className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold ${
+                location.pathname.startsWith(n.to) ? 'bg-gradient-flame' : 'bg-white/10'
+              }`}
+            >
+              <n.icon size={14} /> {n.label}
+            </button>
+          ))}
+          <button onClick={logout} className="shrink-0 rounded-full bg-white/10 p-2" aria-label="sign out"><LogOut size={14} /></button>
+        </div>
+        <div className="p-4 md:p-8">
+          <Outlet />
+        </div>
+      </main>
+    </div>
+  );
+}
+
+export function AdminLoading() {
+  return (
+    <div className="flex min-h-screen items-center justify-center bg-neutral-50">
+      <Loader2 size={36} className="animate-spin text-flame-600" />
+    </div>
+  );
+}
+
+export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: string; action?: React.ReactNode }) {
+  return (
+    <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 className="text-2xl font-black text-ink">{title}</h1>
+        {subtitle && <p className="mt-1 text-sm text-neutral-500">{subtitle}</p>}
+      </div>
+      {action}
+    </div>
+  );
+}
+
+export function AdminError({ message }: { message: string }) {
+  return <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{message}</p>;
+}
+
+export function useAdminData<T>(fetcher: () => Promise<T>, deps: unknown[] = []) {
+  const [data, setData] = useState<T | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const reload = useCallback(() => {
+    setLoading(true);
+    setError('');
+    fetcher()
+      .then(setData)
+      .catch((e) => setError(e.message))
+      .finally(() => setLoading(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
+
+  useEffect(() => { reload(); }, [reload]);
+
+  return { data, loading, error, reload, setData };
+}

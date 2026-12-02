@@ -1,0 +1,21 @@
+{
+  "projectId": "73374030",
+  "functions": {
+    "admin-api": {
+      "hasChanged": false,
+      "hash": "b93408c1b8646001dc893219721e4ae11c4e9dae352954031e41e75a76b3adac"
+    },
+    "create-order": {
+      "hasChanged": false,
+      "hash": "7065bb6fe7730f5fbef7938fc5b8ad9b05425abdece210f39be37314e9dfe937"
+    },
+    "track-order": {
+      "hasChanged": false,
+      "hash": "fe795413d379b3e96d762c47d3e2d088ff891a186936454c52f9518b27a30f70"
+    },
+    "track-visitor": {
+      "hasChanged": false,
+      "hash": "9fd34a5fe3564c5bf15387e54d856bd69966bf9d29d8cdc05439aa06ce5fa7fd"
+    }
+  }
+}

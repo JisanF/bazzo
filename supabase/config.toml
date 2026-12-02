@@ -1,0 +1,11 @@
+[functions.track-visitor]
+verify_jwt = false
+
+[functions.create-order]
+verify_jwt = false
+
+[functions.track-order]
+verify_jwt = false
+
+[functions.admin-api]
+verify_jwt = false
