@@ -1,8 +1,16 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+const supabaseUrl = String(import.meta.env.VITE_SUPABASE_URL ?? '').trim();
+const supabaseAnonKey = String(import.meta.env.VITE_SUPABASE_ANON_KEY ?? '').trim();
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+export const supabaseConfigError =
+  supabaseUrl && supabaseAnonKey
+    ? ''
+    : 'Vercel is missing VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY.';
 
-export const FUNCTIONS_URL = `${supabaseUrl}/functions/v1`;
+export const supabase = createClient(
+  supabaseUrl || 'https://placeholder.supabase.co',
+  supabaseAnonKey || 'placeholder-anon-key'
+);
+
+export const FUNCTIONS_URL = supabaseUrl ? `${supabaseUrl}/functions/v1` : '';

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
+import { supabaseConfigError } from './lib/supabase';
 import { VisitorTracker } from './components/VisitorTracker';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
@@ -95,7 +96,33 @@ function Shell() {
   );
 }
 
+function ConfigurationError() {
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-5 py-10">
+      <section className="w-full max-w-lg rounded-3xl bg-white p-7 shadow-xl sm:p-10">
+        <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-14 w-44 object-cover object-center" />
+        <div className="mt-7 rounded-2xl bg-red-50 p-5 text-red-800">
+          <h1 className="text-xl font-black">The store needs one deployment setting</h1>
+          <p className="mt-2 text-sm leading-relaxed">
+            Vercel has not provided the Supabase connection details to this deployment yet.
+          </p>
+        </div>
+        <div className="mt-6 space-y-3 text-sm text-neutral-600">
+          <p>In Vercel, open Project Settings → Environment Variables and add these exact names:</p>
+          <div className="rounded-xl bg-ink p-4 font-mono text-xs text-white">
+            <p>VITE_SUPABASE_URL</p>
+            <p className="mt-2">VITE_SUPABASE_ANON_KEY</p>
+          </div>
+          <p>Enable them for Production, save, then redeploy the project.</p>
+        </div>
+      </section>
+    </main>
+  );
+}
+
 export default function App() {
+  if (supabaseConfigError) return <ConfigurationError />;
+
   return (
     <StoreProvider>
       <BrowserRouter>
