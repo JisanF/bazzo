@@ -26,6 +26,7 @@
 - Track Order: phone-number lookup showing Pending → Confirmed → Shipped → Delivered / Cancelled
 - Admin dashboard: sales chart, low-stock alerts, visitor stats, product editor with live preview, order status buttons, banner manager, store settings, visitor log (IP, country+flag, city, device, page)
 - `.input` utility class used for form inputs (checkout, contact) — must be defined in global CSS
+- Runtime error recovery screen replaces blank/white screen on load failures or missing config
 
 ## Decisions, constraints & rationale
 
@@ -35,11 +36,14 @@
 - `.env.example` included with step-by-step Telegram bot setup instructions (token + chat ID from @BotFather)
 - Admin default credentials: `admin@bazzo.com` / `admin123` (changeable in Settings)
 - Store settings are admin-editable: bKash/Nagad/Rocket numbers, delivery charges, WhatsApp, Facebook, logo
+- Deployment target: **Netlify** (was Vercel — all Vercel config and tracking package removed)
+- Netlify config: `netlify.toml` with build settings + SPA redirect (`/* → /index.html 200`) for client-side routing
 - Build must pass type-check; prior type errors fixed in Home section typing, admin dashboard hook import, products-page input
+- Production build verified passing after Netlify migration
 
 ## Open questions & assumptions
 
 - Telegram bot token and chat ID assumed to be provided via environment variables; notifications won't fire until configured
-- Supabase project/credentials assumed provisioned; connection details managed outside repo
+- Supabase project/credentials assumed provisioned; `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` must be set in Netlify site env vars and redeployed
 - Admin credentials should be changed from default in production
-- No explicit deployment target specified
+- Vercel speed-insights package removed; no Vercel dependencies remain
