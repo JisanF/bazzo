@@ -180,7 +180,7 @@ export function AdminSettingsPage() {
             {pwMsg && <p className="rounded-xl bg-mint-500/10 px-4 py-3 text-sm font-semibold text-mint-600">{pwMsg}</p>}
             <button
               onClick={changePassword} disabled={pwSaving}
-              className="flex items-center gap-2 rounded-full bg-ink px-8 py-3 text-sm font-bold text-white disabled:opacity-60"
+              className="flex items-center gap-2 rounded-full bg-gradient-flame px-8 py-3 text-sm font-bold text-white shadow-md shadow-orange-200 disabled:opacity-60"
             >
               {pwSaving && <Loader2 size={16} className="animate-spin" />} Update Password
             </button>

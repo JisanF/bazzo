@@ -90,7 +90,7 @@ export function CheckoutPage() {
           {lang === 'bn' ? 'এই নম্বর সংরক্ষণ করুন, অর্ডার ট্র্যাক করতে কাজে লাগবে।' : 'Save this ID — you can use it to track your order.'}
         </p>
         <div className="mt-8 flex justify-center gap-3">
-          <Link to="/track" className="rounded-full bg-ink px-8 py-3 font-bold text-white">
+          <Link to="/track" className="rounded-full bg-gradient-flame px-8 py-3 font-bold text-white">
             {tr('trackOrder')}
           </Link>
           <Link to="/shop" className="rounded-full bg-neutral-100 px-8 py-3 font-bold text-ink">
@@ -205,7 +205,7 @@ export function CheckoutPage() {
                   <button
                     type="button"
                     onClick={() => { navigator.clipboard.writeText(payNumber); }}
-                    className="rounded-full bg-ink px-5 py-2 text-xs font-bold text-white"
+                    className="rounded-full bg-gradient-flame px-5 py-2 text-xs font-bold text-white"
                   >
                     Copy Number
                   </button>

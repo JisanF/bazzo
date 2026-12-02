@@ -106,7 +106,7 @@ export function HomePage() {
     <div>
       {/* ================= HERO SLIDER ================= */}
       <section
-        className="relative h-[380px] overflow-hidden bg-ink sm:h-[440px] md:h-[520px]"
+        className="relative h-[380px] overflow-hidden bg-flame-600 sm:h-[440px] md:h-[520px]"
         onTouchStart={onTouchStart}
         onTouchEnd={onTouchEnd}
       >
@@ -225,7 +225,7 @@ export function HomePage() {
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-sm font-semibold text-neutral-300">{tr('endsIn')}</span>
+                  <span className="text-sm font-semibold text-neutral-600">{tr('endsIn')}</span>
                   <Countdown target={flashEnd} boxClassName="!bg-flame-600" />
                 </div>
               </div>
@@ -247,7 +247,7 @@ export function HomePage() {
       />
 
       {/* ================= BEST SELLERS ================= */}
-      <div className="bg-neutral-50">
+      <div className="bg-orange-50/40">
         <ProductSection title={tr('bestSellers')} link="/shop" items={bestsellers} loading={loading} />
       </div>
 

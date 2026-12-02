@@ -27,7 +27,7 @@ function RuntimeError() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-5 py-10">
       <section className="w-full max-w-lg rounded-3xl bg-white p-7 text-center shadow-xl sm:p-10">
-        <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-14 w-44 object-cover object-center" />
+        <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-14 w-44 object-contain object-center" />
         <h1 className="mt-7 text-2xl font-black text-ink">Bazzo is taking a quick refresh</h1>
         <p className="mt-3 text-sm leading-relaxed text-neutral-500">
           The store could not finish loading. Please refresh this page. If the problem continues,
@@ -71,7 +71,7 @@ function StorefrontLayout() {
   return (
     <>
       <Header />
-      <main className="min-h-[60vh]">
+      <main className="page-enter min-h-[60vh]">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/shop" element={<ShopPage />} />
@@ -138,7 +138,7 @@ function ConfigurationError() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-5 py-10">
       <section className="w-full max-w-lg rounded-3xl bg-white p-7 shadow-xl sm:p-10">
-        <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-14 w-44 object-cover object-center" />
+        <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-14 w-44 object-contain object-center" />
         <div className="mt-7 rounded-2xl bg-red-50 p-5 text-red-800">
           <h1 className="text-xl font-black">The store needs two deployment settings</h1>
           <p className="mt-2 text-sm leading-relaxed">
@@ -147,7 +147,7 @@ function ConfigurationError() {
         </div>
         <div className="mt-6 space-y-3 text-sm text-neutral-600">
           <p>In Netlify, open Site configuration → Environment variables and add these exact names:</p>
-          <div className="rounded-xl bg-ink p-4 font-mono text-xs text-white">
+          <div className="rounded-xl bg-flame-50 p-4 font-mono text-xs font-bold text-flame-800">
             <p>VITE_SUPABASE_URL</p>
             <p className="mt-2">VITE_SUPABASE_ANON_KEY</p>
           </div>

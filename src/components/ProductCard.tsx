@@ -77,7 +77,7 @@ export function ProductCard({ product, compact = false }: Props) {
           <button
             onClick={() => addToCart(product)}
             disabled={!inStock}
-            className="rounded-full bg-ink p-3 text-white transition-all duration-200 hover:bg-flame-600 disabled:opacity-30 disabled:cursor-not-allowed active:scale-90"
+            className="rounded-full bg-gradient-flame p-3 text-white shadow-md shadow-orange-200 transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-orange-300 disabled:opacity-30 disabled:cursor-not-allowed active:scale-90"
             aria-label={tr('addToCart')}
           >
             <ShoppingBag size={18} />

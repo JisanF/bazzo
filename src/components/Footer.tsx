@@ -27,7 +27,7 @@ export function Footer() {
               href={settings.facebook_link}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-flame-700"
+              className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white"
               aria-label="Facebook"
             >
               <Facebook size={18} />
@@ -36,7 +36,7 @@ export function Footer() {
               href={`https://wa.me/${settings.whatsapp_number}`}
               target="_blank"
               rel="noreferrer"
-              className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-flame-700"
+              className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white"
               aria-label="WhatsApp"
             >
               <MessageCircle size={18} />

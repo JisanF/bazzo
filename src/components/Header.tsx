@@ -26,10 +26,10 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-orange-100 bg-white/95 backdrop-blur">
-      <div className="bg-gradient-flame text-white text-xs"
+      <div className="bg-gradient-flame text-white text-xs">
         <div className="mx-auto flex max-w-8xl items-center justify-between px-4 py-2">
           <a href="tel:+8801344224546" className="flex items-center gap-2 font-medium min-w-0">
-            <Phone size={12} className="shrink-0 text-flame-400" />
+            <Phone size={12} className="shrink-0 text-white" />
             <span className="truncate">
               {lang === 'bn' ? 'অর্ডারের জন্য কল: +৮৮০১৩৪৪২২৪৫৪৬' : 'Call to order: +8801344224546'}
             </span>

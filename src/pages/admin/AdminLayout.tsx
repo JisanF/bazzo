@@ -91,7 +91,7 @@ export function AdminLayout() {
         </div>
       </aside>
 
-      <main className="flex-1 lg:pl-60">
+      <main className="page-enter flex-1 lg:pl-60">
         <div className="flex items-center gap-2 overflow-x-auto border-b border-orange-100 bg-white px-4 py-3 text-ink lg:hidden">
           {NAV.map((n) => (
             <button
