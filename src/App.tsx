@@ -1,4 +1,4 @@
-import { Component, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
 import { supabaseConfigError } from './lib/supabase';
@@ -6,22 +6,25 @@ import { VisitorTracker } from './components/VisitorTracker';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
-import { HomePage } from './pages/HomePage';
-import { ShopPage } from './pages/ShopPage';
-import { ProductDetailPage } from './pages/ProductDetailPage';
-import { CartPage } from './pages/CartPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { TrackOrderPage } from './pages/TrackOrderPage';
-import { WishlistPage } from './pages/WishlistPage';
-import { AboutPage, ContactPage, FaqPage, PrivacyPage } from './pages/InfoPages';
-import { AdminLoginPage } from './pages/admin/AdminLoginPage';
-import { AdminLayout } from './pages/admin/AdminLayout';
-import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
-import { AdminProductsPage } from './pages/admin/AdminProductsPage';
-import { AdminOrdersPage } from './pages/admin/AdminOrdersPage';
-import { AdminBannersPage } from './pages/admin/AdminBannersPage';
-import { AdminSettingsPage } from './pages/admin/AdminSettingsPage';
-import { AdminVisitorsPage } from './pages/admin/AdminVisitorsPage';
+const HomePage = lazy(() => import('./pages/HomePage').then(({ HomePage: page }) => ({ default: page })));
+const ShopPage = lazy(() => import('./pages/ShopPage').then(({ ShopPage: page }) => ({ default: page })));
+const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then(({ ProductDetailPage: page }) => ({ default: page })));
+const CartPage = lazy(() => import('./pages/CartPage').then(({ CartPage: page }) => ({ default: page })));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then(({ CheckoutPage: page }) => ({ default: page })));
+const TrackOrderPage = lazy(() => import('./pages/TrackOrderPage').then(({ TrackOrderPage: page }) => ({ default: page })));
+const WishlistPage = lazy(() => import('./pages/WishlistPage').then(({ WishlistPage: page }) => ({ default: page })));
+const AboutPage = lazy(() => import('./pages/InfoPages').then(({ AboutPage: page }) => ({ default: page })));
+const ContactPage = lazy(() => import('./pages/InfoPages').then(({ ContactPage: page }) => ({ default: page })));
+const FaqPage = lazy(() => import('./pages/InfoPages').then(({ FaqPage: page }) => ({ default: page })));
+const PrivacyPage = lazy(() => import('./pages/InfoPages').then(({ PrivacyPage: page }) => ({ default: page })));
+const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage').then(({ AdminLoginPage: page }) => ({ default: page })));
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout').then(({ AdminLayout: page }) => ({ default: page })));
+const AdminDashboardPage = lazy(() => import('./pages/admin/AdminDashboardPage').then(({ AdminDashboardPage: page }) => ({ default: page })));
+const AdminProductsPage = lazy(() => import('./pages/admin/AdminProductsPage').then(({ AdminProductsPage: page }) => ({ default: page })));
+const AdminOrdersPage = lazy(() => import('./pages/admin/AdminOrdersPage').then(({ AdminOrdersPage: page }) => ({ default: page })));
+const AdminBannersPage = lazy(() => import('./pages/admin/AdminBannersPage').then(({ AdminBannersPage: page }) => ({ default: page })));
+const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage').then(({ AdminSettingsPage: page }) => ({ default: page })));
+const AdminVisitorsPage = lazy(() => import('./pages/admin/AdminVisitorsPage').then(({ AdminVisitorsPage: page }) => ({ default: page })));
 import { STORAGE_KEYS } from './lib/constants';
 
 function RuntimeError() {
@@ -68,12 +71,26 @@ function ScrollToTop() {
   return null;
 }
 
+function PageLoading() {
+  return (
+    <div className="flex min-h-[60vh] items-center justify-center bg-white px-6 py-16">
+      <div className="text-center">
+        <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-12 w-40 object-contain" />
+        <div className="mx-auto mt-6 h-1.5 w-28 overflow-hidden rounded-full bg-orange-100">
+          <div className="h-full w-1/2 animate-[loadingBar_1.1s_ease-in-out_infinite] rounded-full bg-gradient-flame" />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function StorefrontLayout() {
   return (
     <>
       <Header />
       <main className="page-enter min-h-[60vh]">
-        <Routes>
+        <Suspense fallback={<PageLoading />}>
+          <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/shop" element={<ShopPage />} />
           <Route path="/product/:slug" element={<ProductDetailPage />} />
@@ -85,8 +102,9 @@ function StorefrontLayout() {
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/faq" element={<FaqPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
       <FloatingWhatsApp />
@@ -107,8 +125,9 @@ function AdminRoutes() {
   if (authed === null) return null;
 
   return (
-    <Routes>
-      <Route
+    <Suspense fallback={<PageLoading />}>
+      <Routes>
+        <Route
         path="/admin"
         element={authed ? <Navigate to="/admin/dashboard" replace /> : <AdminLoginPage onLogin={() => setAuthed(true)} />}
       />
@@ -120,8 +139,9 @@ function AdminRoutes() {
         <Route path="/admin/visitors" element={<AdminVisitorsPage />} />
         <Route path="/admin/settings" element={<AdminSettingsPage />} />
       </Route>
-      <Route path="*" element={<Navigate to="/admin" replace />} />
-    </Routes>
+        <Route path="*" element={<Navigate to="/admin" replace />} />
+      </Routes>
+    </Suspense>
   );
 }
 

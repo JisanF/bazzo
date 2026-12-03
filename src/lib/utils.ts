@@ -1,8 +1,11 @@
 import { STORAGE_KEYS } from './constants';
 
 export function getStoredLang(): 'en' | 'bn' {
-  const v = localStorage.getItem(STORAGE_KEYS.language);
-  return v === 'bn' ? 'bn' : 'en';
+  try {
+    return localStorage.getItem(STORAGE_KEYS.language) === 'bn' ? 'bn' : 'en';
+  } catch {
+    return 'en';
+  }
 }
 
 export function getStoredCart<T>(): T[] {
