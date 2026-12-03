@@ -34,12 +34,12 @@
 - Four serverless functions handle Telegram notifications (page visits + new orders); `.env.example` documents bot setup (token + chat ID from @BotFather)
 - Admin default credentials: `admin@bazzo.com` / `admin123` (changeable in Settings)
 - Store settings admin-editable: bKash/Nagad/Rocket numbers, delivery charges, WhatsApp, Facebook, logo
-- Deployment target: **Netlify** (`netlify.toml` with build settings + SPA redirect `/* → /index.html 200`); all Vercel config/tracking removed
+- Deployment target: **Cloudflare Pages** with the custom domain `bazzo.new.tg`; GitHub stores the source and Supabase provides the database and edge functions
 - User shared a Next.js server snippet at one point — rejected; app is React + Vite, not Next.js
 
 ## Open questions & assumptions
 
 - Telegram notifications won't fire until bot token/chat ID env vars are configured
-- Supabase env vars (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) should be set in Netlify site env vars and redeployed
+- Cloudflare Pages should build with `npm run build` and publish the `dist` directory; the Supabase client includes the supplied public project connection for preview and deployment consistency
 - Admin credentials should be changed from default in production
 - Publishable (anon) key is safe client-side, but RLS policies should be reviewed, especially for the admin panel

@@ -36,7 +36,7 @@ Deno.serve(async (req: Request) => {
         p_email: email.trim().toLowerCase(),
         p_password: password,
       });
-      if (error) return json({ error: "Login failed" }, 500);
+      if (error) return json({ error: "Admin authentication service is unavailable" }, 503);
       const row = data && data[0];
       if (!row || !row.token) return json({ error: "Invalid email or password" }, 401);
       return json({ token: row.token, email: row.email });

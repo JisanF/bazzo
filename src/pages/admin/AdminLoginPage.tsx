@@ -17,7 +17,7 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
     setLoading(true);
     try {
       if (!FUNCTIONS_URL) {
-        throw new Error('The Supabase connection is missing from this Netlify deployment.');
+        throw new Error('The Supabase connection is unavailable.');
       }
 
       let res: Response;
@@ -28,7 +28,7 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
           body: JSON.stringify({ email, password }),
         });
       } catch {
-        throw new Error('Could not reach the admin service. Please redeploy Netlify after checking the Supabase connection settings.');
+        throw new Error('Could not reach the admin service. Please try again after the Cloudflare deployment finishes.');
       }
 
       const data = await res.json().catch(() => ({}));

@@ -32,7 +32,7 @@ function RuntimeError() {
         <h1 className="mt-7 text-2xl font-black text-ink">Bazzo is taking a quick refresh</h1>
         <p className="mt-3 text-sm leading-relaxed text-neutral-500">
           The store could not finish loading. Please refresh this page. If the problem continues,
-          check that the Netlify deployment has the two Supabase environment variables enabled.
+          check that the Cloudflare deployment is connected to the Supabase project.
         </p>
         <button
           type="button"
@@ -142,18 +142,18 @@ function ConfigurationError() {
       <section className="w-full max-w-lg rounded-3xl bg-white p-7 shadow-xl sm:p-10">
         <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-14 w-44 object-contain object-center" />
         <div className="mt-7 rounded-2xl bg-red-50 p-5 text-red-800">
-          <h1 className="text-xl font-black">The store needs two deployment settings</h1>
+          <h1 className="text-xl font-black">The store connection is unavailable</h1>
           <p className="mt-2 text-sm leading-relaxed">
-            Netlify has not provided the Supabase connection details to this deployment yet.
+            This deployment could not load the Supabase connection details yet.
           </p>
         </div>
         <div className="mt-6 space-y-3 text-sm text-neutral-600">
-          <p>In Netlify, open Site configuration → Environment variables and add these exact names:</p>
+          <p>Check that the Cloudflare Pages project is connected to the correct Supabase project:</p>
           <div className="rounded-xl bg-flame-50 p-4 font-mono text-xs font-bold text-flame-800">
             <p>VITE_SUPABASE_URL</p>
             <p className="mt-2">VITE_SUPABASE_ANON_KEY</p>
           </div>
-          <p>Enable them for the published site, save, then redeploy the project.</p>
+          <p>Save the Cloudflare Pages settings and deploy the project again.</p>
         </div>
       </section>
     </main>

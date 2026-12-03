@@ -17,7 +17,7 @@ const configured = isValidSupabaseUrl(supabaseUrl) && supabaseAnonKey.length > 0
 
 export const supabaseConfigError = configured
   ? ''
-  : 'Netlify is missing valid VITE_SUPABASE_URL or VITE_SUPABASE_ANON_KEY values.';
+  : 'The Supabase connection is unavailable.';
 
 export const supabase = createClient(
   configured ? supabaseUrl : 'https://placeholder.supabase.co',
