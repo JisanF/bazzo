@@ -73,6 +73,16 @@ Deno.serve(async (req: Request) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
+    // One notification per person: same country + source + device counts once.
+    const { data: existing } = await supabase
+      .from("visitors")
+      .select("id")
+      .eq("country", country || "Unknown")
+      .eq("source", source)
+      .eq("device", device)
+      .limit(1);
+    const isFirstOfKind = !existing || existing.length === 0;
+
     const { error: insertError } = await supabase.from("visitors").insert({
       country: country || "Unknown",
       country_code: countryCode,
@@ -81,7 +91,40 @@ Deno.serve(async (req: Request) => {
     });
     if (insertError) return json({ error: insertError.message }, 500);
 
-    return json({ ok: true });
+    if (isFirstOfKind) {
+      try {
+        const { data: config } = await supabase
+          .from("settings")
+          .select("telegram_bot_token, telegram_chat_id, telegram_chat_ids")
+          .eq("id", 1)
+          .maybeSingle();
+        const token = config?.telegram_bot_token || Deno.env.get("TELEGRAM_BOT_TOKEN") || "";
+        const chatIds: string[] = [];
+        const primary = String(config?.telegram_chat_id || Deno.env.get("TELEGRAM_CHAT_ID") || "").trim();
+        if (primary) chatIds.push(primary);
+        for (const extra of String(config?.telegram_chat_ids || "").split(/[\s,;]+/)) {
+          const id = extra.trim();
+          if (id && !chatIds.includes(id)) chatIds.push(id);
+        }
+        if (token && chatIds.length) {
+          const dhaka = new Date().toLocaleString("en-GB", {
+            timeZone: "Asia/Dhaka", hour12: true, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit",
+          });
+          const text = `👋 New visitor type on Bazzo\nCountry: ${country || "Unknown"}\nFound via: ${source}\nDevice: ${device}\nTime: ${dhaka}`;
+          for (const chatId of chatIds) {
+            await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ chat_id: chatId, text }),
+            }).catch(() => {});
+          }
+        }
+      } catch {
+        // Visitor notification is best-effort and never blocks tracking.
+      }
+    }
+
+    return json({ ok: true, first_of_kind: isFirstOfKind });
   } catch (err) {
     return json({ error: err instanceof Error ? err.message : "Unknown error" }, 500);
   }

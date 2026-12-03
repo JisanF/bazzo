@@ -207,7 +207,7 @@ Deno.serve(async (req: Request) => {
           "store_name", "tagline_en", "tagline_bn", "bkash_number", "nagad_number",
           "rocket_number", "delivery_inside_khulna", "delivery_outside_khulna",
           "whatsapp_number", "facebook_link", "logo_url",
-          "telegram_chat_id", "telegram_bot_token",
+          "telegram_chat_id", "telegram_chat_ids", "telegram_bot_token",
         ];
         const fields: Record<string, unknown> = {};
         for (const k of allowed) {

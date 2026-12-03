@@ -5,6 +5,7 @@ import { useProducts } from '../hooks/useProducts';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
 import { formatTaka, computeDiscount } from '../lib/constants';
+import { mediaKind, embedUrl, isHttpUrl } from '../lib/media';
 import type { Product } from '../lib/types';
 import {
   Star, Heart, Share2, ShoppingBag, Zap, Minus, Plus, ChevronRight, Truck, ShieldCheck, Check,
@@ -162,6 +163,33 @@ export function ProductDetailPage() {
           </div>
 
           <p className="mt-6 leading-relaxed text-neutral-600">{product.description}</p>
+
+          {(product.media_urls || []).filter(isHttpUrl).length > 0 && (
+            <div className="mt-6 space-y-4">
+              {product.media_urls.filter(isHttpUrl).map((url, i) => {
+                const kind = mediaKind(url);
+                if (kind === 'image') {
+                  return <img key={i} src={url} alt={`${product.name} detail ${i + 1}`} loading="lazy" className="w-full rounded-2xl object-cover" />;
+                }
+                if (kind === 'video') {
+                  return <video key={i} src={url} controls preload="metadata" className="w-full rounded-2xl bg-black" />;
+                }
+                return (
+                  <div key={i} className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
+                    <iframe
+                      src={embedUrl(url)}
+                      title={`${product.name} video ${i + 1}`}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      className="absolute inset-0 h-full w-full"
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <div className="flex items-center overflow-hidden rounded-full border-2 border-neutral-200">

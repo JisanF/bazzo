@@ -13,6 +13,7 @@ export interface Product {
   bestseller: boolean;
   new_arrival: boolean;
   flash_deal: boolean;
+  media_urls: string[];
   rating: number;
   rating_count: number;
   created_at: string;
@@ -79,6 +80,7 @@ export interface StoreSettings {
   facebook_link: string;
   logo_url: string;
   telegram_chat_id: string;
+  telegram_chat_ids: string;
   telegram_bot_token: string;
 }
 

@@ -3,11 +3,11 @@
   "functions": {
     "admin-api": {
       "hasChanged": false,
-      "hash": "ea2ef52c3dd3848756efa12cbac83970f0bf39d2226d3aad5f653ec3ad108811"
+      "hash": "6f685086a822bdb03fb8cbd0414762c4cb2124fefd46770947707eed95fe535b"
     },
     "create-order": {
       "hasChanged": false,
-      "hash": "1d51086e577395fcfc078f8baf0c75181fc0fb9c4b81d7adb1578cbb44ffbdb1"
+      "hash": "932498684724c4b900f9314fa0413d6d88913d40f3e9e96b1591d95a199002bc"
     },
     "track-order": {
       "hasChanged": false,
@@ -15,7 +15,11 @@
     },
     "track-visitor": {
       "hasChanged": false,
-      "hash": "56846bdaacf35f56d18aed68e5610585c73be3201ac4006f05e4556f4c8c4634"
+      "hash": "24f15b42a14fe59b891e0afb7932d8c647d1011ab0bc82822df40ad0d5285bf1"
+    },
+    "support-message": {
+      "hasChanged": false,
+      "hash": "276c03e264f344e985c22e5a2456b2865eca24cafe33a107077a6ea3efca5eed"
     }
   }
 }

@@ -116,7 +116,8 @@ export function AdminSettingsPage() {
             <Send size={18} className="text-flame-600" /> Telegram Notifications
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-neutral-500">
-            Paste your Telegram chat ID and bot token here — only new orders will be sent to your Telegram. Create a bot with{' '}
+            Telegram sends you a message for every new order, customer support messages, and a
+            one-time alert for each new visitor type (country + source + device). Create a bot with{' '}
             <span className="font-bold text-ink">@BotFather</span> in Telegram (send it
             <span className="font-bold text-ink"> /newbot</span>), copy the token it gives you, and
             your user ID is what <span className="font-bold text-ink">@userinfobot</span> shows.
@@ -143,6 +144,20 @@ export function AdminSettingsPage() {
                 dir="ltr" placeholder="7123456789:AAH..." type="password" autoComplete="off"
                 className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-sm outline-none focus:border-flame-500"
               />
+            </label>
+            <label className="block">
+              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">
+                Additional Telegram Accounts (optional)
+              </span>
+              <input
+                value={settings.telegram_chat_ids ?? ''}
+                onChange={(e) => setSettings({ ...settings, telegram_chat_ids: e.target.value })}
+                dir="ltr" placeholder="987654321, 123456789" autoComplete="off"
+                className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-sm outline-none focus:border-flame-500"
+              />
+              <span className="mt-1 block text-[11px] text-neutral-400">
+                Add more chat IDs separated by commas. Every order, support message, and first-time visitor alert goes to all of them.
+              </span>
             </label>
             <p className="rounded-xl bg-flame-50 px-4 py-3 text-xs font-medium leading-relaxed text-neutral-600">
               Saved securely on the server. Visitors and customers can never see your token — only

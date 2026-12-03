@@ -164,7 +164,6 @@ export function CheckoutPage() {
   }
 
   const payNumber = payment === 'bkash' ? settings.bkash_number : payment === 'nagad' ? settings.nagad_number : payment === 'rocket' ? settings.rocket_number : '';
-
   return (
     <div className="mx-auto max-w-8xl px-4 py-10">
       <button onClick={() => navigate('/cart')} className="mb-6 flex items-center gap-2 text-sm font-semibold text-neutral-500 hover:text-flame-600"><ArrowLeft size={16} /> Back to Cart</button>

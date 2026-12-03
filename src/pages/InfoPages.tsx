@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext';
 import { Reveal } from '../components/Reveal';
-import { Mail, MapPin, Phone, MessageCircle, Facebook, Send, ChevronDown, Music2 } from 'lucide-react';
+import { Mail, MapPin, Phone, MessageCircle, Facebook, Send, ChevronDown, Music2, Loader2 } from 'lucide-react';
+import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 
 export function AboutPage() {
   const { lang } = useStore();
@@ -55,6 +56,9 @@ export function AboutPage() {
 export function ContactPage() {
   const { settings, lang } = useStore();
   const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({ name: '', phone: '', message: '' });
+  const [sending, setSending] = useState(false);
+  const [sendErr, setSendErr] = useState(false);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-14">
@@ -92,7 +96,23 @@ export function ContactPage() {
         </div>
 
         <form
-          onSubmit={(e) => { e.preventDefault(); setSent(true); }}
+          onSubmit={async (e) => {
+            e.preventDefault();
+            setSending(true); setSendErr(false);
+            try {
+              const res = await fetch(`${FUNCTIONS_URL}/support-message`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', apikey: supabaseAnonKey },
+                body: JSON.stringify(form),
+              });
+              if (!res.ok) throw new Error('send failed');
+              setSent(true);
+            } catch {
+              setSendErr(true);
+            } finally {
+              setSending(false);
+            }
+          }}
           className="h-fit rounded-2xl border border-neutral-100 bg-white p-6 shadow-sm"
         >
           <h2 className="text-lg font-black text-ink">{lang === 'bn' ? 'মেসেজ পাঠান' : 'Send us a Message'}</h2>
@@ -102,11 +122,12 @@ export function ContactPage() {
             </div>
           ) : (
             <div className="mt-5 space-y-4">
-              <input required placeholder={lang === 'bn' ? 'আপনার নাম' : 'Your name'} className="input" />
-              <input required placeholder={lang === 'bn' ? 'ফোন নম্বর' : 'Phone number'} dir="ltr" className="input" />
-              <textarea required rows={4} placeholder={lang === 'bn' ? 'আপনার বার্তা...' : 'Your message...'} className="input resize-none" />
-              <button type="submit" className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-flame py-3 font-bold text-white transition hover:opacity-90">
-                <Send size={16} /> {lang === 'bn' ? 'পাঠান' : 'Send Message'}
+              <input required placeholder={lang === 'bn' ? 'আপনার নাম' : 'Your name'} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input" />
+              <input required placeholder={lang === 'bn' ? 'ফোন নম্বর' : 'Phone number'} dir="ltr" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="input" />
+              <textarea required rows={4} placeholder={lang === 'bn' ? 'আপনার বার্তা...' : 'Your message...'} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input resize-none" />
+              {sendErr && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{lang === 'bn' ? 'মেসেজ পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।' : 'Could not send the message. Please try again.'}</p>}
+              <button type="submit" disabled={sending} className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-flame py-3 font-bold text-white transition hover:opacity-90 disabled:opacity-60">
+                {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />} {lang === 'bn' ? 'পাঠান' : 'Send Message'}
               </button>
             </div>
           )}

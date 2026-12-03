@@ -13,6 +13,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   facebook_link: 'https://www.facebook.com/bazzobd',
   logo_url: '/BAZZO.png',
   telegram_chat_id: '',
+  telegram_chat_ids: '',
   telegram_bot_token: '',
 };
 

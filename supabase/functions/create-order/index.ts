@@ -12,7 +12,7 @@ const ALLOWED_SCREENSHOT_TYPES = new Set(["image/jpeg", "image/png", "image/webp
 
 type OrderItem = { id: string; name: string; price: number; quantity: number };
 
-type PaymentMethod = "cod" | "bkash" | "nagad";
+type PaymentMethod = "cod" | "bkash" | "nagad" | "rocket";
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -68,7 +68,7 @@ Deno.serve(async (req: Request) => {
       typeof address !== "string" || !address.trim() ||
       typeof district !== "string" || !district.trim() ||
       !Array.isArray(items) || items.length === 0 ||
-      !["cod", "bkash", "nagad"].includes(payment)
+      !["cod", "bkash", "nagad", "rocket"].includes(payment)
     ) return json({ error: "Invalid order data" }, 400);
 
     let screenshotBytes: Uint8Array | null = null;
@@ -101,11 +101,20 @@ Deno.serve(async (req: Request) => {
     const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
     let token = Deno.env.get("TELEGRAM_BOT_TOKEN");
-    let chatId = Deno.env.get("TELEGRAM_CHAT_ID");
+    const chatIds: string[] = [];
     try {
-      const { data: config } = await supabase.from("settings").select("telegram_bot_token, telegram_chat_id").eq("id", 1).maybeSingle();
+      const { data: config } = await supabase
+        .from("settings")
+        .select("telegram_bot_token, telegram_chat_id, telegram_chat_ids")
+        .eq("id", 1)
+        .maybeSingle();
       if (config?.telegram_bot_token) token = config.telegram_bot_token;
-      if (config?.telegram_chat_id) chatId = config.telegram_chat_id;
+      const primary = String(config?.telegram_chat_id || Deno.env.get("TELEGRAM_CHAT_ID") || "").trim();
+      if (primary) chatIds.push(primary);
+      for (const extra of String(config?.telegram_chat_ids || "").split(/[\s,;]+/)) {
+        const id = extra.trim();
+        if (id && !chatIds.includes(id)) chatIds.push(id);
+      }
     } catch {
       // A notification settings lookup must never block order creation.
     }
@@ -127,16 +136,18 @@ Deno.serve(async (req: Request) => {
     if (error) return json({ error: error.message }, 500);
 
     const lines = cleanItems.map((item) => `${item.name} x${item.quantity} = ৳${item.price * item.quantity}`).join("\n");
-    const payLabel: Record<PaymentMethod, string> = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad" };
+    const payLabel: Record<PaymentMethod, string> = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad", rocket: "Rocket" };
     const dhaka = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka", hour12: true, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
     const message = `🛒 New Order on Bazzo\nOrder ID: ${data.order_code}\nPhone: ${cleanPhone}\nAddress: ${cleanAddress}, ${cleanDistrict}\nProducts:\n${lines}\nTotal: ৳${cleanTotal} (Delivery ৳${cleanDelivery})\nPayment: ${payLabel[payment]}\nTime: ${dhaka}`;
 
-    if (token && chatId) {
+    if (token && chatIds.length) {
       try {
-        const delivered = payment === "cod"
-          ? await sendMessage(token, chatId, message)
-          : await sendPhoto(token, chatId, screenshotBytes!, screenshot_mime, message);
-        if (!delivered) await sendMessage(token, chatId, `${message}\nPayment screenshot attachment could not be delivered.`);
+        for (const chatId of chatIds) {
+          const delivered = payment === "cod"
+            ? await sendMessage(token, chatId, message)
+            : await sendPhoto(token, chatId, screenshotBytes!, screenshot_mime, message);
+          if (!delivered) await sendMessage(token, chatId, `${message}\nPayment screenshot attachment could not be delivered.`);
+        }
       } catch {
         // The order is already saved; Telegram is best-effort.
       }
