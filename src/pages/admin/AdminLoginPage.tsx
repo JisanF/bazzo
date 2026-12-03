@@ -53,8 +53,8 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
           <div className="mx-auto flex h-20 w-48 items-center justify-center rounded-2xl bg-white">
             <img src="/BAZZO.png" alt="Bazzo" className="h-20 w-48 object-contain object-center" />
           </div>
-          <div className="mt-5 flex items-center justify-center gap-2 text-2xl font-black text-ink"><Lock size={20} className="text-flame-600" /> Bazzo Admin</div>
-          <p className="mt-1 text-sm text-neutral-400">Sign in to manage your store</p>
+          <div className="mt-5 flex items-center justify-center gap-2 text-2xl font-black text-ink"><Lock size={20} className="text-flame-600" /> Bazzo Administrator</div>
+          <p className="mt-1 text-sm text-neutral-400">SHOP MANAGEMENT PANEL</p>
         </div>
 
         {error && (
@@ -65,7 +65,7 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
 
         <div className="mt-6 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">Email</label>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">secret code 🤠</label>
             <input
               type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@bazzo.com" dir="ltr"
@@ -73,7 +73,7 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
             />
           </div>
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">Password</label>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">Password 🔑</label>
             <input
               type="password" required value={password} onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••" dir="ltr"
@@ -90,7 +90,7 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
         </button>
 
         <p className="mt-5 text-center text-xs text-neutral-400">
-          Default: admin@bazzo.com / admin123 — change it in Settings
+          ⚠️ NotForYou: bazzo administrator only / user or hacker — not allowed ❌
         </p>
         <button type="button" onClick={() => navigate('/')} className="mt-3 block w-full text-center text-xs font-semibold text-neutral-400 hover:text-flame-600">
           ← Back to store
