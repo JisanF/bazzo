@@ -18,28 +18,29 @@
 - Scroll-in animations; hero slider (admin-managed banners), scrolling offer strip, category circles
 - Flash Deal card with live countdown resetting at midnight Dhaka time
 - Product cards with discount %, stock badge, rating; product page with gallery, quantity picker, Add to Cart / Buy Now, wishlist, share, related products
-- Shop filters: category, price slider, rating, search, sort (Newest/Low/High/Popular)
+- Shop filters: category, price slider, rating, search, sort
 - Cart/Checkout: full editing, delivery charge auto-calc (inside vs outside Khulna)
 - Payment UI: Cash on Delivery + bKash/Nagad/Rocket (send-money number + TrxID input)
 - Track Order: phone-number lookup showing Pending → Confirmed → Shipped → Delivered / Cancelled
-- Admin dashboard: sales chart, low-stock alerts, visitor stats, product editor with live preview, order status buttons, banner manager, store settings, visitor log (IP, country+flag, city, device, page)
+- Admin dashboard: sales chart, low-stock alerts, visitor stats, product editor with live preview, order status buttons, banner manager, store settings, visitor log
 - `.input` utility class for form inputs — must be defined in global CSS
 - Runtime error recovery screen replaces blank/white screen on load failures or missing config
 
 ## Decisions, constraints & rationale
 
 - Stack: Vite + React (JSX), Tailwind CSS, Lucide React icons, `@/` path alias → `src/`; no extra UI/icon packages
-- Supabase as database backend — **project connected and verified**: URL `https://oqgnmvgtbtvnsplkzeob.supabase.co` with provided publishable key; existing tables confirmed (products, banners, settings, orders, subscriptions)
-- Production build passes with the live Supabase connection
+- Supabase backend (project `oqgnmvgtbtvnsplkzeob`): tables products, banners, settings, orders, subscriptions; publishable key baked into the client at build time — **no environment variables required on any host**
+- **Locked deployment plan (user confirmed):** build in Bolt → source on GitHub → database Supabase → hosting on Cloudflare Pages at domain `bazzo.new.tg`. Do not reintroduce or mention Netlify/Vercel; all Netlify/Vercel files were purged and a Cloudflare Pages config (`npm run build` → `dist`) added
+- **Admin login bug (2-day issue) fixed:** root cause was the DB login check not resolving the password-hash helper (missing `search_path` for `crypt`/`gen_salt`) plus a missing admin row — not the Supabase connection. Fixed and verified at DB level
+- Admin credentials: `admin@bazzo.com` / `admin123` — user must change password in Admin → Settings
 - Four serverless functions handle Telegram notifications (page visits + new orders); `.env.example` documents bot setup (token + chat ID from @BotFather)
-- Admin default credentials: `admin@bazzo.com` / `admin123` (changeable in Settings)
 - Store settings admin-editable: bKash/Nagad/Rocket numbers, delivery charges, WhatsApp, Facebook, logo
-- Deployment target: **Cloudflare Pages** with the custom domain `bazzo.new.tg`; GitHub stores the source and Supabase provides the database and edge functions
-- User shared a Next.js server snippet at one point — rejected; app is React + Vite, not Next.js
+- Admin order screen no longer shows the removed TrxID field
+- User shared a Next.js server snippet once — rejected; app is React + Vite, not Next.js
 
 ## Open questions & assumptions
 
-- Telegram notifications won't fire until bot token/chat ID env vars are configured
-- Cloudflare Pages should build with `npm run build` and publish the `dist` directory; the Supabase client includes the supplied public project connection for preview and deployment consistency
-- Admin credentials should be changed from default in production
-- Publishable (anon) key is safe client-side, but RLS policies should be reviewed, especially for the admin panel
+- Telegram notifications won't fire until bot token/chat ID env vars are configured (Supabase side, not Cloudflare)
+- After Cloudflare deploy, verify products/images/admin login/notifications all work live (build passed locally)
+- Admin credentials must be changed from default in production
+- Publishable (anon) key is safe client-side, but RLS policies should be reviewed, especially for admin endpoints

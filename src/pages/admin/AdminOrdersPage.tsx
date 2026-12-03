@@ -29,7 +29,6 @@ interface AdminOrder {
   delivery_charge: number;
   total: number;
   payment_method: string;
-  trx_id: string | null;
   status: OrderStatus;
   created_at: string;
 }
@@ -128,11 +127,6 @@ export function AdminOrdersPage() {
                   {o.note && (
                     <p className="mt-1 flex items-start gap-1.5 text-sm italic text-neutral-400">
                       <StickyNote size={13} className="mt-0.5 shrink-0" /> {o.note}
-                    </p>
-                  )}
-                  {o.trx_id && (
-                    <p className="mt-1 text-sm text-neutral-500" dir="ltr">
-                      TrxID: <span className="font-bold text-ink">{o.trx_id}</span>
                     </p>
                   )}
                   <div className="mt-3 space-y-0.5 text-sm text-neutral-600">
