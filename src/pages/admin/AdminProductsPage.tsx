@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { useAdminApi, AdminLoading, AdminError, PageHeader } from './AdminLayout';
 import { CATEGORIES } from '../../lib/types';
 import type { Product } from '../../lib/types';
-import { Plus, Pencil, Trash2, X, Loader2, Search, Zap } from 'lucide-react';
+import { Plus, Pencil, Trash2, X, Loader2, Search, Zap, Link2 } from 'lucide-react';
 import { Countdown } from '../../components/Countdown';
+import { isHttpUrl, parseMediaList, type MediaKind } from '../../lib/media';
 
-const EMPTY: Partial<Product> & { images_text: string } = {
+const EMPTY: Partial<Product> & { images_text: string; media_text: string } = {
   name: '', slug: '', description: '', category: 'Fashion', price: 0, old_price: null,
-  discount_percent: 0, stock: 0, images_text: '', featured: false, bestseller: false,
-  new_arrival: true, flash_deal: false,
+  discount_percent: 0, stock: 0, images_text: '', media_text: '', featured: false,
+  bestseller: false, new_arrival: true, flash_deal: false,
 };
 
 export function AdminProductsPage() {
@@ -39,6 +40,7 @@ export function AdminProductsPage() {
       setEditing({
         ...p,
         images_text: (p.images || []).join('\n'),
+        media_text: (p.media_urls || []).join('\n'),
         old_price: p.old_price,
       });
     } else {
@@ -52,6 +54,8 @@ export function AdminProductsPage() {
     if (!editing.name?.trim()) return setFormError('Product name is required');
     const images = editing.images_text.split('\n').map((s) => s.trim()).filter(Boolean);
     if (images.length === 0) return setFormError('At least one image URL is required');
+    const media = parseMediaList(editing.media_text || '');
+    if (media === null) return setFormError('Media links must be valid http(s) image, video, YouTube, or Vimeo links');
     const slug = editing.slug?.trim() || editing.name!.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
     setSaving(true);
@@ -68,6 +72,7 @@ export function AdminProductsPage() {
         bestseller: !!editing.bestseller,
         new_arrival: !!editing.new_arrival,
         flash_deal: !!editing.flash_deal,
+        media_urls: media,
       };
       if (!editing.id) {
         payload.name = editing.name;
@@ -254,6 +259,22 @@ export function AdminProductsPage() {
                     className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-xs outline-none focus:border-flame-500"
                   />
                 </label>
+                <label className="block">
+                  <span className="mb-1.5 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-neutral-500">
+                    <Link2 size={12} /> Description media links (one per line)
+                  </span>
+                  <textarea
+                    value={editing.media_text}
+                    onChange={(e) => setEditing({ ...editing, media_text: e.target.value })}
+                    rows={3}
+                    dir="ltr"
+                    placeholder="Image, video, YouTube or Vimeo link — one per line"
+                    className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-xs outline-none focus:border-flame-500"
+                  />
+                  <span className="mt-1 block text-[11px] text-neutral-400">
+                    Image links show as pictures; direct video, YouTube and Vimeo links become playable players inside the description.
+                  </span>
+                </label>
                 <div className="flex flex-wrap gap-4">
                   {([
                     ['featured', 'Featured'], ['bestseller', 'Best Seller'],
@@ -271,6 +292,7 @@ export function AdminProductsPage() {
                   ))}
                 </div>
                 <div className={`rounded-2xl border p-4 transition ${editing.flash_deal ? 'animate-glow border-flame-300 bg-orange-50' : 'border-neutral-100 bg-neutral-50'}`}>
+                  {/* flash deal control */}
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
                       <Zap size={18} className="text-flame-600" />
