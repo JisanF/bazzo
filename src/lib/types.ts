@@ -73,7 +73,6 @@ export interface StoreSettings {
   tagline_bn: string;
   bkash_number: string;
   nagad_number: string;
-  rocket_number: string;
   delivery_inside_khulna: number;
   delivery_outside_khulna: number;
   whatsapp_number: string;

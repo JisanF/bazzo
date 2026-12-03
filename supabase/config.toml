@@ -17,3 +17,7 @@ entrypoint = "./functions/admin-api/index.ts"
 [functions.support-message]
 verify_jwt = false
 entrypoint = "./functions/support-message/index.ts"
+
+[functions.subscribe-welcome]
+verify_jwt = false
+entrypoint = "./functions/subscribe-welcome/index.ts"

@@ -35,7 +35,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     supabase
       .from('settings')
-      .select('store_name,tagline_en,tagline_bn,bkash_number,nagad_number,rocket_number,delivery_inside_khulna,delivery_outside_khulna,whatsapp_number,facebook_link,logo_url')
+      .select('store_name,tagline_en,tagline_bn,bkash_number,nagad_number,delivery_inside_khulna,delivery_outside_khulna,whatsapp_number,facebook_link,logo_url')
       .eq('id', 1)
       .maybeSingle()
       .then(({ data }) => {

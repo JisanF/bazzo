@@ -133,5 +133,5 @@ export function Header() {
 }
 
 export function TextLogo() {
-  return <img src="/BAZZO.png" alt="Bazzo" className="h-10 w-32 object-contain object-left sm:h-12 sm:w-40" />;
+  return <img src="/BAZZO.png" alt="Bazzo — go to homepage" className="h-10 w-32 object-contain object-left sm:h-12 sm:w-40" />;
 }

@@ -6,7 +6,6 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   tagline_bn: 'সবকিছু, এক জায়গায়।',
   bkash_number: '+8801344224546',
   nagad_number: '+8801344224546',
-  rocket_number: '+8801344224546',
   delivery_inside_khulna: 60,
   delivery_outside_khulna: 120,
   whatsapp_number: '8801344224546',

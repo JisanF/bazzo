@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../lib/supabase';
-import { useStore } from '../context/StoreContext';
 import { TextLogo } from './Header';
+import { useStore } from '../context/StoreContext';
+import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { Facebook, MessageCircle, Phone, Mail, MapPin, Music2, ArrowRight, Loader2 } from 'lucide-react';
 
 export function Footer() {
@@ -13,12 +13,16 @@ export function Footer() {
   const subscribe = async (event: React.FormEvent) => {
     event.preventDefault();
     setSubscribeState('loading');
-    const normalizedEmail = email.trim().toLowerCase();
-    const { error } = await supabase.from('email_subscribers').insert({ email: normalizedEmail });
-    if (!error || error.code === '23505') {
+    try {
+      const res = await fetch(`${FUNCTIONS_URL}/subscribe-welcome`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: supabaseAnonKey },
+        body: JSON.stringify({ email: email.trim() }),
+      });
+      if (!res.ok) throw new Error('subscribe failed');
       setEmail('');
       setSubscribeState('success');
-    } else {
+    } catch {
       setSubscribeState('error');
     }
   };
@@ -27,7 +31,11 @@ export function Footer() {
     <footer className="mt-16 border-t border-orange-100 bg-orange-50/50 text-ink">
       <div className="mx-auto grid max-w-8xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
-          <div className="mb-4"><TextLogo /></div>
+          <div className="mb-4">
+            <Link to="/" aria-label="Bazzo home">
+              <TextLogo />
+            </Link>
+          </div>
           <p className="text-sm leading-relaxed text-neutral-600">
             {lang === 'bn' ? settings.tagline_bn : settings.tagline_en}
           </p>
@@ -58,13 +66,17 @@ export function Footer() {
               </form>
             </div>
             <p className={`mt-2 text-xs font-semibold ${subscribeState === 'error' ? 'text-red-600' : 'text-mint-600'}`}>
-              {subscribeState === 'success' ? (lang === 'bn' ? 'সাবস্ক্রাইব সফল হয়েছে।' : 'You are subscribed.') : subscribeState === 'error' ? (lang === 'bn' ? 'আবার চেষ্টা করুন।' : 'Please try again.') : ''}
+              {subscribeState === 'success'
+                ? (lang === 'bn' ? 'সাবস্ক্রাইব সফল! আপনার ইমেইলে একটি স্বাগতম বার্তা পাঠানো হয়েছে।' : 'Subscribed! A welcome message is on its way to your inbox.')
+                : subscribeState === 'error'
+                  ? (lang === 'bn' ? 'আবার চেষ্টা করুন।' : 'Please try again.')
+                  : ''}
             </p>
           </div>
         </div>
 
         <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}</h4>
+          <h4 className="animate-text-glow mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}</h4>
           <ul className="space-y-2.5">
             {[
               { to: '/shop', label: tr('shop') },
@@ -78,7 +90,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ' : 'Get in Touch'}</h4>
+          <h4 className="animate-text-glow mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ' : 'Get in Touch'}</h4>
           <ul className="space-y-3 text-sm text-neutral-600">
             <li className="flex items-start gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-flame-500" />{lang === 'bn' ? 'খুলনা প্রেস ক্লাব, খুলনা, বাংলাদেশ' : 'Press Club Khulna, Khulna, Bangladesh'}</li>
             <li className="flex items-center gap-3"><Phone size={16} className="shrink-0 text-flame-500" />+8801344224546</li>
