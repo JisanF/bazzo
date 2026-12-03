@@ -4,7 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { useSettings } from '../hooks/useSettings';
 import { formatTaka } from '../lib/constants';
 import { DISTRICTS } from '../lib/types';
-import { FUNCTIONS_URL } from '../lib/supabase';
+import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { Banknote, Smartphone, CheckCircle2, Loader2, ArrowLeft, Upload, X } from 'lucide-react';
 
 const PAY_METHODS = [
@@ -104,7 +104,7 @@ export function CheckoutPage() {
     try {
       const response = await fetch(`${FUNCTIONS_URL}/create-order`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', apikey: supabaseAnonKey },
         body: JSON.stringify({
           ...form,
           items: cart.map((item) => ({ id: item.id, name: item.name, price: item.price, quantity: item.quantity })),

@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, Outlet, useLocation } from 'react-router-dom';
-import { FUNCTIONS_URL } from '../../lib/supabase';
+import { FUNCTIONS_URL, supabaseAnonKey } from '../../lib/supabase';
 import { STORAGE_KEYS } from '../../lib/constants';
 import {
   LayoutDashboard, Package, ShoppingCart, ImageIcon, Settings, Users,
@@ -21,6 +21,7 @@ export function useAdminApi() {
         ...options,
         headers: {
           'Content-Type': 'application/json',
+          apikey: supabaseAnonKey,
           Authorization: `Bearer ${token}`,
           ...(options.headers || {}),
         },

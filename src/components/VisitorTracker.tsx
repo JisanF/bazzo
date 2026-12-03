@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { FUNCTIONS_URL } from '../lib/supabase';
+import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { isMobileDevice, isAdminRoute } from '../lib/utils';
 import { STORAGE_KEYS } from '../lib/constants';
 
@@ -21,7 +21,7 @@ export function VisitorTracker() {
 
     fetch(`${FUNCTIONS_URL}/track-visitor`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', apikey: supabaseAnonKey },
       body: JSON.stringify({
         page_url: window.location.href,
         device: isMobileDevice() ? 'mobile' : 'desktop',

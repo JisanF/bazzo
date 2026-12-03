@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FUNCTIONS_URL } from '../../lib/supabase';
+import { FUNCTIONS_URL, supabaseAnonKey } from '../../lib/supabase';
 import { STORAGE_KEYS } from '../../lib/constants';
 import { Lock, Loader2, LogIn, ShieldAlert } from 'lucide-react';
 
@@ -24,7 +24,7 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
       try {
         res = await fetch(`${FUNCTIONS_URL}/admin-api?action=login`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', apikey: supabaseAnonKey },
           body: JSON.stringify({ email, password }),
         });
       } catch {

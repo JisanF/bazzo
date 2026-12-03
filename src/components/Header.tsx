@@ -19,7 +19,6 @@ export function Header() {
     { to: '/shop', label: tr('shop') },
     { to: '/about', label: tr('about') },
     { to: '/contact', label: tr('contact') },
-    { to: '/track', label: tr('trackOrder') },
   ];
 
   return (
@@ -55,7 +54,7 @@ export function Header() {
           </button>
           <Link
             to="/track"
-            className="animate-glow mr-1 hidden items-center gap-1.5 rounded-full border-2 border-flame-500 bg-white px-4 py-2 text-xs font-bold text-flame-600 transition hover:bg-flame-50 sm:flex"
+            className="animate-glow mr-1 hidden shrink-0 items-center gap-1.5 rounded-full border-2 border-flame-500 bg-white px-4 py-2 text-xs font-bold text-flame-600 transition hover:bg-flame-50 sm:flex"
           >
             <PackageSearch size={15} />
             {tr('trackOrder')}
@@ -79,9 +78,10 @@ export function Header() {
         </div>
       </div>
 
-      {/* mobile search bar */}
-      <form onSubmit={submitSearch} className="border-t border-neutral-100 px-3 pb-3 pt-2 md:hidden">
-        <div className="group flex h-11 w-full items-center overflow-hidden rounded-full border-2 border-neutral-200 bg-white shadow-sm transition-all duration-300 focus-within:border-flame-500 focus-within:shadow-md focus-within:shadow-orange-100">
+      {/* mobile search and tracking controls */}
+      <div className="flex items-center gap-2 border-t border-neutral-100 px-3 pb-3 pt-2 md:hidden">
+        <form onSubmit={submitSearch} className="min-w-0 flex-1">
+        <div className="group flex h-11 w-full min-w-0 items-center overflow-hidden rounded-full border-2 border-neutral-200 bg-white shadow-sm transition-all duration-300 focus-within:border-flame-500 focus-within:shadow-md focus-within:shadow-orange-100">
           <Search size={17} className="ml-4 shrink-0 text-neutral-400 transition-colors group-focus-within:text-flame-600" />
           <input
             value={query}
@@ -93,20 +93,17 @@ export function Header() {
             Go
           </button>
         </div>
-      </form>
-
-      {/* mobile track order pill */}
-      <div className="px-3 pb-2 pt-1 lg:hidden">
+        </form>
         <Link
           to="/track"
-          className="animate-glow flex items-center justify-center gap-2 rounded-full border-2 border-flame-500 bg-white py-2 text-sm font-bold text-flame-600 transition hover:bg-flame-50"
+          className="animate-glow flex h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-flame-500 bg-white px-3 text-xs font-bold text-flame-600 transition hover:bg-flame-50"
         >
-          <PackageSearch size={16} />
-          {tr('trackOrder')}
+          <PackageSearch size={15} />
+          <span>Track</span>
         </Link>
       </div>
 
-      <nav className="hidden lg:block border-t border-neutral-100">
+      <nav className="hidden border-t border-neutral-100 lg:block">
         <div className="mx-auto flex max-w-8xl items-center gap-1 px-4">
           {navLinks.map((l) => (
             <Link

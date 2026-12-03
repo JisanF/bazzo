@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { FUNCTIONS_URL } from '../lib/supabase';
+import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { formatTaka } from '../lib/constants';
 import type { OrderStatus } from '../lib/types';
 import { Search, Loader2, PackageSearch, MapPin, CreditCard } from 'lucide-react';
@@ -15,7 +15,7 @@ const STEPS: Array<{ id: OrderStatus; en: string; bn: string }> = [
 const STATUS_STYLE: Record<OrderStatus, string> = {
   pending: 'bg-amber-50 text-amber-600',
   confirmed: 'bg-blue-50 text-blue-600',
-  shipped: 'bg-purple-50 text-purple-600',
+  shipped: 'bg-orange-50 text-orange-700',
   delivered: 'bg-mint-500/10 text-mint-600',
   cancelled: 'bg-red-50 text-red-600',
 };
@@ -42,9 +42,16 @@ export function TrackOrderPage() {
   const search = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    const normalizedPhone = phone.replace(/[\s-]/g, '');
+    if (!/^01[3-9]\d{8}$/.test(normalizedPhone)) {
+      setError(lang === 'bn' ? 'সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন' : 'Please enter a valid 11-digit mobile number');
+      return;
+    }
     setLoading(true);
     try {
-      const res = await fetch(`${FUNCTIONS_URL}/track-order?phone=${encodeURIComponent(phone)}`);
+      const res = await fetch(`${FUNCTIONS_URL}/track-order?phone=${encodeURIComponent(normalizedPhone)}`, {
+        headers: { apikey: supabaseAnonKey },
+      });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Failed to find orders');
       setOrders(data.orders);
@@ -66,16 +73,16 @@ export function TrackOrderPage() {
         <p className="mt-2 text-neutral-500">{tr('trackSubtitle')}</p>
       </div>
 
-      <form onSubmit={search} className="mx-auto mt-8 flex max-w-lg items-center overflow-hidden rounded-full border-2 border-neutral-200 focus-within:border-flame-500">
+      <form onSubmit={search} className="mx-auto mt-8 flex w-full max-w-lg items-center overflow-hidden rounded-full border-2 border-neutral-200 bg-white shadow-sm transition focus-within:border-flame-500 focus-within:shadow-lg focus-within:shadow-orange-100">
         <input
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
           placeholder="01712345678"
           inputMode="tel"
           dir="ltr"
-          className="flex-1 bg-transparent px-5 py-3 text-sm outline-none"
+          className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm outline-none sm:px-5"
         />
-        <button type="submit" disabled={loading} className="flex items-center gap-2 bg-gradient-flame px-7 py-3 text-sm font-bold text-white disabled:opacity-60">
+        <button type="submit" disabled={loading} className="flex shrink-0 items-center gap-2 bg-gradient-flame px-5 py-3 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60 sm:px-7">
           {loading ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
           {lang === 'bn' ? 'খুঁজুন' : 'Find'}
         </button>
@@ -149,7 +156,7 @@ function OrderCard({ order, lang }: { order: TrackedOrder; lang: 'en' | 'bn' }) 
         ))}
         <div className="flex justify-between border-t border-neutral-100 pt-2">
           <span className="flex items-center gap-1.5 text-neutral-500"><MapPin size={14} /> Delivery</span>
-          <span className="font-semibold">{formatTaka(order.delivery_charge)}</span>
+          <span className="animate-text-glow font-black text-flame-600">FREE 🚚</span>
         </div>
         <div className="flex justify-between pt-1">
           <span className="flex items-center gap-1.5 font-bold text-ink"><CreditCard size={14} /> {payLabel[order.payment_method] || order.payment_method}</span>
