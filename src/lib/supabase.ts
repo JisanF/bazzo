@@ -1,7 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 
-const publicSupabaseUrl = 'https://oqgnmvgtbtvnsplkzeob.supabase.co';
-const publicSupabaseAnonKey = 'sb_publishable_NveRGUyY3zC0xZT8RGaaTA_PTSx80ny';
+const publicSupabaseUrl = 'https://jsuxmapdyrkiezvfspql.supabase.co';
+const publicSupabaseAnonKey = 'sb_publishable_wzCCLotVTZUV9cGkRi2VKQ_8KbDPYlh';
 const supabaseUrl = (String(import.meta.env.VITE_SUPABASE_URL ?? '').trim() || publicSupabaseUrl).replace(/\/+$/, '');
 export const supabaseAnonKey = String(import.meta.env.VITE_SUPABASE_ANON_KEY ?? '').trim() || publicSupabaseAnonKey;
 
