@@ -3,11 +3,11 @@
   "functions": {
     "admin-api": {
       "hasChanged": false,
-      "hash": "6f685086a822bdb03fb8cbd0414762c4cb2124fefd46770947707eed95fe535b"
+      "hash": "66437aaddee4d8cd9e1fb4ffda907a903a21bd094e92bc5e03b6b69cd14faaaa"
     },
     "create-order": {
       "hasChanged": false,
-      "hash": "932498684724c4b900f9314fa0413d6d88913d40f3e9e96b1591d95a199002bc"
+      "hash": "ea2cc802a61fd2521c10a682f04c63dc575d87aaaec85ecc4a25b9d26a8c77c2"
     },
     "subscribe-welcome": {
       "hasChanged": false,

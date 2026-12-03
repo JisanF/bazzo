@@ -205,7 +205,7 @@ Deno.serve(async (req: Request) => {
         const body = await req.json();
         const allowed = [
           "store_name", "tagline_en", "tagline_bn", "bkash_number", "nagad_number",
-          "rocket_number", "delivery_inside_khulna", "delivery_outside_khulna",
+          "delivery_inside_khulna", "delivery_outside_khulna",
           "whatsapp_number", "facebook_link", "logo_url",
           "telegram_chat_id", "telegram_chat_ids", "telegram_bot_token",
         ];

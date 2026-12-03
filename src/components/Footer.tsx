@@ -30,7 +30,7 @@ export function Footer() {
   return (
     <footer className="mt-16 border-t border-orange-100 bg-orange-50/50 text-ink">
       <div className="mx-auto grid max-w-8xl gap-10 px-4 py-14 md:grid-cols-3">
-        <div>
+        <div className="min-w-0">
           <div className="mb-4">
             <Link to="/" aria-label="Bazzo home">
               <TextLogo />
@@ -49,15 +49,15 @@ export function Footer() {
           </div>
           <div className="mt-8">
             <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
-            <div className="subscribe-glow rounded-2xl p-px">
-              <form onSubmit={subscribe} className="flex overflow-hidden rounded-[15px] bg-white p-1.5">
+            <div className="subscribe-glow w-full max-w-md rounded-2xl p-px">
+              <form onSubmit={subscribe} className="flex h-12 min-w-0 w-full overflow-hidden rounded-[15px] bg-white p-1">
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(event) => { setEmail(event.target.value); setSubscribeState('idle'); }}
                   placeholder={lang === 'bn' ? 'আপনার ইমেইল' : 'Your email address'}
-                  className="min-w-0 flex-1 bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-neutral-400"
+                  className="min-w-0 flex-1 overflow-hidden bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-neutral-400"
                   aria-label={lang === 'bn' ? 'ইমেইল ঠিকানা' : 'Email address'}
                 />
                 <button type="submit" disabled={subscribeState === 'loading'} className="flex shrink-0 items-center justify-center rounded-xl bg-gradient-flame px-3 py-2 text-white transition hover:opacity-90 disabled:opacity-60" aria-label="Subscribe">

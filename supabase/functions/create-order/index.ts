@@ -12,7 +12,7 @@ const ALLOWED_SCREENSHOT_TYPES = new Set(["image/jpeg", "image/png", "image/webp
 
 type OrderItem = { id: string; name: string; price: number; quantity: number };
 
-type PaymentMethod = "cod" | "bkash" | "nagad" | "rocket";
+type PaymentMethod = "cod" | "bkash" | "nagad";
 
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
@@ -68,7 +68,7 @@ Deno.serve(async (req: Request) => {
       typeof address !== "string" || !address.trim() ||
       typeof district !== "string" || !district.trim() ||
       !Array.isArray(items) || items.length === 0 ||
-      !["cod", "bkash", "nagad", "rocket"].includes(payment)
+      !["cod", "bkash", "nagad"].includes(payment)
     ) return json({ error: "Invalid order data" }, 400);
 
     let screenshotBytes: Uint8Array | null = null;
@@ -136,7 +136,7 @@ Deno.serve(async (req: Request) => {
     if (error) return json({ error: error.message }, 500);
 
     const lines = cleanItems.map((item) => `${item.name} x${item.quantity} = ৳${item.price * item.quantity}`).join("\n");
-    const payLabel: Record<PaymentMethod, string> = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad", rocket: "Rocket" };
+    const payLabel: Record<PaymentMethod, string> = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad" };
     const dhaka = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka", hour12: true, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
     const message = `🛒 New Order on Bazzo\nOrder ID: ${data.order_code}\nPhone: ${cleanPhone}\nAddress: ${cleanAddress}, ${cleanDistrict}\nProducts:\n${lines}\nTotal: ৳${cleanTotal} (Delivery ৳${cleanDelivery})\nPayment: ${payLabel[payment]}\nTime: ${dhaka}`;
 
