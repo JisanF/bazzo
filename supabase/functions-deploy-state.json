@@ -9,6 +9,14 @@
       "hasChanged": false,
       "hash": "932498684724c4b900f9314fa0413d6d88913d40f3e9e96b1591d95a199002bc"
     },
+    "subscribe-welcome": {
+      "hasChanged": false,
+      "hash": "adf0469cfbd85b192670e1531a35b2d3ed688ec0d7facea22b16ed9bb4ea91c7"
+    },
+    "support-message": {
+      "hasChanged": false,
+      "hash": "276c03e264f344e985c22e5a2456b2865eca24cafe33a107077a6ea3efca5eed"
+    },
     "track-order": {
       "hasChanged": false,
       "hash": "c5ba515858c0e914990964e784bb50426bd24e97b1bb2b9385048c26522d9a97"
@@ -16,10 +24,6 @@
     "track-visitor": {
       "hasChanged": false,
       "hash": "24f15b42a14fe59b891e0afb7932d8c647d1011ab0bc82822df40ad0d5285bf1"
-    },
-    "support-message": {
-      "hasChanged": false,
-      "hash": "276c03e264f344e985c22e5a2456b2865eca24cafe33a107077a6ea3efca5eed"
     }
   }
 }
