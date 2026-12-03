@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useAdminApi, AdminLoading, AdminError, PageHeader } from './AdminLayout';
 import { CATEGORIES } from '../../lib/types';
 import type { Product } from '../../lib/types';
-import { Plus, Pencil, Trash2, X, Loader2, Search } from 'lucide-react';
+import { Plus, Pencil, Trash2, X, Loader2, Search, Zap } from 'lucide-react';
+import { Countdown } from '../../components/Countdown';
 
 const EMPTY: Partial<Product> & { images_text: string } = {
   name: '', slug: '', description: '', category: 'Fashion', price: 0, old_price: null,
@@ -55,10 +56,8 @@ export function AdminProductsPage() {
 
     setSaving(true);
     try {
-      const payload = {
-        name: editing.name,
+      const payload: Record<string, unknown> = {
         slug,
-        description: editing.description || '',
         category: editing.category,
         price: Number(editing.price),
         old_price: editing.old_price ? Number(editing.old_price) : null,
@@ -70,8 +69,16 @@ export function AdminProductsPage() {
         new_arrival: !!editing.new_arrival,
         flash_deal: !!editing.flash_deal,
       };
+      if (!editing.id) {
+        payload.name = editing.name;
+        payload.description = editing.description || '';
+      }
+      const request = {
+        id: editing.id,
+        ...payload,
+      };
       if (editing.id) {
-        await api('products', { method: 'PUT', body: JSON.stringify({ id: editing.id, ...payload }) });
+        await api('products', { method: 'PUT', body: JSON.stringify(request) });
       } else {
         await api('products', { method: 'POST', body: JSON.stringify(payload) });
       }
@@ -184,7 +191,7 @@ export function AdminProductsPage() {
       {/* editor modal */}
       {editing && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4" onClick={() => setEditing(null)}>
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white p-8" onClick={(e) => e.stopPropagation()}>
+          <div className="max-h-[calc(100dvh-1rem)] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white p-4 sm:p-8" onClick={(e) => e.stopPropagation()}>
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-xl font-black text-ink">{editing.id ? 'Edit Product' : 'Add Product'}</h2>
               <button onClick={() => setEditing(null)} aria-label="close"><X size={22} /></button>
@@ -194,14 +201,35 @@ export function AdminProductsPage() {
 
             <div className="grid gap-6 md:grid-cols-2">
               <div className="space-y-4">
-                <AdminInput label="Product Name" value={editing.name || ''} onChange={(v) => setEditing({ ...editing, name: v })} />
-                <div className="grid grid-cols-2 gap-4">
+                {editing.id ? (
+                  <div className="rounded-xl bg-neutral-50 px-4 py-3">
+                    <span className="block text-xs font-bold uppercase tracking-wide text-neutral-400">Product</span>
+                    <p className="mt-1 font-bold text-ink">{editing.name}</p>
+                  </div>
+                ) : (
+                  <AdminInput label="Product Name" value={editing.name || ''} onChange={(v) => setEditing({ ...editing, name: v })} />
+                )}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <AdminInput label="Price (৳)" type="number" value={String(editing.price ?? '')} onChange={(v) => setEditing({ ...editing, price: Number(v) })} />
                   <AdminInput label="Old Price (৳)" type="number" value={editing.old_price == null ? '' : String(editing.old_price)} onChange={(v) => setEditing({ ...editing, old_price: v ? Number(v) : null })} />
                 </div>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <AdminInput label="Stock" type="number" value={String(editing.stock ?? '')} onChange={(v) => setEditing({ ...editing, stock: Number(v) })} />
-                  <AdminInput label="Discount %" type="number" value={String(editing.discount_percent ?? '')} onChange={(v) => setEditing({ ...editing, discount_percent: Number(v) })} />
+                  <div>
+                    <AdminInput label="Discount %" type="number" value={String(editing.discount_percent ?? '')} onChange={(v) => setEditing({ ...editing, discount_percent: Number(v) })} />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const price = Number(editing.price);
+                        const oldPrice = Number(editing.old_price);
+                        const discount = oldPrice > price && price > 0 ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
+                        setEditing({ ...editing, discount_percent: discount });
+                      }}
+                      className="mt-2 text-xs font-bold text-flame-600 hover:text-flame-700"
+                    >
+                      Calculate from prices
+                    </button>
+                  </div>
                 </div>
                 <label className="block">
                   <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">Category</span>
@@ -226,19 +254,10 @@ export function AdminProductsPage() {
                     className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-xs outline-none focus:border-flame-500"
                   />
                 </label>
-                <label className="block">
-                  <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">Description</span>
-                  <textarea
-                    value={editing.description}
-                    onChange={(e) => setEditing({ ...editing, description: e.target.value })}
-                    rows={3}
-                    className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-sm outline-none focus:border-flame-500"
-                  />
-                </label>
                 <div className="flex flex-wrap gap-4">
                   {([
                     ['featured', 'Featured'], ['bestseller', 'Best Seller'],
-                    ['new_arrival', 'New'], ['flash_deal', 'Flash Deal'],
+                    ['new_arrival', 'New'],
                   ] as const).map(([key, label]) => (
                     <label key={key} className="flex items-center gap-2 text-sm font-semibold text-neutral-700">
                       <input
@@ -250,6 +269,25 @@ export function AdminProductsPage() {
                       {label}
                     </label>
                   ))}
+                </div>
+                <div className={`rounded-2xl border p-4 transition ${editing.flash_deal ? 'animate-glow border-flame-300 bg-orange-50' : 'border-neutral-100 bg-neutral-50'}`}>
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2">
+                      <Zap size={18} className="text-flame-600" />
+                      <div>
+                        <p className="text-sm font-black text-ink">Flash Deal Timer</p>
+                        <p className="text-xs text-neutral-500">Runs until midnight Dhaka time</p>
+                      </div>
+                    </div>
+                    <input
+                      type="checkbox"
+                      checked={!!editing.flash_deal}
+                      onChange={(e) => setEditing({ ...editing, flash_deal: e.target.checked })}
+                      className="h-5 w-5 accent-orange-600"
+                      aria-label="Enable flash deal timer"
+                    />
+                  </div>
+                  {editing.flash_deal && <Countdown target={nextDhakaMidnight()} className="mt-4" boxClassName="!min-w-[42px] !py-1" />}
                 </div>
               </div>
 
@@ -295,6 +333,13 @@ export function AdminProductsPage() {
       )}
     </div>
   );
+}
+
+function nextDhakaMidnight(): number {
+  const now = new Date();
+  const dhaka = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
+  dhaka.setHours(24, 0, 0, 0);
+  return dhaka.getTime();
 }
 
 function FlagChip({ label }: { label: string }) {

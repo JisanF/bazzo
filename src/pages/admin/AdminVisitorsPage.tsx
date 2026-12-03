@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useAdminApi, AdminLoading, AdminError, PageHeader } from './AdminLayout';
-import { Globe, Smartphone, Monitor, Eye } from 'lucide-react';
+import { Globe, Smartphone, Monitor, Eye, Compass } from 'lucide-react';
 
 const FLAGS: Record<string, string> = {
   BD: '🇧🇩', IN: '🇮🇳', US: '🇺🇸', GB: '🇬🇧', SA: '🇸🇦', AE: '🇦🇪', MY: '🇲🇾', SG: '🇸🇬',
@@ -8,12 +8,10 @@ const FLAGS: Record<string, string> = {
 
 interface Visitor {
   id: string;
-  ip: string;
   country: string;
   country_code: string;
-  city: string;
   device: string;
-  page_url: string;
+  source: string;
   created_at: string;
 }
 
@@ -38,7 +36,7 @@ export function AdminVisitorsPage() {
     <div>
       <PageHeader title="Visitors" subtitle="Live visitor analytics (latest 300 visits)" />
 
-      <div className="mb-6 flex gap-4">
+      <div className="mb-6 flex flex-wrap gap-4">
         <div className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-mint-500/10 text-mint-600">
             <Eye size={20} />
@@ -65,33 +63,32 @@ export function AdminVisitorsPage() {
             <thead>
               <tr className="border-b text-left text-xs uppercase tracking-wide text-neutral-400">
                 <th className="px-4 py-3">Time (Dhaka)</th>
-                <th className="px-4 py-3">IP</th>
                 <th className="px-4 py-3">Country</th>
-                <th className="px-4 py-3">City</th>
+                <th className="px-4 py-3">Source</th>
                 <th className="px-4 py-3">Device</th>
-                <th className="px-4 py-3">Page</th>
               </tr>
             </thead>
             <tbody>
               {visitors.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-10 text-center text-neutral-400">No visitors tracked yet.</td></tr>
+                <tr><td colSpan={4} className="px-4 py-10 text-center text-neutral-400">No visitors tracked yet.</td></tr>
               )}
               {visitors.map((v) => (
                 <tr key={v.id} className="border-b last:border-0 hover:bg-neutral-50">
                   <td className="whitespace-nowrap px-4 py-3 text-neutral-600">
                     {new Date(v.created_at).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' })}
                   </td>
-                  <td className="px-4 py-3 font-mono text-xs" dir="ltr">{v.ip || '—'}</td>
                   <td className="px-4 py-3">
-                    {FLAGS[v.country_code?.toUpperCase()] || '🏳️'} {v.country || '—'}
+                    {FLAGS[v.country_code?.toUpperCase()] || <Globe size={15} className="mr-1 inline text-neutral-400" />} {v.country || v.country_code || 'Unknown'}
                   </td>
-                  <td className="px-4 py-3 text-neutral-600">{v.city || '—'}</td>
+                  <td className="px-4 py-3 text-neutral-600">
+                    <span className="inline-flex items-center gap-1.5" dir="ltr"><Compass size={14} className="text-flame-600" />{v.source || 'Direct'}</span>
+                  </td>
                   <td className="px-4 py-3">
-                    {v.device === 'mobile'
-                      ? <Smartphone size={15} className="text-flame-600" />
-                      : <Monitor size={15} className="text-neutral-500" />}
+                    <span className="inline-flex items-center gap-1.5 capitalize">
+                      {v.device === 'mobile' ? <Smartphone size={15} className="text-flame-600" /> : <Monitor size={15} className="text-neutral-500" />}
+                      {v.device || 'Unknown'}
+                    </span>
                   </td>
-                  <td className="max-w-56 truncate px-4 py-3 text-neutral-500" dir="ltr">{v.page_url || '—'}</td>
                 </tr>
               ))}
             </tbody>

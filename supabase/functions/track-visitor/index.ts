@@ -7,6 +7,24 @@ const corsHeaders = {
   "X-Bazzo-Function": "track-visitor",
 };
 
+const COUNTRY_NAMES: Record<string, string> = {
+  BD: "Bangladesh",
+  IN: "India",
+  US: "United States",
+  GB: "United Kingdom",
+  SA: "Saudi Arabia",
+  AE: "United Arab Emirates",
+  MY: "Malaysia",
+  SG: "Singapore",
+  PK: "Pakistan",
+  AU: "Australia",
+  CA: "Canada",
+  DE: "Germany",
+  IT: "Italy",
+  JP: "Japan",
+  CN: "China",
+};
+
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -14,34 +32,40 @@ function json(body: unknown, status = 200) {
   });
 }
 
-const FLAG_MAP: Record<string, string> = {
-  BD: "🇧🇩", IN: "🇮🇳", US: "🇺🇸", GB: "🇬🇧", SA: "🇸🇦", AE: "🇦🇪", MY: "🇲🇾", SG: "🇸🇬",
-};
+function sourceFromReferrer(referrer: unknown): string {
+  if (typeof referrer !== "string" || !referrer.trim()) return "Direct";
+  try {
+    const host = new URL(referrer).hostname.toLowerCase().replace(/^www\./, "");
+    return host || "Direct";
+  } catch {
+    return referrer.trim().slice(0, 80) || "Unknown";
+  }
+}
 
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 200, headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
 
   try {
-    const { page_url, device, user_agent } = await req.json();
+    const body = await req.json();
+    const device = body?.device === "mobile" ? "mobile" : "desktop";
+    const source = sourceFromReferrer(body?.referrer);
+    let countryCode = (req.headers.get("CF-IPCountry") || "").toUpperCase();
+    let country = COUNTRY_NAMES[countryCode] || (countryCode && countryCode !== "XX" ? countryCode : "");
 
-    let ip = "Unknown";
-    let country = "Unknown";
-    let country_code = "";
-    let city = "Unknown";
-    try {
-      const geo = await fetch("https://ipapi.co/json/", {
-        headers: { "User-Agent": "bazzo-visitor-tracking/1.0" },
-      });
-      if (geo.ok) {
-        const g = await geo.json();
-        ip = g.ip || ip;
-        country = g.country_name || country;
-        country_code = (g.country_code || "").toUpperCase();
-        city = g.city || city;
+    if (!country) {
+      try {
+        const geo = await fetch("https://ipapi.co/json/", {
+          headers: { "User-Agent": "bazzo-visitor-tracking/1.0" },
+        });
+        if (geo.ok) {
+          const data = await geo.json();
+          countryCode = String(data.country_code || "").toUpperCase();
+          country = String(data.country_name || "");
+        }
+      } catch {
+        // The hosting country header remains the primary source.
       }
-    } catch {
-      // keep Unknown placeholders; tracking must never break the storefront
     }
 
     const supabase = createClient(
@@ -49,9 +73,11 @@ Deno.serve(async (req: Request) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
-    // Visits are logged for the admin visitor page only — no Telegram notification.
     const { error: insertError } = await supabase.from("visitors").insert({
-      ip, country, country_code, city, device, page_url, user_agent,
+      country: country || "Unknown",
+      country_code: countryCode,
+      device,
+      source,
     });
     if (insertError) return json({ error: insertError.message }, 500);
 

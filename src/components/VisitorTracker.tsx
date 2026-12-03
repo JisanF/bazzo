@@ -23,9 +23,8 @@ export function VisitorTracker() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', apikey: supabaseAnonKey },
       body: JSON.stringify({
-        page_url: window.location.href,
+        referrer: new URLSearchParams(location.search).get('utm_source') || document.referrer,
         device: isMobileDevice() ? 'mobile' : 'desktop',
-        user_agent: navigator.userAgent,
       }),
     }).catch(() => {
       // tracking must never break the storefront

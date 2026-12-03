@@ -11,6 +11,7 @@ const PAY_METHODS = [
   { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
   { id: 'bkash', label: 'bKash (Send Money)', bn: 'বিকাশ (সেন্ড মানি)' },
   { id: 'nagad', label: 'Nagad (Send Money)', bn: 'নগদ (সেন্ড মানি)' },
+  { id: 'rocket', label: 'Rocket (Send Money)', bn: 'রকেট (সেন্ড মানি)' },
 ] as const;
 
 const MAX_SCREENSHOT_BYTES = 4 * 1024 * 1024;
@@ -162,7 +163,7 @@ export function CheckoutPage() {
     );
   }
 
-  const payNumber = payment === 'bkash' ? settings.bkash_number : payment === 'nagad' ? settings.nagad_number : '';
+  const payNumber = payment === 'bkash' ? settings.bkash_number : payment === 'nagad' ? settings.nagad_number : payment === 'rocket' ? settings.rocket_number : '';
 
   return (
     <div className="mx-auto max-w-8xl px-4 py-10">

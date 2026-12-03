@@ -4,7 +4,7 @@ import { FUNCTIONS_URL, supabaseAnonKey } from '../../lib/supabase';
 import { STORAGE_KEYS } from '../../lib/constants';
 import {
   LayoutDashboard, Package, ShoppingCart, ImageIcon, Settings, Users,
-  LogOut, Loader2,
+  LogOut, Loader2, Menu,
 } from 'lucide-react';
 
 export function useAdminApi() {
@@ -93,21 +93,19 @@ export function AdminLayout() {
       </aside>
 
       <main className="page-enter flex-1 lg:pl-60">
-        <div className="flex items-center gap-2 overflow-x-auto border-b border-orange-100 bg-white px-4 py-3 text-ink lg:hidden">
-          {NAV.map((n) => (
-            <button
-              key={n.to}
-              onClick={() => navigate(n.to)}
-              className={`flex shrink-0 items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold ${
-                location.pathname.startsWith(n.to) ? 'bg-gradient-flame text-white shadow-md shadow-orange-200' : 'bg-flame-50 text-neutral-600'
-              }`}
-            >
-              <n.icon size={14} /> {n.label}
-            </button>
-          ))}
-          <button onClick={logout} className="shrink-0 rounded-full bg-flame-50 p-2 text-flame-700" aria-label="sign out"><LogOut size={14} /></button>
+        <div className="flex items-center gap-2 border-b border-orange-100 bg-white px-3 py-3 text-ink lg:hidden">
+          <Menu size={18} className="shrink-0 text-flame-600" />
+          <select
+            value={location.pathname}
+            onChange={(event) => navigate(event.target.value)}
+            className="min-w-0 flex-1 rounded-xl border-2 border-orange-100 bg-orange-50/50 px-3 py-2 text-sm font-bold text-ink outline-none focus:border-flame-500"
+            aria-label="Admin section"
+          >
+            {NAV.map((n) => <option key={n.to} value={n.to}>{n.label}</option>)}
+          </select>
+          <button onClick={logout} className="shrink-0 rounded-xl bg-flame-50 p-2.5 text-flame-700" aria-label="sign out"><LogOut size={16} /></button>
         </div>
-        <div className="p-4 md:p-8">
+        <div className="min-w-0 p-3 sm:p-5 lg:p-8">
           <Outlet />
         </div>
       </main>

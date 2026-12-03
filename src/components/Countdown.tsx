@@ -32,7 +32,7 @@ export function Countdown({ target, className = '', boxClassName = '' }: Props) 
       {boxes.map((b, i) => (
         <div key={b.l} className="flex items-center gap-2">
           {i > 0 && <span className="text-flame-500 font-bold animate-pulse">:</span>}
-          <div className={`flex flex-col items-center justify-center rounded-lg bg-gradient-flame text-white min-w-[52px] py-1.5 ${boxClassName}`}>
+          <div className={`animate-glow flex min-w-[52px] flex-col items-center justify-center rounded-lg bg-gradient-flame py-1.5 text-white shadow-lg shadow-orange-300/30 ${boxClassName}`}>
             <span className="text-xl font-extrabold leading-none tabular-nums">{b.v}</span>
             <span className="text-[10px] uppercase tracking-wider text-white/80">{b.l}</span>
           </div>

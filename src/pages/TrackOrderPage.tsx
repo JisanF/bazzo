@@ -108,7 +108,7 @@ function OrderCard({ order, lang }: { order: TrackedOrder; lang: 'en' | 'bn' }) 
   const currentIdx = STEPS.findIndex((s) => s.id === order.status);
 
   const payLabel: Record<string, string> = {
-    cod: 'Cash on Delivery', bkash: 'bKash', nagad: 'Nagad',
+    cod: 'Cash on Delivery', bkash: 'bKash', nagad: 'Nagad', rocket: 'Rocket',
   };
 
   return (

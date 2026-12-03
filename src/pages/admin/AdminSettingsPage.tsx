@@ -68,7 +68,8 @@ export function AdminSettingsPage() {
     { key: 'tagline_bn', label: 'Tagline (Bangla)' },
     { key: 'bkash_number', label: 'bKash Number' },
     { key: 'nagad_number', label: 'Nagad Number' },
-    { key: 'delivery_inside_khulna', label: 'Delivery Charge — Inside Khulna (৳)' },
+    { key: 'rocket_number', label: 'Rocket Number' },
+    { key: 'delivery_inside_khulna', label: 'Delivery Charge — Inside Khulna (৳)' }
     { key: 'delivery_outside_khulna', label: 'Delivery Charge — Outside Khulna (৳)' },
     { key: 'whatsapp_number', label: 'WhatsApp Number (8801...)' },
     { key: 'facebook_link', label: 'Facebook Page Link' },
@@ -115,8 +116,7 @@ export function AdminSettingsPage() {
             <Send size={18} className="text-flame-600" /> Telegram Notifications
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-neutral-500">
-            Paste your Telegram user ID and bot token here — every new visitor and every new order
-            will then be sent to your Telegram. Create a bot with{' '}
+            Paste your Telegram chat ID and bot token here — only new orders will be sent to your Telegram. Create a bot with{' '}
             <span className="font-bold text-ink">@BotFather</span> in Telegram (send it
             <span className="font-bold text-ink"> /newbot</span>), copy the token it gives you, and
             your user ID is what <span className="font-bold text-ink">@userinfobot</span> shows.
