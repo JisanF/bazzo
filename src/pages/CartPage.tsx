@@ -68,7 +68,7 @@ export function CartPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-neutral-500">{tr('delivery')}</span>
-              <span className="text-xs font-semibold text-neutral-400">Calculated at checkout</span>
+              <span className="animate-text-glow text-sm font-black text-flame-600">FREE 🚚</span>
             </div>
           </div>
           <div className="flex justify-between py-4 text-lg">

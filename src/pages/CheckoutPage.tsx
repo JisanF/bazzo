@@ -26,7 +26,7 @@ type ScreenshotUpload = {
 };
 
 export function CheckoutPage() {
-  const { tr, cart, clearCart, deliveryCharge, lang } = useStore();
+  const { tr, cart, clearCart, lang } = useStore();
   const settings = useSettings();
   const navigate = useNavigate();
 
@@ -38,8 +38,8 @@ export function CheckoutPage() {
   const [placedCode, setPlacedCode] = useState('');
 
   const subtotal = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.quantity, 0), [cart]);
-  const delivery = cart.length ? deliveryCharge(form.district) : 0;
-  const total = subtotal + delivery;
+  const delivery = 0;
+  const total = subtotal;
   const isManual = payment !== 'cod';
 
   const set = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
@@ -129,22 +129,25 @@ export function CheckoutPage() {
 
   if (placedCode) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 text-center sm:py-24">
-        <CheckCircle2 size={80} className="mx-auto text-mint-500" />
-        <h1 className="mt-6 text-3xl font-black text-ink">{tr('orderPlaced')}</h1>
-        <p className="mt-3 text-neutral-500">
-          {lang === 'bn' ? 'আমরা আপনার অর্ডার পেয়েছি। শীঘ্রই আমরা কল করে নিশ্চিত করব।' : 'We have received your order. We will call you shortly to confirm.'}
-        </p>
-        <div className="mx-auto mt-6 w-fit rounded-2xl bg-neutral-50 px-8 py-4">
-          <p className="text-xs font-bold uppercase tracking-wider text-neutral-400">Order ID</p>
-          <p className="mt-1 text-2xl font-black text-flame-600">{placedCode}</p>
-        </div>
-        <p className="mt-4 text-sm text-neutral-500">
-          {lang === 'bn' ? 'এই নম্বর সংরক্ষণ করুন, অর্ডার ট্র্যাক করতে কাজে লাগবে।' : 'Save this ID — you can use it to track your order.'}
-        </p>
-        <div className="mt-8 flex justify-center gap-3">
-          <Link to="/track" className="rounded-full bg-gradient-flame px-8 py-3 font-bold text-white">{tr('trackOrder')}</Link>
-          <Link to="/shop" className="rounded-full bg-neutral-100 px-8 py-3 font-bold text-ink">{tr('continueShopping')}</Link>
+      <div className="relative mx-auto max-w-2xl overflow-hidden px-4 py-16 text-center sm:py-24">
+        <div className="pointer-events-none absolute -left-16 top-10 h-56 w-56 rounded-full bg-orange-200/40 blur-3xl" />
+        <div className="pointer-events-none absolute -right-16 bottom-10 h-56 w-56 rounded-full bg-red-200/40 blur-3xl" />
+        <div className="relative">
+          <div className="animate-glow mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-flame shadow-xl">
+            <CheckCircle2 size={52} className="text-white" />
+          </div>
+          <h1 className="animate-text-glow mt-8 text-3xl font-black text-flame-600 sm:text-4xl">
+            {lang === 'bn' ? 'ব্যাজো পরিবারে স্বাগতম! 🎉' : 'Welcome to the Bazzo Family! 🎉'}
+          </h1>
+          <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-neutral-600">
+            {lang === 'bn'
+              ? 'আপনার অর্ডার সফলভাবে গৃহীত হয়েছে। আমাদের টিম খুব শীঘ্রই কল করে নিশ্চিত করবে। আপনার সাথে থাকার জন্য ধন্যবাদ! ❤️'
+              : 'Your order has been received successfully. Our team will call you very shortly to confirm. Thank you for shopping with us! ❤️'}
+          </p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link to="/track" className="animate-glow rounded-full border-2 border-flame-500 bg-white px-8 py-3 font-bold text-flame-600 transition hover:bg-flame-50">{tr('trackOrder')}</Link>
+            <Link to="/shop" className="rounded-full bg-gradient-flame px-8 py-3 font-bold text-white transition hover:opacity-90">{tr('continueShopping')}</Link>
+          </div>
         </div>
       </div>
     );
@@ -238,7 +241,7 @@ export function CheckoutPage() {
           </div>
           <div className="mt-4 space-y-2 border-t border-neutral-100 pt-4 text-sm">
             <div className="flex justify-between"><span className="text-neutral-500">{tr('subtotalLabel')}</span><span className="font-bold">{formatTaka(subtotal)}</span></div>
-            <div className="flex justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="font-bold">{formatTaka(delivery)}</span></div>
+            <div className="flex items-center justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="animate-text-glow text-sm font-black text-flame-600">FREE 🚚</span></div>
             <div className="flex justify-between pt-2 text-lg"><span className="font-bold">{tr('total')}</span><span className="font-black text-flame-600">{formatTaka(total)}</span></div>
           </div>
           {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>}

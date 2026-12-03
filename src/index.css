@@ -6,6 +6,10 @@
   html {
     scroll-behavior: smooth;
   }
+  html, body {
+    overflow-x: clip;
+    max-width: 100vw;
+  }
   body {
     @apply bg-white text-neutral-900 font-sans antialiased;
   }
@@ -69,6 +73,24 @@
 }
 .animate-marquee {
   animation: bazzo-marquee 30s linear infinite;
+}
+
+/* glowing text (FREE delivery, welcome) */
+@keyframes textGlow {
+  0%, 100% { text-shadow: 0 0 6px rgba(234,88,12,.45), 0 0 16px rgba(234,88,12,.2); }
+  50% { text-shadow: 0 0 14px rgba(234,88,12,.85), 0 0 32px rgba(234,88,12,.45); }
+}
+.animate-text-glow {
+  animation: textGlow 1.8s ease-in-out infinite;
+}
+
+/* glowing outline (buttons, cards) */
+@keyframes boxGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(234,88,12,.35), inset 0 0 0 1px rgba(234,88,12,.2); }
+  50% { box-shadow: 0 0 22px rgba(234,88,12,.75), inset 0 0 0 1px rgba(234,88,12,.45); }
+}
+.animate-glow {
+  animation: boxGlow 2s ease-in-out infinite;
 }
 
 /* mobile drawer slide-in */

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { CATEGORIES } from '../lib/types';
-import { Search, ShoppingCart, Heart, Globe } from 'lucide-react';
+import { Search, ShoppingCart, Heart, Globe, PackageSearch } from 'lucide-react';
 
 export function Header() {
   const { lang, setLang, tr, cat, cartCount, wishlist } = useStore();
@@ -53,6 +53,13 @@ export function Header() {
             <Globe size={15} />
             {lang === 'en' ? 'বাংলা' : 'English'}
           </button>
+          <Link
+            to="/track"
+            className="animate-glow mr-1 hidden items-center gap-1.5 rounded-full border-2 border-flame-500 bg-white px-4 py-2 text-xs font-bold text-flame-600 transition hover:bg-flame-50 sm:flex"
+          >
+            <PackageSearch size={15} />
+            {tr('trackOrder')}
+          </Link>
           <Link to="/wishlist" className="relative rounded-full p-2.5 active:scale-90 hover:bg-neutral-100" aria-label="wishlist">
             <Heart size={22} className={wishlist.length ? 'text-flame-600' : ''} />
             {wishlist.length > 0 && (
@@ -87,6 +94,17 @@ export function Header() {
           </button>
         </div>
       </form>
+
+      {/* mobile track order pill */}
+      <div className="px-3 pb-2 pt-1 lg:hidden">
+        <Link
+          to="/track"
+          className="animate-glow flex items-center justify-center gap-2 rounded-full border-2 border-flame-500 bg-white py-2 text-sm font-bold text-flame-600 transition hover:bg-flame-50"
+        >
+          <PackageSearch size={16} />
+          {tr('trackOrder')}
+        </Link>
+      </div>
 
       <nav className="hidden lg:block border-t border-neutral-100">
         <div className="mx-auto flex max-w-8xl items-center gap-1 px-4">

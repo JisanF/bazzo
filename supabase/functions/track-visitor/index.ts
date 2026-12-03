@@ -49,54 +49,11 @@ Deno.serve(async (req: Request) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
-    // Telegram credentials saved by the admin in Settings take priority,
-    // then fall back to platform secrets.
-    let token = Deno.env.get("TELEGRAM_BOT_TOKEN");
-    let chatId = Deno.env.get("TELEGRAM_CHAT_ID");
-    try {
-      const { data: cfg } = await supabase
-        .from("settings")
-        .select("telegram_bot_token, telegram_chat_id")
-        .eq("id", 1)
-        .maybeSingle();
-      if (cfg?.telegram_bot_token) token = cfg.telegram_bot_token;
-      if (cfg?.telegram_chat_id) chatId = cfg.telegram_chat_id;
-    } catch {
-      // settings lookup must never break visitor tracking
-    }
-
+    // Visits are logged for the admin visitor page only — no Telegram notification.
     const { error: insertError } = await supabase.from("visitors").insert({
       ip, country, country_code, city, device, page_url, user_agent,
     });
     if (insertError) return json({ error: insertError.message }, 500);
-
-    const dhaka = new Date().toLocaleString("en-GB", {
-      timeZone: "Asia/Dhaka", hour12: true,
-      day: "2-digit", month: "short", year: "numeric",
-      hour: "2-digit", minute: "2-digit",
-    });
-
-    const flag = FLAG_MAP[country_code] || "🏳️";
-    const message =
-`New Visitor on Bazzo
-IP: ${ip}
-Time: ${dhaka}
-Country: ${country} ${flag}
-City: ${city}
-Device: ${device}
-Page: ${page_url}`;
-
-    if (token && chatId) {
-      try {
-        await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: chatId, text: message }),
-        });
-      } catch {
-        // Telegram failure must not fail tracking
-      }
-    }
 
     return json({ ok: true });
   } catch (err) {
