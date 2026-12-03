@@ -296,7 +296,7 @@ Deno.serve(async (req: Request) => {
       });
     }
 
-    return json({ error: "Unknown action" }, 404);
+    return json({ error: "Unknown admin action requested" }, 404);
   } catch (err) {
     return json({ error: err instanceof Error ? err.message : "Unknown error" }, 500);
   }

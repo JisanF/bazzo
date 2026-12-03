@@ -1,11 +1,15 @@
 [functions.track-visitor]
 verify_jwt = false
+entrypoint = "./functions/track-visitor/index.ts"
 
 [functions.create-order]
 verify_jwt = false
+entrypoint = "./functions/create-order/index.ts"
 
 [functions.track-order]
 verify_jwt = false
+entrypoint = "./functions/track-order/index.ts"
 
 [functions.admin-api]
 verify_jwt = false
+entrypoint = "./functions/admin-api/index.ts"
