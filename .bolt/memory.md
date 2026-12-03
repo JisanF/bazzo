@@ -15,35 +15,31 @@
 ## Visual design & UX direction
 
 - Orange-red accent (from logo); black primary text on light backgrounds
-- Scroll-in animations throughout storefront
-- Hero slider (admin-managed banners), scrolling offer strip, category circles
+- Scroll-in animations; hero slider (admin-managed banners), scrolling offer strip, category circles
 - Flash Deal card with live countdown resetting at midnight Dhaka time
-- Product cards with discount %, stock badge, rating
-- Product page: image gallery, quantity picker, Add to Cart / Buy Now, wishlist, share, related products
-- Shop: category filter, price slider, rating filter, search, sort (Newest/Low/High/Popular)
-- Cart/Checkout: full cart editing, delivery charge auto-calc (inside vs outside Khulna)
-- Payment UI: Cash on Delivery + bKash/Nagad/Rocket with send-money number display and TrxID input
+- Product cards with discount %, stock badge, rating; product page with gallery, quantity picker, Add to Cart / Buy Now, wishlist, share, related products
+- Shop filters: category, price slider, rating, search, sort (Newest/Low/High/Popular)
+- Cart/Checkout: full editing, delivery charge auto-calc (inside vs outside Khulna)
+- Payment UI: Cash on Delivery + bKash/Nagad/Rocket (send-money number + TrxID input)
 - Track Order: phone-number lookup showing Pending → Confirmed → Shipped → Delivered / Cancelled
 - Admin dashboard: sales chart, low-stock alerts, visitor stats, product editor with live preview, order status buttons, banner manager, store settings, visitor log (IP, country+flag, city, device, page)
-- `.input` utility class used for form inputs (checkout, contact) — must be defined in global CSS
+- `.input` utility class for form inputs — must be defined in global CSS
 - Runtime error recovery screen replaces blank/white screen on load failures or missing config
 
 ## Decisions, constraints & rationale
 
 - Stack: Vite + React (JSX), Tailwind CSS, Lucide React icons, `@/` path alias → `src/`; no extra UI/icon packages
-- Supabase as database backend
-- Four serverless functions handle Telegram notifications (page visits + new orders)
-- `.env.example` included with step-by-step Telegram bot setup instructions (token + chat ID from @BotFather)
+- Supabase as database backend — **project connected and verified**: URL `https://oqgnmvgtbtvnsplkzeob.supabase.co` with provided publishable key; existing tables confirmed (products, banners, settings, orders, subscriptions)
+- Production build passes with the live Supabase connection
+- Four serverless functions handle Telegram notifications (page visits + new orders); `.env.example` documents bot setup (token + chat ID from @BotFather)
 - Admin default credentials: `admin@bazzo.com` / `admin123` (changeable in Settings)
-- Store settings are admin-editable: bKash/Nagad/Rocket numbers, delivery charges, WhatsApp, Facebook, logo
-- Deployment target: **Netlify** (was Vercel — all Vercel config and tracking package removed)
-- Netlify config: `netlify.toml` with build settings + SPA redirect (`/* → /index.html 200`) for client-side routing
-- Build must pass type-check; prior type errors fixed in Home section typing, admin dashboard hook import, products-page input
-- Production build verified passing after Netlify migration
+- Store settings admin-editable: bKash/Nagad/Rocket numbers, delivery charges, WhatsApp, Facebook, logo
+- Deployment target: **Netlify** (`netlify.toml` with build settings + SPA redirect `/* → /index.html 200`); all Vercel config/tracking removed
+- User shared a Next.js server snippet at one point — rejected; app is React + Vite, not Next.js
 
 ## Open questions & assumptions
 
-- Telegram bot token and chat ID assumed to be provided via environment variables; notifications won't fire until configured
-- Supabase project/credentials assumed provisioned; `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` must be set in Netlify site env vars and redeployed
+- Telegram notifications won't fire until bot token/chat ID env vars are configured
+- Supabase env vars (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`) should be set in Netlify site env vars and redeployed
 - Admin credentials should be changed from default in production
-- Vercel speed-insights package removed; no Vercel dependencies remain
+- Publishable (anon) key is safe client-side, but RLS policies should be reviewed, especially for the admin panel
