@@ -8,6 +8,7 @@ import { Reveal } from '../components/Reveal';
 import { Countdown } from '../components/Countdown';
 import { CATEGORIES } from '../lib/types';
 import type { Banner, Product } from '../lib/types';
+import { FALLBACK_BANNERS } from '../lib/catalog';
 import {
   Shirt, Sparkles, UtensilsCrossed, Smartphone, Armchair, Flower2, Baby, ShoppingBasket,
   Truck, ShieldCheck, BadgePercent, Headphones, ChevronLeft, ChevronRight, Star, Quote,
@@ -82,7 +83,7 @@ export function HomePage() {
 
   useEffect(() => {
     supabase.from('banners').select('*').eq('active', true).order('sort_order').then(({ data }) => {
-      if (data && data.length) setBanners(data);
+      setBanners(data?.length ? data : FALLBACK_BANNERS);
     });
   }, []);
 

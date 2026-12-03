@@ -28,7 +28,7 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
           body: JSON.stringify({ email, password }),
         });
       } catch {
-        throw new Error('Could not reach the admin service. Please try again after the Cloudflare deployment finishes.');
+        throw new Error('The Supabase admin service is unavailable right now. The site is deployed, but the login service is not responding.');
       }
 
       const data = await res.json().catch(() => ({}));
