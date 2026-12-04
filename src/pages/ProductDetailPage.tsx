@@ -250,15 +250,15 @@ export function ProductDetailPage() {
             <div className="flex items-start gap-3">
               <Truck size={20} className="mt-0.5 shrink-0 text-flame-600" />
               <div>
-                <p className="text-sm font-bold text-ink">Fast Delivery</p>
-                <p className="text-xs text-neutral-500">24-72 hrs across Bangladesh</p>
+                <p className="text-sm font-bold text-ink">Fast Delivery...</p>
+                <p className="text-xs text-neutral-500">24-72 hrs across Bangladesh 😃</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <ShieldCheck size={20} className="mt-0.5 shrink-0 text-mint-500" />
               <div>
-                <p className="text-sm font-bold text-ink">Authentic Product</p>
-                <p className="text-xs text-neutral-500">100% genuine, checked before dispatch</p>
+                <p className="text-sm font-bold text-ink">Authentic Product ✅</p>
+                <p className="text-xs text-neutral-500">100% genuine, checked before dispatch 🔍</p>
               </div>
             </div>
           </div>
