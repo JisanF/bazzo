@@ -6,6 +6,7 @@ import { formatTaka } from '../lib/constants';
 import { DISTRICTS } from '../lib/types';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { Banknote, Smartphone, Loader2, ArrowLeft, Upload, X } from 'lucide-react';
+import { Countdown } from '../components/Countdown';
 
 const PAY_METHODS = [
   { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
@@ -80,6 +81,16 @@ export function CheckoutPage() {
   const subtotal = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.quantity, 0), [cart]);
   const delivery = 0;
   const total = subtotal;
+  // Auto live offer: 5% off every order, resets automatically at month's end (Dhaka time)
+  const OFFER_RATE = 0.05;
+  const offerDeadline = useMemo(() => {
+    const dhaka = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
+    dhaka.setMonth(dhaka.getMonth() + 1, 1);
+    dhaka.setHours(0, 0, 0, 0);
+    return dhaka.getTime();
+  }, []);
+  const offerDiscount = Math.round(subtotal * OFFER_RATE);
+  const offerTotal = subtotal - offerDiscount;
   const isManual = payment !== 'cod';
 
   const set = (key: keyof typeof form, value: string) => setForm((current) => ({ ...current, [key]: value }));
@@ -134,7 +145,8 @@ export function CheckoutPage() {
           items: cart.map((item) => ({ id: item.id, name: item.name, price: item.price, quantity: item.quantity })),
           subtotal,
           delivery_charge: delivery,
-          total,
+          total: offerTotal,
+          discount_amount: offerDiscount,
           payment_method: payment,
           screenshot_base64: isManual ? screenshot?.base64 : null,
           screenshot_mime: isManual ? screenshot?.mime : null,
@@ -285,12 +297,19 @@ export function CheckoutPage() {
           </div>
           <div className="mt-4 space-y-2 border-t border-neutral-100 pt-4 text-sm">
             <div className="flex justify-between"><span className="text-neutral-500">{tr('subtotalLabel')}</span><span className="font-bold">{formatTaka(subtotal)}</span></div>
-            <div className="flex items-center justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="animate-text-glow text-sm font-black text-flame-600">FREE 🚚</span></div>
-            <div className="flex justify-between pt-2 text-lg"><span className="font-bold">{tr('total')}</span><span className="font-black text-flame-600">{formatTaka(total)}</span></div>
+            <div className="flex justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="flex items-center gap-2"><span className="text-xs text-neutral-400 line-through">{formatTaka(120)}</span><span className="animate-text-glow text-sm font-black text-flame-600">FREE 🚚</span></span></div>
+            {offerDiscount > 0 && (
+              <div className="flex justify-between"><span className="text-neutral-500">🎁 {tr('offerTitle')}</span><span className="font-black text-mint-600">-{formatTaka(offerDiscount)}</span></div>
+            )}
+            <div className="flex justify-between pt-2 text-lg"><span className="font-bold">{tr('total')}</span><span className="font-black text-flame-600">{formatTaka(offerTotal)}</span></div>
+          </div>
+          <div className="mt-3 flex items-center justify-between gap-3 rounded-xl bg-gradient-to-r from-orange-50 to-red-50 px-3 py-2.5">
+            <span className="min-w-0 text-xs font-bold text-flame-700">⏳ {tr('offerLose')}</span>
+            <Countdown target={offerDeadline} boxClassName="!min-w-[34px] !py-0.5 !text-xs" />
           </div>
           {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>}
           <button type="submit" disabled={placing} className="mt-5 flex w-full min-w-0 items-center justify-center gap-2 rounded-full bg-gradient-flame py-4 font-bold text-white shadow-lg shadow-orange-500/30 transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60 lg:sticky lg:bottom-4 lg:py-3.5 lg:shadow-none">
-            {placing ? <Loader2 size={18} className="animate-spin" /> : <>{tr('placeOrder')} • {formatTaka(total)}</>}
+            {placing ? <Loader2 size={18} className="animate-spin" /> : <>{tr('placeOrder')} • {formatTaka(offerTotal)}</>}
           </button>
           <p className="mt-3 text-center text-xs text-neutral-400">{lang === 'bn' ? 'অর্ডার করার আগে তথ্য যাচাই করুন' : 'Please verify your information before placing the order'}</p>
         </aside>

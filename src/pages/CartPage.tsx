@@ -1,12 +1,23 @@
 import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { EmptyState } from '../components/EmptyState';
+import { Countdown } from '../components/Countdown';
 import { formatTaka } from '../lib/constants';
+import { useMemo } from 'react';
 import { Minus, Plus, Trash2, ArrowRight } from 'lucide-react';
 
 export function CartPage() {
   const { tr, cart, updateQty, removeFromCart } = useStore();
   const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+  // Auto live offer: 5% off, resets automatically at month's end (Dhaka time)
+  const offerDiscount = Math.round(subtotal * 0.05);
+  const offerTotal = subtotal - offerDiscount;
+  const offerDeadline = useMemo(() => {
+    const dhaka = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
+    dhaka.setMonth(dhaka.getMonth() + 1, 1);
+    dhaka.setHours(0, 0, 0, 0);
+    return dhaka.getTime();
+  }, []);
 
   if (cart.length === 0) {
     return (
@@ -68,12 +79,25 @@ export function CartPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-neutral-500">{tr('delivery')}</span>
-              <span className="animate-text-glow text-sm font-black text-flame-600">FREE 🚚</span>
+              <span className="flex items-center gap-2">
+                <span className="text-xs text-neutral-400 line-through">{formatTaka(120)}</span>
+                <span className="animate-text-glow text-sm font-black text-flame-600">FREE 🚚</span>
+              </span>
             </div>
+            {offerDiscount > 0 && (
+              <div className="flex justify-between">
+                <span className="text-neutral-500">🎁 {tr('offerTitle')}</span>
+                <span className="font-black text-mint-600">-{formatTaka(offerDiscount)}</span>
+              </div>
+            )}
           </div>
           <div className="flex justify-between py-4 text-lg">
             <span className="font-bold">{tr('total')}</span>
-            <span className="font-black text-flame-600">{formatTaka(subtotal)}</span>
+            <span className="font-black text-flame-600">{formatTaka(offerTotal)}</span>
+          </div>
+          <div className="mb-4 flex items-center justify-between gap-3 rounded-xl bg-gradient-to-r from-orange-50 to-red-50 px-3 py-2.5">
+            <span className="min-w-0 text-xs font-bold text-flame-700">⏳ {tr('offerLose')}</span>
+            <Countdown target={offerDeadline} boxClassName="!min-w-[34px] !py-0.5 !text-xs" />
           </div>
           <Link
             to="/checkout"

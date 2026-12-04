@@ -5,6 +5,7 @@ import { useProducts } from '../hooks/useProducts';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
 import { formatTaka, computeDiscount } from '../lib/constants';
+import { recordProductView, relatedFor } from '../lib/recommend';
 import { mediaKind, embedUrl, isHttpUrl } from '../lib/media';
 import type { Product } from '../lib/types';
 import {
@@ -23,6 +24,10 @@ export function ProductDetailPage() {
   const [shared, setShared] = useState(false);
 
   const product = useMemo(() => products.find((p) => p.slug === slug), [products, slug]);
+
+  useEffect(() => {
+    if (product) recordProductView(product.id, product.category);
+  }, [product]);
 
   useEffect(() => { setQty(1); setImgIdx(0); }, [slug]);
 
@@ -55,9 +60,7 @@ export function ProductDetailPage() {
   const discount = computeDiscount(product.price, product.old_price);
   const inStock = product.stock > 0;
   const inWishlist = wishlist.includes(product.id);
-  const related = products
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 4);
+  const related = product ? relatedFor(product, products, 4) : [];
 
   const handleAdd = () => {
     addToCart(product, qty);

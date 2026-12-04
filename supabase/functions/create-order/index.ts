@@ -59,7 +59,7 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const {
       phone, address, district, note, items, subtotal, delivery_charge, total,
-      payment_method, screenshot_base64, screenshot_mime,
+      discount_amount, payment_method, screenshot_base64, screenshot_mime,
     } = body ?? {};
     const payment = payment_method as PaymentMethod;
 
@@ -93,7 +93,10 @@ Deno.serve(async (req: Request) => {
     }));
     const cleanSubtotal = Math.max(0, Math.floor(Number(subtotal) || 0));
     const cleanDelivery = Math.max(0, Math.floor(Number(delivery_charge) || 0));
-    const cleanTotal = Math.max(0, Math.floor(Number(total) || 0));
+    // Auto monthly offer: server recomputes the discount, never trusts the client total.
+    const requestedDiscount = Math.max(0, Math.floor(Number(discount_amount) || 0));
+    const cleanDiscount = Math.min(requestedDiscount, Math.floor(cleanSubtotal * 0.3));
+    const cleanTotal = Math.max(0, cleanSubtotal + cleanDelivery - cleanDiscount);
     const cleanPhone = phone.replace(/[\s-]/g, "");
     const cleanAddress = address.trim().slice(0, 500);
     const cleanDistrict = district.trim().slice(0, 80);
@@ -128,6 +131,7 @@ Deno.serve(async (req: Request) => {
       items: cleanItems,
       subtotal: cleanSubtotal,
       delivery_charge: cleanDelivery,
+      discount_amount: cleanDiscount,
       total: cleanTotal,
       payment_method: payment,
       status: "pending",
@@ -138,7 +142,7 @@ Deno.serve(async (req: Request) => {
     const lines = cleanItems.map((item) => `${item.name} x${item.quantity} = ৳${item.price * item.quantity}`).join("\n");
     const payLabel: Record<PaymentMethod, string> = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad" };
     const dhaka = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka", hour12: true, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-    const message = `🛒 New Order on Bazzo\nOrder ID: ${data.order_code}\nPhone: ${cleanPhone}\nAddress: ${cleanAddress}, ${cleanDistrict}\nProducts:\n${lines}\nTotal: ৳${cleanTotal} (Delivery ৳${cleanDelivery})\nPayment: ${payLabel[payment]}\nTime: ${dhaka}`;
+    const message = `🛒 New Order on Bazzo\nOrder ID: ${data.order_code}\nPhone: ${cleanPhone}\nAddress: ${cleanAddress}, ${cleanDistrict}\nProducts:\n${lines}\nSubtotal: ৳${cleanSubtotal}${cleanDiscount > 0 ? `\nMonth Offer: -৳${cleanDiscount}` : ""}\nTotal: ৳${cleanTotal} (Delivery ৳${cleanDelivery})\nPayment: ${payLabel[payment]}\nTime: ${dhaka}`;
 
     // Respond to the customer immediately; Telegram runs in the background.
     const notify = (async () => {

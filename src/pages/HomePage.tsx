@@ -9,6 +9,7 @@ import { Countdown } from '../components/Countdown';
 import { CATEGORIES } from '../lib/types';
 import type { Banner, Product } from '../lib/types';
 import { FALLBACK_BANNERS } from '../lib/catalog';
+import { pickedForUser } from '../lib/recommend';
 import {
   Shirt, Sparkles, UtensilsCrossed, Smartphone, Armchair, Flower2, Baby, ShoppingBasket,
   Truck, ShieldCheck, BadgePercent, Headphones, ChevronLeft, ChevronRight, Star, Quote,
@@ -97,6 +98,7 @@ export function HomePage() {
   const featured = products.filter((p) => p.featured).slice(0, 8);
   const bestsellers = products.filter((p) => p.bestseller).slice(0, 8);
   const newArrivals = products.filter((p) => p.new_arrival).slice(0, 8);
+  const picked = pickedForUser(products, 4);
 
   const heroText = (b: Banner) => ({
     title: lang === 'bn' ? b.title_bn : b.title_en,
@@ -238,6 +240,24 @@ export function HomePage() {
             </Reveal>
             <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
               {flashProducts.map((p, i) => (
+                <Reveal key={p.id} delay={i * 60}>
+                  <ProductCard product={p} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ================= PICKED FOR YOU (learns from views) ================= */}
+      {picked.length > 0 && (
+        <section className="bg-gradient-to-r from-orange-50 via-white to-red-50 py-14">
+          <div className="mx-auto max-w-8xl px-4">
+            <Reveal>
+              <SectionTitle title={tr('pickedForYou')} />
+            </Reveal>
+            <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+              {picked.map((p, i) => (
                 <Reveal key={p.id} delay={i * 60}>
                   <ProductCard product={p} />
                 </Reveal>
