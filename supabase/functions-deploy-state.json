@@ -3,7 +3,7 @@
   "functions": {
     "admin-api": {
       "hasChanged": false,
-      "hash": "66437aaddee4d8cd9e1fb4ffda907a903a21bd094e92bc5e03b6b69cd14faaaa"
+      "hash": "f22ab4dbfe96227b8207a102482e2af98c96c01d9e58219b81be080a2115418a"
     },
     "create-order": {
       "hasChanged": false,

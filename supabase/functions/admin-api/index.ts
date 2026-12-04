@@ -54,6 +54,13 @@ Deno.serve(async (req: Request) => {
       .maybeSingle();
     if (sessErr || !session) return json({ error: "Unauthorized" }, 401);
 
+    // Sessions expire after 30 days; the client re-logs in with a fresh token.
+    const sessionAge = Date.now() - new Date((session as { created_at: string }).created_at).getTime();
+    if (sessionAge > 30 * 24 * 60 * 60 * 1000) {
+      await supabase.from("admin_sessions").delete().eq("token", token);
+      return json({ error: "Session expired, please log in again" }, 401);
+    }
+
     // ---------------- change password ----------------
     if (req.method === "POST" && action === "change-password") {
       const { current_password, new_password } = await req.json();
