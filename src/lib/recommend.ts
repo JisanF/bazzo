@@ -12,8 +12,8 @@ type ViewStats = { ids: string[]; cats: Record<string, number> };
 
 export function recordProductView(id: string, category: string): void {
   try {
-    const stats = readStats();
-    stats.ids = [id, ...stats.ids.filter((v) => v !== id)].slice(0, MAX_IDS);
+    const stats = getViewStats();
+    stats.ids = [id, ...stats.ids.filter((v: string) => v !== id)].slice(0, MAX_IDS);
     stats.cats[category] = (stats.cats[category] || 0) + 1;
     localStorage.setItem(KEY, JSON.stringify(stats));
   } catch {
