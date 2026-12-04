@@ -92,7 +92,7 @@ export function AdminLayout() {
         </div>
       </aside>
 
-      <main className="page-enter flex-1 lg:pl-60">
+      <main className="page-enter min-w-0 flex-1 lg:pl-60">
         <div className="flex items-center gap-2 border-b border-orange-100 bg-white px-3 py-3 text-ink lg:hidden">
           <Menu size={18} className="shrink-0 text-flame-600" />
           <select
@@ -105,7 +105,7 @@ export function AdminLayout() {
           </select>
           <button onClick={logout} className="shrink-0 rounded-xl bg-flame-50 p-2.5 text-flame-700" aria-label="sign out"><LogOut size={16} /></button>
         </div>
-        <div className="min-w-0 p-3 sm:p-5 lg:p-8">
+        <div className="admin-content min-w-0 p-3 sm:p-5 lg:p-8">
           <Outlet />
         </div>
       </main>

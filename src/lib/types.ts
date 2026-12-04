@@ -13,7 +13,7 @@ export interface Product {
   bestseller: boolean;
   new_arrival: boolean;
   flash_deal: boolean;
-  media_urls: string[];
+  media_urls?: string[];
   rating: number;
   rating_count: number;
   created_at: string;

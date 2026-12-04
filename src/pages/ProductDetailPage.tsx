@@ -166,7 +166,7 @@ export function ProductDetailPage() {
 
           {(product.media_urls || []).filter(isHttpUrl).length > 0 && (
             <div className="mt-6 space-y-4">
-              {product.media_urls.filter(isHttpUrl).map((url, i) => {
+              {(product.media_urls || []).filter(isHttpUrl).map((url, i) => {
                 const kind = mediaKind(url);
                 if (kind === 'image') {
                   return <img key={i} src={url} alt={`${product.name} detail ${i + 1}`} loading="lazy" className="w-full rounded-2xl object-cover" />;

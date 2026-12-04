@@ -35,7 +35,7 @@ export function Header() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={tr('searchPlaceholder')}
-              className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
+              className="header-field min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
             />
             <button type="submit" className="mr-1.5 rounded-full bg-gradient-flame px-5 py-2.5 text-xs font-bold text-white transition hover:scale-105 active:scale-95" aria-label="search">
               Search
@@ -87,7 +87,7 @@ export function Header() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={tr('searchPlaceholder')}
-            className="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
+            className="header-field min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
           />
           <button type="submit" className="mr-1 rounded-full bg-gradient-flame px-4 py-2 text-xs font-bold text-white active:scale-95" aria-label="search">
             Go
