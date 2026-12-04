@@ -39,6 +39,30 @@ export function WhatsAppIcon(props: BrandIconProps) {
   );
 }
 
+export function BkashMark({ className = '' }: { className?: string }) {
+  return (
+    <span
+      role="img"
+      aria-label="bKash"
+      className={`inline-flex items-center justify-center rounded-md bg-[#E2136E] px-2 py-1 text-[11px] font-black italic leading-none tracking-tight text-white ${className}`}
+    >
+      bKash
+    </span>
+  );
+}
+
+export function NagadMark({ className = '' }: { className?: string }) {
+  return (
+    <span
+      role="img"
+      aria-label="Nagad"
+      className={`inline-flex items-center justify-center rounded-md bg-gradient-to-br from-[#F58220] to-[#E9322E] px-2 py-1 text-[11px] font-black leading-none tracking-tight text-white ${className}`}
+    >
+      Nagad
+    </span>
+  );
+}
+
 export function TikTokIcon(props: BrandIconProps) {
   return (
     <BrandSvg

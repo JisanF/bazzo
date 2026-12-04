@@ -5,8 +5,9 @@ import { useSettings } from '../hooks/useSettings';
 import { formatTaka } from '../lib/constants';
 import { DISTRICTS } from '../lib/types';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
-import { Banknote, Smartphone, Loader2, ArrowLeft, Upload, X } from 'lucide-react';
+import { Loader2, ArrowLeft, Upload, X } from 'lucide-react';
 import { Countdown } from '../components/Countdown';
+import { BkashMark, NagadMark } from '../components/BrandIcons';
 
 const PAY_METHODS = [
   { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
@@ -231,18 +232,18 @@ export function CheckoutPage() {
             <h2 className="mb-5 text-lg font-black text-ink">1. Delivery Information</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <Field label="Phone Number" required>
-                <input value={form.phone} onChange={(event) => set('phone', event.target.value)} placeholder="01XXXXXXXXX" inputMode="tel" dir="ltr" className="input" />
+                <input value={form.phone} onChange={(event) => set('phone', event.target.value)} placeholder="01XXXXXXXXX" inputMode="tel" dir="ltr" className="input input-glow" />
               </Field>
               <Field label="District" required>
-                <select value={form.district} onChange={(event) => set('district', event.target.value)} className="input">
+                <select value={form.district} onChange={(event) => set('district', event.target.value)} className="input input-glow">
                   {DISTRICTS.map((district) => <option key={district} value={district}>{district}</option>)}
                 </select>
               </Field>
               <Field label="Full Address" required className="sm:col-span-2">
-                <textarea value={form.address} onChange={(event) => set('address', event.target.value)} placeholder="House, road, area, thana..." rows={2} className="input resize-none" />
+                <textarea value={form.address} onChange={(event) => set('address', event.target.value)} placeholder="House, road, area, thana..." rows={2} className="input input-glow resize-none" />
               </Field>
               <Field label="Order Note (optional)" className="sm:col-span-2">
-                <input value={form.note} onChange={(event) => set('note', event.target.value)} placeholder="Any special instruction..." className="input" />
+                <input value={form.note} onChange={(event) => set('note', event.target.value)} placeholder="Any special instruction..." className="input input-glow" />
               </Field>
             </div>
           </section>
@@ -252,14 +253,31 @@ export function CheckoutPage() {
             <div className="grid gap-3 sm:grid-cols-2">
               {PAY_METHODS.map((method) => (
                 <button key={method.id} type="button" onClick={() => { setPayment(method.id); setError(''); }} className={`flex items-center gap-3 rounded-xl border-2 p-4 text-left transition ${payment === method.id ? 'border-flame-500 bg-flame-50' : 'border-neutral-100 hover:border-neutral-300'}`}>
-                  {method.id === 'cod' ? <Banknote size={22} className={payment === method.id ? 'text-flame-600' : 'text-neutral-400'} /> : <Smartphone size={22} className={payment === method.id ? 'text-flame-600' : 'text-neutral-400'} />}
-                  <div>
+                  {method.id === 'cod' ? (
+                    <span aria-hidden="true" className="text-2xl leading-none transition-transform duration-300 group-hover:scale-110">💵</span>
+                  ) : method.id === 'bkash' ? (
+                    <BkashMark />
+                  ) : (
+                    <NagadMark />
+                  )}
+                  <div className="min-w-0">
                     <p className="text-sm font-bold text-ink">{lang === 'bn' ? method.bn : method.label}</p>
                     {method.id === 'cod' && <p className="text-xs text-neutral-400">Pay when you receive</p>}
                   </div>
                 </button>
               ))}
             </div>
+
+            {payment === 'cod' && (
+              <div className="mt-4 flex items-start gap-3 rounded-xl border border-orange-200 bg-orange-50 p-4">
+                <span aria-hidden="true" className="text-lg leading-none">🚚</span>
+                <p className="text-xs font-semibold leading-relaxed text-orange-800">
+                  {lang === 'bn'
+                    ? 'ক্যাশ অন ডেলিভারি শুধুমাত্র খুলনার ভিতরে দেওয়া হয়। খুলনার বাইরে কুরিয়ারের কাছে টাকা পরিশোধ করতে হতে পারে, অথবা আগে বিকাশ/নগদে পেমেন্ট করতে হবে।'
+                    : 'Cash on Delivery is only available inside Khulna. Outside Khulna, you may need to pay the courier directly or prepay via bKash/Nagad first.'}
+                </p>
+              </div>
+            )}
 
             {isManual && (
               <div className="mt-5 rounded-2xl bg-neutral-50 p-5">

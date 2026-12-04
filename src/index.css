@@ -24,25 +24,26 @@
 
 @layer components {
   .input {
-    @apply w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-sm outline-none transition-colors focus:border-flame-500;
+    @apply w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-2.5 text-sm outline-none transition-colors focus:border-flame-500;
   }
-  /* Shiny glowing light-orange outline on standalone field boxes. Inputs inside a
-     bordered wrapper (search pills, subscribe box, nav selects) carry .bare-field
-     so only the wrapper's outline shows — never a double glow. */
-  .input, .admin-field,
+  /* Admin + bare-element fields share the same clean static outline. Inputs inside a
+     bordered wrapper (search pills, nav selects) carry .bare-field to skip this rule. */
+  .admin-field,
   input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']):not(.header-field):not(.bare-field),
   select:not(.bare-field), textarea {
-    border: 2px solid transparent !important;
+    @apply border-2 border-neutral-200 bg-white transition-colors focus:border-flame-500;
     border-radius: 0.75rem;
+  }
+  /* Animated glowing outline — reserved for checkout fields only, via .input-glow. */
+  .input-glow {
+    border: 2px solid transparent !important;
     background-image: linear-gradient(#fff, #fff), linear-gradient(110deg, #fdba74, #f97316, #fed7aa, #ea580c, #fdba74) !important;
     background-origin: border-box;
     background-clip: padding-box, border-box;
     background-size: 100% 100%, 280% 100%;
     animation: fieldGlow 3.6s linear infinite;
   }
-  .input:focus,
-  input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']):not(.header-field):not(.bare-field):focus,
-  select:not(.bare-field):focus, textarea:focus {
+  .input-glow:focus {
     outline: none;
     border-color: transparent !important;
   }
@@ -164,17 +165,6 @@
 }
 .pulse-ring {
   animation: bazzo-pulse-ring 2s infinite;
-}
-
-@keyframes bazzo-subscribe-glow {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-.subscribe-glow {
-  background: linear-gradient(110deg, #fb923c, #f97316, #ef4444, #fb923c);
-  background-size: 300% 300%;
-  animation: bazzo-subscribe-glow 4s ease infinite;
 }
 
 /* line clamp fallback for browsers without plugin */

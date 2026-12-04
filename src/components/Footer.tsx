@@ -60,7 +60,7 @@ export function Footer() {
           </div>
           <div className="mt-8">
             <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
-            <div className="subscribe-glow w-full max-w-md rounded-2xl p-px">
+            <div className="w-full max-w-md rounded-2xl border-2 border-flame-200 bg-white p-px shadow-sm">
               <form onSubmit={subscribe} className="flex h-12 min-w-0 w-full overflow-hidden rounded-[15px] bg-white p-1">
                 <input
                   type="email"
