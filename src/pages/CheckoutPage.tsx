@@ -7,6 +7,7 @@ import { DISTRICTS } from '../lib/types';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { Loader2, ArrowLeft, Upload, X } from 'lucide-react';
 import { BkashMark, NagadMark } from '../components/BrandIcons';
+import { CheckoutTrustBadges } from '../components/TrustBadges';
 
 const PAY_METHODS = [
   { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
@@ -213,6 +214,10 @@ export function CheckoutPage() {
     <div className="mx-auto max-w-8xl px-4 py-10">
       <button onClick={() => navigate('/cart')} className="mb-6 flex items-center gap-2 text-sm font-semibold text-neutral-500 hover:text-flame-600"><ArrowLeft size={16} /> Back to Cart</button>
       <h1 className="mb-8 text-3xl font-black text-ink">{tr('checkout')}</h1>
+
+      <div className="mb-6">
+        <CheckoutTrustBadges />
+      </div>
 
       <form onSubmit={placeOrder} className="grid min-w-0 gap-8 lg:grid-cols-3">
         <div className="min-w-0 space-y-6 lg:col-span-2">

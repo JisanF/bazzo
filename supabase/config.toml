@@ -21,3 +21,7 @@ entrypoint = "./functions/support-message/index.ts"
 [functions.subscribe-welcome]
 verify_jwt = false
 entrypoint = "./functions/subscribe-welcome/index.ts"
+
+[functions.recent-activity]
+verify_jwt = false
+entrypoint = "./functions/recent-activity/index.ts"

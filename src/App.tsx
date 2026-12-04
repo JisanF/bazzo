@@ -6,6 +6,9 @@ import { VisitorTracker } from './components/VisitorTracker';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import { RecentActivityToast } from './components/RecentActivityToast';
+import { DiscountWheel } from './components/DiscountWheel';
+import { FreeShippingBar } from './components/TrustBadges';
 const HomePage = lazy(() => import('./pages/HomePage').then(({ HomePage: page }) => ({ default: page })));
 const ShopPage = lazy(() => import('./pages/ShopPage').then(({ ShopPage: page }) => ({ default: page })));
 const ProductDetailPage = lazy(() => import('./pages/ProductDetailPage').then(({ ProductDetailPage: page }) => ({ default: page })));
@@ -92,6 +95,7 @@ function StorefrontLayout() {
   return (
     <>
       <Header />
+      <FreeShippingBar />
       <main className="page-enter min-h-[60vh]">
         <Suspense fallback={<PageLoading />}>
           <Routes>
@@ -116,6 +120,8 @@ function StorefrontLayout() {
       </main>
       <Footer />
       <FloatingWhatsApp />
+      <RecentActivityToast />
+      <DiscountWheel />
     </>
   );
 }
