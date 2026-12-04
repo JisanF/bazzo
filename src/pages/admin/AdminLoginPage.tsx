@@ -53,7 +53,7 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
           <div className="mx-auto flex h-20 w-48 items-center justify-center rounded-2xl bg-white">
             <img src="/BAZZO.png" alt="Bazzo" className="h-20 w-48 object-contain object-center" />
           </div>
-          <div className="mt-5 flex items-center justify-center gap-2 text-2xl font-black text-ink"><Lock size={20} className="text-flame-600" /> Bazzo Administrator</div>
+          <div className="mt-5 flex items-center justify-center gap-2 text-2xl font-black text-ink"><Lock size={20} className="text-flame-600" />Administrator 💺</div>
           <p className="mt-1 text-sm text-neutral-400">SHOP MANAGEMENT PANEL</p>
         </div>
 
@@ -65,7 +65,7 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
 
         <div className="mt-6 space-y-4">
           <div>
-            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">secret code 🤠</label>
+            <label className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">Creator 🤠</label>
             <input
               type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@bazzo.com" dir="ltr"
