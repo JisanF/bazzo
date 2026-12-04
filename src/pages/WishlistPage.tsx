@@ -20,8 +20,8 @@ export function WishlistPage() {
       ) : saved.length === 0 ? (
         <div className="flex flex-col items-center py-24 text-center">
           <PackageX size={56} className="text-neutral-300" />
-          <p className="mt-4 text-lg font-bold text-ink">Your wishlist is empty</p>
-          <p className="mt-1 text-sm text-neutral-500">Tap the heart on any product to save it here</p>
+          <p className="mt-4 text-lg font-bold text-ink">Your wishlist is empty 🥺</p>
+          <p className="mt-1 text-sm text-neutral-500">❤️ Tap the heart on any product to save it here!</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
