@@ -80,7 +80,7 @@ export function TrackOrderPage() {
           placeholder="01712345678"
           inputMode="tel"
           dir="ltr"
-          className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm outline-none sm:px-5"
+          className="bare-field min-w-0 flex-1 bg-transparent px-4 py-3 text-sm outline-none sm:px-5"
         />
         <button type="submit" disabled={loading} className="flex shrink-0 items-center gap-2 bg-gradient-flame px-5 py-3 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60 sm:px-7">
           {loading ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}

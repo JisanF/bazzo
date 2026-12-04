@@ -57,7 +57,7 @@ export function Footer() {
                   value={email}
                   onChange={(event) => { setEmail(event.target.value); setSubscribeState('idle'); }}
                   placeholder={lang === 'bn' ? 'আপনার ইমেইল' : 'Your email address'}
-                  className="min-w-0 flex-1 overflow-hidden bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-neutral-400"
+                  className="bare-field min-w-0 flex-1 overflow-hidden bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-neutral-400"
                   aria-label={lang === 'bn' ? 'ইমেইল ঠিকানা' : 'Email address'}
                 />
                 <button type="submit" disabled={subscribeState === 'loading'} className="flex shrink-0 items-center justify-center rounded-xl bg-gradient-flame px-3 py-2 text-white transition hover:opacity-90 disabled:opacity-60" aria-label="Subscribe">

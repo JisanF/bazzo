@@ -91,7 +91,7 @@ export function AdminOrdersPage() {
           onChange={(e) => setSearch(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && load(search)}
           placeholder="Search by phone, name or order ID..."
-          className="flex-1 bg-transparent text-sm outline-none"
+          className="bare-field flex-1 bg-transparent text-sm outline-none"
         />
         <button onClick={() => load(search)} className="rounded-full bg-gradient-flame px-4 py-1.5 text-xs font-bold text-white">
           Search

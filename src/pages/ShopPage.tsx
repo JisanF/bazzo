@@ -128,14 +128,14 @@ export function ShopPage() {
             value={search}
             onChange={(e) => { setSearch(e.target.value); if (params.get('q')) setParam('q', e.target.value); }}
             placeholder={lang === 'bn' ? 'প্রোডাক্ট খুঁজুন...' : 'Search products...'}
-            className="flex-1 bg-transparent px-3 py-2.5 text-sm outline-none"
+            className="bare-field flex-1 bg-transparent px-3 py-2.5 text-sm outline-none"
           />
         </div>
         <div className="flex items-center overflow-hidden rounded-full border-2 border-neutral-200">
           <SlidersHorizontal size={16} className="ml-4 text-neutral-500" />
           <select
             value={sort} onChange={(e) => setSort(e.target.value)}
-            className="flex-1 bg-transparent px-3 py-2.5 text-sm font-semibold outline-none"
+            className="bare-field flex-1 bg-transparent px-3 py-2.5 text-sm font-semibold outline-none"
           >
             {SORTS.map((s) => (
               <option key={s.id} value={s.id}>{lang === 'bn' ? s.bn : s.en}</option>

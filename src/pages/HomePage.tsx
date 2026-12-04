@@ -115,7 +115,12 @@ export function HomePage() {
           const ht = heroText(b);
           return (
             <div key={b.id} className={`hero-slide absolute inset-0 ${i === slide ? 'opacity-100' : 'opacity-0'}`}>
-              <img src={b.image_url} alt={ht.title} className="h-full w-full object-cover" />
+              <img
+                src={b.image_url}
+                alt={ht.title}
+                className="h-full w-full object-cover"
+                {...(i === 0 ? { fetchpriority: 'high' as const } : { loading: 'lazy' as const, decoding: 'async' as const })}
+              />
               <div className="absolute inset-0 bg-gradient-to-r from-orange-950/80 via-orange-800/45 to-transparent" />
               <div className="absolute inset-0 flex items-center">
                 <div className="mx-auto w-full max-w-8xl px-5 sm:px-6 md:px-10">

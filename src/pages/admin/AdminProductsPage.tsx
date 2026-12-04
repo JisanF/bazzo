@@ -133,7 +133,7 @@ export function AdminProductsPage() {
         <input
           value={search} onChange={(e) => setSearch(e.target.value)}
           placeholder="Search products..."
-          className="flex-1 bg-transparent text-sm outline-none"
+          className="bare-field flex-1 bg-transparent text-sm outline-none"
         />
       </div>
 

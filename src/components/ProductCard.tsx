@@ -22,6 +22,7 @@ export function ProductCard({ product, compact = false }: Props) {
           src={product.images[0]}
           alt={product.name}
           loading="lazy"
+          decoding="async"
           className={`w-full object-cover transition-transform duration-500 group-hover:scale-105 ${compact ? 'h-40' : 'h-52'}`}
         />
         {discount > 0 && (

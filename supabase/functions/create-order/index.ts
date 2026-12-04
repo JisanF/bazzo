@@ -140,7 +140,9 @@ Deno.serve(async (req: Request) => {
     const dhaka = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka", hour12: true, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
     const message = `🛒 New Order on Bazzo\nOrder ID: ${data.order_code}\nPhone: ${cleanPhone}\nAddress: ${cleanAddress}, ${cleanDistrict}\nProducts:\n${lines}\nTotal: ৳${cleanTotal} (Delivery ৳${cleanDelivery})\nPayment: ${payLabel[payment]}\nTime: ${dhaka}`;
 
-    if (token && chatIds.length) {
+    // Respond to the customer immediately; Telegram runs in the background.
+    const notify = (async () => {
+      if (!token || !chatIds.length) return;
       try {
         for (const chatId of chatIds) {
           const delivered = payment === "cod"
@@ -151,6 +153,20 @@ Deno.serve(async (req: Request) => {
       } catch {
         // The order is already saved; Telegram is best-effort.
       }
+    })();
+
+    const background = (notify as Promise<void> & { id?: number });
+    // EdgeRuntime.waitUntil keeps background work alive after the response.
+    try {
+      // @ts-ignore EdgeRuntime is provided by the Supabase Edge Runtime
+      if (typeof EdgeRuntime !== "undefined" && EdgeRuntime?.waitUntil) {
+        // @ts-ignore
+        EdgeRuntime.waitUntil(notify);
+      } else {
+        await background;
+      }
+    } catch {
+      await background;
     }
 
     return json({ ok: true, order_code: data.order_code });

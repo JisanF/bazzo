@@ -5,7 +5,7 @@ import { useSettings } from '../hooks/useSettings';
 import { formatTaka } from '../lib/constants';
 import { DISTRICTS } from '../lib/types';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
-import { Banknote, Smartphone, CheckCircle2, Loader2, ArrowLeft, Upload, X } from 'lucide-react';
+import { Banknote, Smartphone, Loader2, ArrowLeft, Upload, X } from 'lucide-react';
 
 const PAY_METHODS = [
   { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
@@ -25,6 +25,45 @@ type ScreenshotUpload = {
   preview: string;
 };
 
+/* Resize + re-encode the screenshot in the browser so a phone photo becomes a
+   small JPEG. Keeps the upload fast on mobile data. */
+function compressScreenshot(file: File): Promise<{ base64: string; mime: string; preview: string }> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const dataUrl = reader.result;
+      if (typeof dataUrl !== 'string' || dataUrl.indexOf(',') < 0) {
+        reject(new Error('read-failed'));
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 1280;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          // canvas unavailable: fall back to the original bytes (already size-checked)
+          resolve({ base64: dataUrl.slice(dataUrl.indexOf(',') + 1), mime: file.type, preview: dataUrl });
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const compressed = canvas.toDataURL('image/jpeg', 0.8);
+        resolve({ base64: compressed.slice(compressed.indexOf(',') + 1), mime: 'image/jpeg', preview: compressed });
+      };
+      img.onerror = () => {
+        // undecodable but allowed type: send original bytes (already size-checked)
+        resolve({ base64: dataUrl.slice(dataUrl.indexOf(',') + 1), mime: file.type, preview: dataUrl });
+      };
+      img.src = dataUrl;
+    };
+    reader.onerror = () => reject(new Error('read-failed'));
+    reader.readAsDataURL(file);
+  });
+}
+
 export function CheckoutPage() {
   const { tr, cart, clearCart, lang } = useStore();
   const settings = useSettings();
@@ -33,6 +72,7 @@ export function CheckoutPage() {
   const [form, setForm] = useState({ phone: '', address: '', district: 'Khulna', note: '' });
   const [payment, setPayment] = useState<PaymentMethod>('cod');
   const [screenshot, setScreenshot] = useState<ScreenshotUpload | null>(null);
+  const [reading, setReading] = useState(false);
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
   const [placedCode, setPlacedCode] = useState('');
@@ -60,27 +100,11 @@ export function CheckoutPage() {
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      const dataUrl = reader.result;
-      if (typeof dataUrl !== 'string') {
-        setError('Could not read the payment screenshot. Please try again.');
-        return;
-      }
-      const separator = dataUrl.indexOf(',');
-      if (separator < 0) {
-        setError('Could not read the payment screenshot. Please try again.');
-        return;
-      }
-      setScreenshot({
-        base64: dataUrl.slice(separator + 1),
-        mime: file.type,
-        name: file.name,
-        preview: dataUrl,
-      });
-    };
-    reader.onerror = () => setError('Could not read the payment screenshot. Please try again.');
-    reader.readAsDataURL(file);
+    setReading(true);
+    compressScreenshot(file)
+      .then((shot) => setScreenshot({ ...shot, name: file.name }))
+      .catch(() => setError('Could not read the payment screenshot. Please try again.'))
+      .finally(() => setReading(false));
   };
 
   const placeOrder = async (event: React.FormEvent) => {
@@ -134,7 +158,7 @@ export function CheckoutPage() {
         <div className="pointer-events-none absolute -right-16 bottom-10 h-56 w-56 rounded-full bg-red-200/40 blur-3xl" />
         <div className="relative">
           <div className="animate-glow mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-flame shadow-xl">
-            <CheckCircle2 size={52} className="text-white" />
+            <span role="img" aria-label="Shopping cart" className="cart-drive text-5xl leading-none">🛒</span>
           </div>
           <h1 className="animate-text-glow mt-8 text-3xl font-black text-flame-600 sm:text-4xl">
             {lang === 'bn' ? 'ব্যাজো পরিবারে স্বাগতম! 🎉' : 'Welcome to the Bazzo Family! 🎉'}
@@ -148,6 +172,27 @@ export function CheckoutPage() {
             <Link to="/track" className="animate-glow rounded-full border-2 border-flame-500 bg-white px-8 py-3 font-bold text-flame-600 transition hover:bg-flame-50">{tr('trackOrder')}</Link>
             <Link to="/shop" className="rounded-full bg-gradient-flame px-8 py-3 font-bold text-white transition hover:opacity-90">{tr('continueShopping')}</Link>
           </div>
+        </div>
+      </div>
+    );
+  }
+
+  if (placing) {
+    return (
+      <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-white/95 px-6 text-center backdrop-blur-sm">
+        <div className="animate-glow flex h-24 w-24 items-center justify-center rounded-full bg-gradient-flame shadow-xl">
+          <span role="img" aria-label="Cart on its way" className="cart-drive text-5xl leading-none">🛒</span>
+        </div>
+        <p className="animate-text-glow mt-7 text-xl font-black text-flame-600">
+          {lang === 'bn' ? 'আপনার অর্ডার পাঠানো হচ্ছে...' : 'Placing your order...'}
+        </p>
+        <p className="mt-2 max-w-xs text-sm leading-relaxed text-neutral-500">
+          {isManual
+            ? (lang === 'bn' ? 'পেমেন্ট স্ক্রিনশট আপলোড হচ্ছে, এক মুহূর্ত অপেক্ষা করুন।' : 'Uploading your payment screenshot — one moment.')
+            : (lang === 'bn' ? 'এক মুহূর্ত অপেক্ষা করুন।' : 'One moment please.')}
+        </p>
+        <div className="mx-auto mt-6 h-1.5 w-40 overflow-hidden rounded-full bg-orange-100">
+          <div className="h-full w-1/2 animate-[loadingBar_1.1s_ease-in-out_infinite] rounded-full bg-gradient-flame" />
         </div>
       </div>
     );

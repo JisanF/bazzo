@@ -98,7 +98,7 @@ export function AdminLayout() {
           <select
             value={location.pathname}
             onChange={(event) => navigate(event.target.value)}
-            className="min-w-0 flex-1 rounded-xl border-2 border-orange-100 bg-orange-50/50 px-3 py-2 text-sm font-bold text-ink outline-none focus:border-flame-500"
+            className="bare-field min-w-0 flex-1 rounded-xl border-2 border-orange-100 bg-orange-50/50 px-3 py-2 text-sm font-bold text-ink outline-none focus:border-flame-500"
             aria-label="Admin section"
           >
             {NAV.map((n) => <option key={n.to} value={n.to}>{n.label}</option>)}
