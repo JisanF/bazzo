@@ -85,7 +85,6 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    const requestedItems = Array.isArray(items) ? items : [];
     const cleanPhone = phone.replace(/[\s-]/g, "");
     const cleanAddress = address.trim().slice(0, 500);
     const cleanDistrict = district.trim().slice(0, 80);
