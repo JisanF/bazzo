@@ -85,23 +85,41 @@ Deno.serve(async (req: Request) => {
       }
     }
 
-    const cleanItems: OrderItem[] = items.map((item: OrderItem) => ({
-      id: String(item.id),
-      name: String(item.name).slice(0, 200),
-      price: Math.max(0, Math.floor(Number(item.price) || 0)),
-      quantity: Math.min(99, Math.max(1, Math.floor(Number(item.quantity) || 1))),
-    }));
-    const cleanSubtotal = Math.max(0, Math.floor(Number(subtotal) || 0));
-    const cleanDelivery = Math.max(0, Math.floor(Number(delivery_charge) || 0));
-    // Auto monthly offer: server recomputes the discount, never trusts the client total.
-    const requestedDiscount = Math.max(0, Math.floor(Number(discount_amount) || 0));
-    const cleanDiscount = Math.min(requestedDiscount, Math.floor(cleanSubtotal * 0.3));
-    const cleanTotal = Math.max(0, cleanSubtotal + cleanDelivery - cleanDiscount);
+    const requestedItems = Array.isArray(items) ? items : [];
     const cleanPhone = phone.replace(/[\s-]/g, "");
     const cleanAddress = address.trim().slice(0, 500);
     const cleanDistrict = district.trim().slice(0, 80);
 
     const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+    // Never trust prices from the browser: look up each product's real price
+    // in the database and recompute everything from it.
+    const requestedItems = Array.isArray(items) ? items : [];
+    const productIds = [...new Set(requestedItems.map((item: OrderItem) => String(item.id)))];
+    const { data: dbProducts, error: productsError } = await supabase
+      .from("products")
+      .select("id, name, price")
+      .in("id", productIds);
+    if (productsError || !dbProducts || dbProducts.length !== productIds.length) {
+      return json({ error: "One or more products are no longer available. Please refresh your cart." }, 400);
+    }
+    const priceById = new Map<string, { name: string; price: number }>(
+      dbProducts.map((p: { id: string; name: string; price: number }) => [p.id, { name: p.name, price: p.price }])
+    );
+    const cleanItems: OrderItem[] = requestedItems.map((item: OrderItem) => {
+      const real = priceById.get(String(item.id))!;
+      return {
+        id: String(item.id),
+        name: real.name,
+        price: real.price,
+        quantity: Math.min(99, Math.max(1, Math.floor(Number(item.quantity) || 1))),
+      };
+    });
+    const cleanSubtotal = cleanItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    const cleanDelivery = 0;
+    // Auto monthly offer: server recomputes the discount, never trusts the client total.
+    const cleanDiscount = Math.floor(cleanSubtotal * 0.05);
+    const cleanTotal = cleanSubtotal + cleanDelivery - cleanDiscount;
 
     let token = Deno.env.get("TELEGRAM_BOT_TOKEN");
     const chatIds: string[] = [];
