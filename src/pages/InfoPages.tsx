@@ -172,8 +172,8 @@ const FAQS = [
   {
     q: 'Do you deliver outside Khulna?',
     bnQ: 'খুলনার বাইরে ডেলিভারি হয়?',
-    a: 'Yes, we deliver to all 64 districts of Bangladesh. Delivery charge outside Khulna is shown at checkout.',
-    bnA: 'হ্যাঁ, বাংলাদেশের সব ৬৪ জেলায় ডেলিভারি হয়। চার্জ চেকআউটে দেখানো হয়।',
+    a: 'Yes, we deliver to all 64 districts of Bangladesh. Delivery is completely FREE nationwide for now, so you pay nothing extra for shipping.',
+    bnA: 'হ্যাঁ, বাংলাদেশের সব ৬৪ জেলায় ডেলিভারি হয়। এখন সারাদেশে ডেলিভারি সম্পূর্ণ ফ্রি — শিপিংয়ের জন্য অতিরিক্ত কিছু দিতে হবে না।',
   },
   {
     q: 'How can I track my order?',

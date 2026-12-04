@@ -59,7 +59,7 @@ Deno.serve(async (req: Request) => {
     const body = await req.json();
     const {
       phone, address, district, note, items, subtotal, delivery_charge, total,
-      discount_amount, payment_method, screenshot_base64, screenshot_mime,
+      payment_method, screenshot_base64, screenshot_mime,
     } = body ?? {};
     const payment = payment_method as PaymentMethod;
 
@@ -97,13 +97,13 @@ Deno.serve(async (req: Request) => {
     const productIds = [...new Set(requestedItems.map((item: OrderItem) => String(item.id)))];
     const { data: dbProducts, error: productsError } = await supabase
       .from("products")
-      .select("id, name, price")
+      .select("id, name, price, stock")
       .in("id", productIds);
     if (productsError || !dbProducts || dbProducts.length !== productIds.length) {
       return json({ error: "One or more products are no longer available. Please refresh your cart." }, 400);
     }
-    const priceById = new Map<string, { name: string; price: number }>(
-      dbProducts.map((p: { id: string; name: string; price: number }) => [p.id, { name: p.name, price: p.price }])
+    const priceById = new Map<string, { name: string; price: number; stock: number }>(
+      dbProducts.map((p: { id: string; name: string; price: number; stock: number }) => [p.id, { name: p.name, price: p.price, stock: p.stock }])
     );
     const cleanItems: OrderItem[] = requestedItems.map((item: OrderItem) => {
       const real = priceById.get(String(item.id))!;
@@ -114,11 +114,13 @@ Deno.serve(async (req: Request) => {
         quantity: Math.min(99, Math.max(1, Math.floor(Number(item.quantity) || 1))),
       };
     });
+    const outOfStock = cleanItems.find((item) => (priceById.get(item.id)?.stock ?? 0) < item.quantity);
+    if (outOfStock) {
+      return json({ error: `Sorry, only ${priceById.get(outOfStock.id)?.stock ?? 0} left in stock for "${outOfStock.name}". Please adjust your cart.` }, 400);
+    }
     const cleanSubtotal = cleanItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
     const cleanDelivery = 0;
-    // Auto monthly offer: server recomputes the discount, never trusts the client total.
-    const cleanDiscount = Math.floor(cleanSubtotal * 0.05);
-    const cleanTotal = cleanSubtotal + cleanDelivery - cleanDiscount;
+    const cleanTotal = cleanSubtotal + cleanDelivery;
 
     let token = Deno.env.get("TELEGRAM_BOT_TOKEN");
     const chatIds: string[] = [];
@@ -148,7 +150,7 @@ Deno.serve(async (req: Request) => {
       items: cleanItems,
       subtotal: cleanSubtotal,
       delivery_charge: cleanDelivery,
-      discount_amount: cleanDiscount,
+      discount_amount: 0,
       total: cleanTotal,
       payment_method: payment,
       status: "pending",
@@ -156,10 +158,20 @@ Deno.serve(async (req: Request) => {
 
     if (error) return json({ error: error.message }, 500);
 
+    // Reduce stock for every ordered product. Stock was verified above; if the
+    // deduction fails anyway the order still stands and stock is corrected by hand.
+    try {
+      await supabase.rpc("deduct_product_stock", {
+        p_items: JSON.stringify(cleanItems.map((item) => ({ id: item.id, quantity: item.quantity }))),
+      });
+    } catch {
+      // Never block the customer's confirmation on a stock bookkeeping error.
+    }
+
     const lines = cleanItems.map((item) => `${item.name} x${item.quantity} = ৳${item.price * item.quantity}`).join("\n");
     const payLabel: Record<PaymentMethod, string> = { cod: "Cash on Delivery", bkash: "bKash", nagad: "Nagad" };
     const dhaka = new Date().toLocaleString("en-GB", { timeZone: "Asia/Dhaka", hour12: true, day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-    const message = `🛒 New Order on Bazzo\nOrder ID: ${data.order_code}\nPhone: ${cleanPhone}\nAddress: ${cleanAddress}, ${cleanDistrict}\nProducts:\n${lines}\nSubtotal: ৳${cleanSubtotal}${cleanDiscount > 0 ? `\nMonth Offer: -৳${cleanDiscount}` : ""}\nTotal: ৳${cleanTotal} (Delivery ৳${cleanDelivery})\nPayment: ${payLabel[payment]}\nTime: ${dhaka}`;
+    const message = `🛒 New Order on Bazzo\nOrder ID: ${data.order_code}\nPhone: ${cleanPhone}\nAddress: ${cleanAddress}, ${cleanDistrict}\nProducts:\n${lines}\nSubtotal: ৳${cleanSubtotal}\nTotal: ৳${cleanTotal} (Delivery ৳${cleanDelivery})\nPayment: ${payLabel[payment]}\nTime: ${dhaka}`;
 
     // Respond to the customer immediately; Telegram runs in the background.
     const notify = (async () => {
