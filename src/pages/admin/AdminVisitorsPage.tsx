@@ -2,9 +2,14 @@ import { useEffect, useState } from 'react';
 import { useAdminApi, AdminLoading, AdminError, PageHeader } from './AdminLayout';
 import { Globe, Smartphone, Monitor, Eye, Compass } from 'lucide-react';
 
-const FLAGS: Record<string, string> = {
-  BD: '🇧🇩', IN: '🇮🇳', US: '🇺🇸', GB: '🇬🇧', SA: '🇸🇦', AE: '🇦🇪', MY: '🇲🇾', SG: '🇸🇬',
-};
+function getCountryFlag(countryCode?: string): string | null {
+  const code = countryCode?.trim().toUpperCase();
+  if (!code || !/^[A-Z]{2}$/.test(code)) return null;
+  return String.fromCodePoint(
+    0x1f1e6 + code.charCodeAt(0) - 65,
+    0x1f1e6 + code.charCodeAt(1) - 65
+  );
+}
 
 interface Visitor {
   id: string;
@@ -24,7 +29,10 @@ export function AdminVisitorsPage() {
 
   useEffect(() => {
     api('visitors')
-      .then((d) => { setVisitors(d.visitors); setTodayCount(d.today_count); })
+      .then((d) => {
+        setVisitors(d.visitors ?? []);
+        setTodayCount(d.today_count ?? 0);
+      })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
   }, [api]);
@@ -70,27 +78,46 @@ export function AdminVisitorsPage() {
             </thead>
             <tbody>
               {visitors.length === 0 && (
-                <tr><td colSpan={4} className="px-4 py-10 text-center text-neutral-400">No visitors tracked yet.</td></tr>
-              )}
-              {visitors.map((v) => (
-                <tr key={v.id} className="border-b last:border-0 hover:bg-neutral-50">
-                  <td className="whitespace-nowrap px-4 py-3 text-neutral-600">
-                    {new Date(v.created_at).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' })}
-                  </td>
-                  <td className="px-4 py-3">
-                    {FLAGS[v.country_code?.toUpperCase()] || <Globe size={15} className="mr-1 inline text-neutral-400" />} {v.country || v.country_code || 'Unknown'}
-                  </td>
-                  <td className="px-4 py-3 text-neutral-600">
-                    <span className="inline-flex items-center gap-1.5" dir="ltr"><Compass size={14} className="text-flame-600" />{v.source || 'Direct'}</span>
-                  </td>
-                  <td className="px-4 py-3">
-                    <span className="inline-flex items-center gap-1.5 capitalize">
-                      {v.device === 'mobile' ? <Smartphone size={15} className="text-flame-600" /> : <Monitor size={15} className="text-neutral-500" />}
-                      {v.device || 'Unknown'}
-                    </span>
+                <tr>
+                  <td colSpan={4} className="px-4 py-10 text-center text-neutral-400">
+                    No visitors tracked yet.
                   </td>
                 </tr>
-              ))}
+              )}
+              {visitors.map((v) => {
+                const flag = getCountryFlag(v.country_code);
+                return (
+                  <tr key={v.id} className="border-b last:border-0 hover:bg-neutral-50">
+                    <td className="whitespace-nowrap px-4 py-3 text-neutral-600">
+                      {new Date(v.created_at).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' })}
+                    </td>
+                    <td className="px-4 py-3">
+                      {flag ? (
+                        <span className="mr-1.5">{flag}</span>
+                      ) : (
+                        <Globe size={15} className="mr-1 inline text-neutral-400" />
+                      )}
+                      {v.country || v.country_code || 'Unknown'}
+                    </td>
+                    <td className="px-4 py-3 text-neutral-600">
+                      <span className="inline-flex items-center gap-1.5" dir="ltr">
+                        <Compass size={14} className="text-flame-600" />
+                        {v.source || 'Direct'}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className="inline-flex items-center gap-1.5 capitalize">
+                        {v.device === 'mobile' ? (
+                          <Smartphone size={15} className="text-flame-600" />
+                        ) : (
+                          <Monitor size={15} className="text-neutral-500" />
+                        )}
+                        {v.device || 'Unknown'}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
