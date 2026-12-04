@@ -39,25 +39,33 @@ Deno.serve(async (req: Request) => {
       return json({ error: "Could not subscribe right now. Please try again." }, 500);
     }
 
-    // Kit (ConvertKit) — subscribes the address so the welcome sequence configured
-    // in the Kit account sends the eye-catching welcome email. Add the API key as
-    // the KIT_API_KEY secret to enable it; until then signup still succeeds.
-    const kitKey = Deno.env.get("KIT_API_KEY");
-    let kitSynced = false;
-    if (kitKey) {
+    // Brevo (Sendinblue) — adds the address to your Brevo contacts so the
+    // welcome-email automation configured in the Brevo account takes over.
+    // Add the key as the BREVO_API_KEY secret to enable it; until then
+    // signup still succeeds and the address is saved in the database.
+    const brevoKey = Deno.env.get("BREVO_API_KEY");
+    let brevoSynced = false;
+    if (brevoKey) {
       try {
-        const res = await fetch("https://api.kit.com/v4/subscribers", {
+        const res = await fetch("https://api.brevo.com/v3/contacts", {
           method: "POST",
-          headers: { "Content-Type": "application/json", "X-Kit-Api-Key": kitKey },
-          body: JSON.stringify({ email }),
+          headers: {
+            "Content-Type": "application/json",
+            "api-key": brevoKey,
+          },
+          body: JSON.stringify({
+            email,
+            updateEnabled: true,
+          }),
         });
-        kitSynced = res.ok;
+        // Brevo returns 204 on create and 400 "already exists" — both are fine.
+        brevoSynced = res.ok || res.status === 204;
       } catch {
-        // Kit sync is best-effort; the subscriber is already saved.
+        // Brevo sync is best-effort; the subscriber is already saved.
       }
     }
 
-    return json({ ok: true, kit_synced: kitSynced });
+    return json({ ok: true, brevo_synced: brevoSynced });
   } catch {
     return json({ error: "Could not subscribe right now. Please try again." }, 500);
   }

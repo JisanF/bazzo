@@ -5,7 +5,6 @@ import { useStore } from '../context/StoreContext';
 import { useProducts } from '../hooks/useProducts';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
-import { Countdown } from '../components/Countdown';
 import { CATEGORIES } from '../lib/types';
 import type { Banner, Product } from '../lib/types';
 import { FALLBACK_BANNERS } from '../lib/catalog';
@@ -48,7 +47,7 @@ const TESTIMONIALS = [
 const WHY = [
   { icon: Truck, title: 'Fast Nationwide Delivery', text: '24-72 hours across Bangladesh, next-day inside Khulna.' },
   { icon: ShieldCheck, title: '100% Authentic Products', text: 'Every item sourced from authorized suppliers.' },
-  { icon: BadgePercent, title: 'Real Flash Deals', text: 'Genuine discounts daily, no inflated price games.' },
+  { icon: BadgePercent, title: 'Real Discounts Only', text: 'Genuine savings on every item — no inflated price games.' },
   { icon: Headphones, title: 'Friendly Support', text: 'Call, WhatsApp or message us 9 AM - 10 PM every day.' },
 ];
 
@@ -58,14 +57,6 @@ export function HomePage() {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [slide, setSlide] = useState(0);
   const touchStartX = { current: null as { x: number } | null };
-
-  const [flashEnd, setFlashEnd] = useState(() => {
-    // daily flash deal resets every night at midnight Dhaka time
-    const now = new Date();
-    const dhaka = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
-    dhaka.setHours(24, 0, 0, 0);
-    return dhaka.getTime();
-  });
 
   const onTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = { x: e.touches[0].clientX };
@@ -95,6 +86,11 @@ export function HomePage() {
   }, [banners.length]);
 
   const flashProducts = products.filter((p) => p.flash_deal).slice(0, 4);
+  // Most-choice block: the strongest products get the prime home-page spot.
+  const topChoice = [...products]
+    .filter((p) => p.stock > 0)
+    .sort((a, b) => (b.rating * Math.log10(b.rating_count + 1)) - (a.rating * Math.log10(a.rating_count + 1)))
+    .slice(0, 8);
   const featured = products.filter((p) => p.featured).slice(0, 8);
   const bestsellers = products.filter((p) => p.bestseller).slice(0, 8);
   const newArrivals = products.filter((p) => p.new_arrival).slice(0, 8);
@@ -218,7 +214,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ================= FLASH DEAL ================= */}
+      {/* ================= FLASH DEAL (no fake timer — prices only change when the admin changes them) ================= */}
       {flashProducts.length > 0 && (
         <section className="bg-gradient-to-r from-orange-50 via-white to-red-50 py-14">
           <div className="mx-auto max-w-8xl px-4">
@@ -229,12 +225,8 @@ export function HomePage() {
                     ⚡ {tr('flashDeal')}
                   </h2>
                   <p className="mt-1 text-sm text-neutral-600">
-                    {lang === 'bn' ? 'সীমিত সময়ের জন্য বিশেষ দাম' : 'Limited time, special prices'}
+                    {lang === 'bn' ? 'নির্বাচিত পণ্যে বিশেষ দাম — স্টক শেষ না হওয়া পর্যন্ত' : 'Special prices on selected items — while stock lasts'}
                   </p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="text-sm font-semibold text-neutral-600">{tr('endsIn')}</span>
-                  <Countdown target={flashEnd} boxClassName="!bg-flame-600" />
                 </div>
               </div>
             </Reveal>
@@ -266,6 +258,11 @@ export function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ================= MOST CHOICE (what customers actually love) ================= */}
+      <ProductSection
+        title={lang === 'bn' ? '🔥 সবার পছন্দ' : '🔥 Most Choice'} link="/shop" items={topChoice} loading={loading}
+      />
 
       {/* ================= FEATURED ================= */}
       <ProductSection
