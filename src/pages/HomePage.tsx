@@ -5,6 +5,7 @@ import { useStore } from '../context/StoreContext';
 import { useProducts } from '../hooks/useProducts';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
+import { Countdown } from '../components/Countdown';
 import { CATEGORIES } from '../lib/types';
 import type { Banner, Product } from '../lib/types';
 import { FALLBACK_BANNERS } from '../lib/catalog';
@@ -47,7 +48,7 @@ const TESTIMONIALS = [
 const WHY = [
   { icon: Truck, title: 'Fast Nationwide Delivery', text: '24-72 hours across Bangladesh, next-day inside Khulna.' },
   { icon: ShieldCheck, title: '100% Authentic Products', text: 'Every item sourced from authorized suppliers.' },
-  { icon: BadgePercent, title: 'Real Discounts Only', text: 'Genuine savings on every item — no inflated price games.' },
+  { icon: BadgePercent, title: 'Real Flash Deals', text: 'Genuine discounts daily, no inflated price games.' },
   { icon: Headphones, title: 'Friendly Support', text: 'Call, WhatsApp or message us 9 AM - 10 PM every day.' },
 ];
 
@@ -57,6 +58,14 @@ export function HomePage() {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [slide, setSlide] = useState(0);
   const touchStartX = { current: null as { x: number } | null };
+
+  const [flashEnd, setFlashEnd] = useState(() => {
+    // daily flash deal resets every night at midnight Dhaka time
+    const now = new Date();
+    const dhaka = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
+    dhaka.setHours(24, 0, 0, 0);
+    return dhaka.getTime();
+  });
 
   const onTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = { x: e.touches[0].clientX };
@@ -214,7 +223,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ================= FLASH DEAL (no fake timer — prices only change when the admin changes them) ================= */}
+      {/* ================= FLASH DEAL — daily timer ================= */}
       {flashProducts.length > 0 && (
         <section className="bg-gradient-to-r from-orange-50 via-white to-red-50 py-14">
           <div className="mx-auto max-w-8xl px-4">
@@ -224,9 +233,13 @@ export function HomePage() {
                   <h2 className="text-xl font-black text-flame-700 sm:text-2xl md:text-3xl">
                     ⚡ {tr('flashDeal')}
                   </h2>
-                  <p className="mt-1 text-sm text-neutral-600">
-                    {lang === 'bn' ? 'নির্বাচিত পণ্যে বিশেষ দাম — স্টক শেষ না হওয়া পর্যন্ত' : 'Special prices on selected items — while stock lasts'}
+                  <p className="mt-1 text-sm font-semibold text-neutral-600">
+                    {lang === 'bn' ? '🔥 আজকের বিশেষ দাম — রাত ১২টায় শেষ!' : '🔥 Today only prices — gone at midnight!'}
                   </p>
+                </div>
+                <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
+                  <span className="text-sm font-bold uppercase tracking-wide text-flame-600">{tr('endsIn')}</span>
+                  <Countdown target={flashEnd} boxClassName="!bg-flame-600" />
                 </div>
               </div>
             </Reveal>

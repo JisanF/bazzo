@@ -297,8 +297,8 @@ export function AdminProductsPage() {
                     <div className="flex items-center gap-2">
                       <Zap size={18} className="text-flame-600" />
                       <div>
-                        <p className="text-sm font-black text-ink">Flash Deal</p>
-                        <p className="text-xs text-neutral-500">Shows in the home page deal section while stock lasts</p>
+                        <p className="text-sm font-black text-ink">Flash Deal Timer</p>
+                        <p className="text-xs text-neutral-500">Runs until midnight Dhaka time, then restarts daily</p>
                       </div>
                     </div>
                     <input
@@ -306,9 +306,10 @@ export function AdminProductsPage() {
                       checked={!!editing.flash_deal}
                       onChange={(e) => setEditing({ ...editing, flash_deal: e.target.checked })}
                       className="h-5 w-5 accent-orange-600"
-                      aria-label="Show in flash deals"
+                      aria-label="Enable flash deal timer"
                     />
                   </div>
+                  {editing.flash_deal && <Countdown target={nextDhakaMidnight()} className="mt-4" boxClassName="!min-w-[42px] !py-1" />}
                 </div>
               </div>
 
