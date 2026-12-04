@@ -92,9 +92,6 @@ export function AdminLoginPage({ onLogin }: { onLogin: (token: string, email: st
         <p className="mt-5 text-center text-xs text-neutral-400">
           ⚠️ NotForYou: bazzo administrator only / user or hacker — not allowed ❌
         </p>
-        <button type="button" onClick={() => navigate('/')} className="mt-3 block w-full text-center text-xs font-semibold text-neutral-400 hover:text-flame-600">
-          ← Back to store
-        </button>
       </form>
     </div>
   );
