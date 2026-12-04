@@ -88,6 +88,20 @@ export function Footer() {
 
         <div>
           <h4 className="animate-text-glow mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}</h4>
+          <Link
+            to="/contact"
+            className="group mb-5 flex items-center gap-3 rounded-2xl bg-gradient-flame p-px shadow-lg shadow-orange-200"
+          >
+            <span className="flex min-w-0 w-full items-center gap-3 rounded-[15px] bg-white p-3.5 transition group-hover:bg-orange-50">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-flame text-lg shadow-md shadow-orange-200 group-hover:scale-110 transition-transform">
+                <span className="soft-float" role="img" aria-label="phone">📞</span>
+              </span>
+              <span className="min-w-0">
+                <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{tr('contactCta')}</span>
+                <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? 'কল, WhatsApp, ইমেইল বা মেসেজ — ৯টা-১০টা' : 'Call, WhatsApp, email or message — 9 AM-10 PM'}</span>
+              </span>
+            </span>
+          </Link>
           <ul className="space-y-2.5">
             {quickLinks.map((link) => (
               <li key={link.to}><Link to={link.to} className="text-sm text-neutral-600 transition hover:text-flame-600">{tr(link.key)}</Link></li>
