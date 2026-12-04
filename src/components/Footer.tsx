@@ -2,8 +2,9 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TextLogo } from './Header';
 import { useStore } from '../context/StoreContext';
+import { FacebookIcon, WhatsAppIcon, TikTokIcon } from './BrandIcons';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
-import { Facebook, MessageCircle, Phone, Mail, MapPin, Music2, ArrowRight, Loader2 } from 'lucide-react';
+import { ArrowRight, Loader2 } from 'lucide-react';
 
 export function Footer() {
   const { tr, settings, lang } = useStore();
@@ -27,9 +28,19 @@ export function Footer() {
     }
   };
 
+  const quickLinks = [
+    { to: '/about', key: 'about' as const },
+    { to: '/refund-policy', key: 'refundPolicy' as const },
+    { to: '/terms', key: 'terms' as const },
+    { to: '/sourcing', key: 'sourcing' as const },
+    { to: '/marketing', key: 'marketing' as const },
+    { to: '/faq', key: 'faq' as const },
+    { to: '/privacy', key: 'privacy' as const },
+  ];
+
   return (
     <footer className="mt-16 border-t border-orange-100 bg-orange-50/50 text-ink">
-      <div className="mx-auto grid max-w-8xl gap-10 px-4 py-14 md:grid-cols-3">
+      <div className="mx-auto grid max-w-8xl gap-10 px-4 py-14 md:grid-cols-2">
         <div className="min-w-0">
           <div className="mb-4">
             <Link to="/" aria-label="Bazzo home">
@@ -43,9 +54,9 @@ export function Footer() {
             {lang === 'bn' ? 'বাংলাদেশের বিশ্বস্ত অনলাইন শপ। ক্যাশ অন ডেলিভারিতে সারা দেশে ডেলিভারি।' : 'Bangladesh\u2019s trusted online store. Cash on delivery nationwide.'}
           </p>
           <div className="mt-5 flex gap-3">
-            <a href={settings.facebook_link} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white" aria-label="Facebook"><Facebook size={18} /></a>
-            <a href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white" aria-label="WhatsApp"><MessageCircle size={18} /></a>
-            <a href="https://www.tiktok.com/@bazzobd" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-flame-600 shadow-sm transition hover:bg-flame-600 hover:text-white" aria-label="TikTok"><Music2 size={18} /></a>
+            <a href={settings.facebook_link} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-[#1877F2] shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Facebook"><FacebookIcon size={18} /></a>
+            <a href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-[#25D366] shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="WhatsApp"><WhatsAppIcon size={18} /></a>
+            <a href="https://www.tiktok.com/@bazzobd" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="TikTok"><TikTokIcon size={18} /></a>
           </div>
           <div className="mt-8">
             <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
@@ -78,23 +89,9 @@ export function Footer() {
         <div>
           <h4 className="animate-text-glow mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}</h4>
           <ul className="space-y-2.5">
-            {[
-              { to: '/shop', label: tr('shop') },
-              { to: '/track', label: tr('trackOrder') },
-              { to: '/about', label: tr('about') },
-              { to: '/contact', label: tr('contact') },
-              { to: '/faq', label: tr('faq') },
-              { to: '/privacy', label: tr('privacy') },
-            ].map((link) => <li key={link.to}><Link to={link.to} className="text-sm text-neutral-600 transition hover:text-flame-600">{link.label}</Link></li>)}
-          </ul>
-        </div>
-
-        <div>
-          <h4 className="animate-text-glow mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ' : 'Get in Touch'}</h4>
-          <ul className="space-y-3 text-sm text-neutral-600">
-            <li className="flex items-start gap-3"><MapPin size={16} className="mt-0.5 shrink-0 text-flame-500" />{lang === 'bn' ? 'খুলনা প্রেস ক্লাব, খুলনা, বাংলাদেশ' : 'Press Club Khulna, Khulna, Bangladesh'}</li>
-            <li className="flex items-center gap-3"><Phone size={16} className="shrink-0 text-flame-500" />+8801344224546</li>
-            <li className="flex items-center gap-3"><Mail size={16} className="shrink-0 text-flame-500" />bazzobd@gmail.com</li>
+            {quickLinks.map((link) => (
+              <li key={link.to}><Link to={link.to} className="text-sm text-neutral-600 transition hover:text-flame-600">{tr(link.key)}</Link></li>
+            ))}
           </ul>
         </div>
       </div>
