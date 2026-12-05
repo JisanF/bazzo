@@ -4,7 +4,7 @@ import { TextLogo } from './Header';
 import { useStore } from '../context/StoreContext';
 import { FacebookIcon, WhatsAppIcon, TikTokIcon } from './BrandIcons';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
-import { ArrowRight, Loader2 } from 'lucide-react';
+import { ArrowRight, Banknote, Landmark, Loader2 } from 'lucide-react';
 
 export function Footer() {
   const { tr, settings, lang } = useStore();
@@ -114,8 +114,30 @@ export function Footer() {
       </div>
 
       <div className="border-t border-orange-100">
+              <div className="mx-auto max-w-md px-4 pb-10 text-center">
+        <style>{`@keyframes payGlow{0%,100%{text-shadow:0 0 4px #86efac}50%{text-shadow:0 0 12px #22c55e,0 0 26px #22c55e}}`}</style>
+        <h4 className="mb-4 text-base font-black uppercase tracking-wider text-green-600" style={{ animation: 'payGlow 1.8s ease-in-out infinite' }}>
+          {lang === 'bn' ? 'আমরা গ্রহণ করি' : 'We Accept'}
+        </h4>
+        <div className="grid grid-cols-2 gap-3 text-xs font-bold">
+          <div className="flex h-16 items-center justify-center rounded-xl border border-green-200 bg-white p-3">
+            <img src="/payments/bkash.png" alt="bKash" className="max-h-10 max-w-full object-contain" />
+          </div>
+          <div className="flex h-16 items-center justify-center rounded-xl border border-green-200 bg-white p-3">
+            <img src="/payments/nagad.png" alt="Nagad" className="max-h-10 max-w-full object-contain" />
+          </div>
+          <div className="flex h-16 flex-col items-center justify-center rounded-xl border border-green-200 bg-white">
+            <Landmark size={22} className="text-green-600" />
+            Bank Transfer
+          </div>
+          <div className="flex h-16 flex-col items-center justify-center rounded-xl border border-green-200 bg-white">
+            <Banknote size={22} className="text-green-600" />
+            Cash on Delivery
+          </div>
+        </div>
+      </div>
         <div className="mx-auto flex max-w-8xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-neutral-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Bazzo. {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
+          <p>© {new Date().getFullYear()} Bazzo -mini—project-. {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
           <p>{lang === 'bn' ? 'আখিরাতের ভয়, সততাই আমাদের পথ' : 'Mindful of Akhirah, always honest.'}</p>
         </div>
       </div>
