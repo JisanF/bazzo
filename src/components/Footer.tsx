@@ -53,10 +53,13 @@ export function Footer() {
           <p className="mt-3 text-sm text-neutral-600">
             {lang === 'bn' ? 'বাংলাদেশের বিশ্বস্ত অনলাইন শপ— সারা দেশে ডেলিভারি।' : 'Bangladesh\u2019s trusted online store— delivery nationwide.'}
           </p>
-          <div className="mt-5 flex gap-3">
+          <div className="mt-6">
+            <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ করুন' : 'Get in touch'}</h4>
+            <div className="flex gap-3">
             <a href={settings.facebook_link} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-[#1877F2] shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Facebook"><FacebookIcon size={18} /></a>
   
             <a href="https://www.tiktok.com/@bazzobd" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="TikTok"><TikTokIcon size={18} /></a>
+            </div>
           </div>
           <div className="mt-8">
             <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
@@ -97,7 +100,7 @@ export function Footer() {
                 <span className="soft-float" role="img" aria-label="phone">💬</span>
               </span>
               <span className="min-w-0">
-                <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{tr('contactCta')}</span>
+                <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{lang === 'bn' ? 'যোগাযোগ দরকার?' : 'Need contact?'}</span>
                 <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? 'কল, WhatsApp, ইমেইল বা মেসেজ — ৯টা-১০টা' : 'Call, WhatsApp, email or message — 9 AM-10 PM'}</span>
               </span>
             </span>

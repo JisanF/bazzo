@@ -16,6 +16,11 @@ function json(body: unknown, status = 200) {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+async function logBrevoError(stage: string, response: Response) {
+  const details = await response.text().catch(() => "Unable to read Brevo error response");
+  console.error(`Brevo ${stage} failed`, { status: response.status, details });
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 200, headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -35,38 +40,69 @@ Deno.serve(async (req: Request) => {
     const { error: insertError } = await supabase
       .from("email_subscribers")
       .insert({ email });
-    if (insertError && insertError.code !== "23505") {
+    if (insertError?.code === "23505") {
+      return json({ ok: true, already_subscribed: true, email_sent: false });
+    }
+    if (insertError) {
       return json({ error: "Could not subscribe right now. Please try again." }, 500);
     }
 
-    // Brevo (Sendinblue) — adds the address to your Brevo contacts so the
-    // welcome-email automation configured in the Brevo account takes over.
-    // Add the key as the BREVO_API_KEY secret to enable it; until then
-    // signup still succeeds and the address is saved in the database.
     const brevoKey = Deno.env.get("BREVO_API_KEY");
-    let brevoSynced = false;
-    if (brevoKey) {
-      try {
-        const res = await fetch("https://api.brevo.com/v3/contacts", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "api-key": brevoKey,
-          },
-          body: JSON.stringify({
-            email,
-            updateEnabled: true,
-          }),
-        });
-        // Brevo returns 204 on create and 400 "already exists" — both are fine.
-        brevoSynced = res.ok || res.status === 204;
-      } catch {
-        // Brevo sync is best-effort; the subscriber is already saved.
-      }
+    const senderEmail = Deno.env.get("BREVO_SENDER_EMAIL");
+    const listId = Number(Deno.env.get("BREVO_LIST_ID"));
+    if (!brevoKey || !senderEmail || !Number.isInteger(listId) || listId <= 0) {
+      console.error("Brevo welcome email is not configured correctly");
+      return json({ ok: true, email_sent: false });
     }
 
-    return json({ ok: true, brevo_synced: brevoSynced });
-  } catch {
+    const headers = {
+      "Content-Type": "application/json",
+      "api-key": brevoKey,
+    };
+
+    const contactResponse = await fetch("https://api.brevo.com/v3/contacts", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        email,
+        listIds: [listId],
+        updateEnabled: true,
+      }),
+    });
+    if (!contactResponse.ok) {
+      await logBrevoError("contact sync", contactResponse);
+      return json({ ok: true, email_sent: false });
+    }
+
+    const emailResponse = await fetch("https://api.brevo.com/v3/smtp/email", {
+      method: "POST",
+      headers,
+      body: JSON.stringify({
+        sender: { name: "Bazzo", email: senderEmail },
+        to: [{ email }],
+        subject: "Welcome to the Bazzo Family!",
+        htmlContent: `
+          <div style="margin:0;background:#fff8f2;padding:32px 16px;font-family:Arial,sans-serif;color:#171717">
+            <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #fed7aa;border-radius:20px;padding:32px;text-align:center">
+              <img src="https://bazzo.new.tg/BAZZO.png" alt="Bazzo" style="width:180px;max-width:80%;height:auto;margin:0 auto 24px" />
+              <h1 style="margin:0 0 12px;font-size:28px;color:#111111">Hey there, welcome to the family 😊</h1>
+              <p style="margin:0 0 24px;font-size:16px;line-height:1.6;color:#525252">Thanks for joining Bazzo. We will send you fresh offers and useful updates.</p>
+              <a href="https://bazzo.new.tg/shop" style="display:inline-block;background:#f97316;color:#ffffff;text-decoration:none;border-radius:999px;padding:14px 28px;font-weight:700">Shop Now</a>
+              <p style="margin:28px 0 0;font-size:12px;color:#737373">Reply unsubscribe to stop these emails.</p>
+            </div>
+          </div>
+        `,
+        textContent: "Hey there, welcome to the family 😊\n\nThanks for joining Bazzo.\n\nShop now: https://bazzo.new.tg/shop\n\nReply unsubscribe to stop these emails.",
+      }),
+    });
+    if (!emailResponse.ok) {
+      await logBrevoError("welcome email", emailResponse);
+      return json({ ok: true, email_sent: false });
+    }
+
+    return json({ ok: true, email_sent: true });
+  } catch (error) {
+    console.error("Newsletter subscription failed", error);
     return json({ error: "Could not subscribe right now. Please try again." }, 500);
   }
 });
