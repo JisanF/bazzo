@@ -121,7 +121,7 @@ export function Footer() {
         </h4>
         <div className="grid grid-cols-4 gap-1.5 text-[10px] font-bold">
                     <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#e2136e]">
-            <img src="https://www.google.com/s2/favicons?domain=bkash.com&sz=64" alt="" className="h-5 w-5 object-contain" />
+                        <img src="https://icons.duckduckgo.com/ip3/www.bkash.com.ico" alt="" className="h-5 w-5 object-contain" />
             bKash
           </div>
           <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#ec1c24]">
@@ -137,7 +137,7 @@ export function Footer() {
         </div>
       </div>   
         <div className="mx-auto flex max-w-8xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-neutral-500 sm:flex-row">
-          <p>© {new Date().getFullYear()} Bazzo -mini—project-. {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
+          <p>© {new Date().getFullYear()} Bazzo — Bangladesh. {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
           <p>{lang === 'bn' ? 'আখিরাতের ভয়, সততাই আমাদের পথ' : 'Mindful of Akhirah, always honest.'}</p>
         </div>
       </div>
