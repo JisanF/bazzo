@@ -51,11 +51,11 @@ export function Footer() {
             {lang === 'bn' ? settings.tagline_bn : settings.tagline_en}
           </p>
           <p className="mt-3 text-sm text-neutral-600">
-            {lang === 'bn' ? 'বাংলাদেশের বিশ্বস্ত অনলাইন শপ। ক্যাশ অন ডেলিভারিতে সারা দেশে ডেলিভারি।' : 'Bangladesh\u2019s trusted online store. Cash on delivery nationwide.'}
+            {lang === 'bn' ? 'বাংলাদেশের বিশ্বস্ত অনলাইন শপ— সারা দেশে ডেলিভারি।' : 'Bangladesh\u2019s trusted online store— delivery nationwide.'}
           </p>
           <div className="mt-5 flex gap-3">
             <a href={settings.facebook_link} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-[#1877F2] shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Facebook"><FacebookIcon size={18} /></a>
-            <a href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-[#25D366] shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="WhatsApp"><WhatsAppIcon size={18} /></a>
+  
             <a href="https://www.tiktok.com/@bazzobd" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="TikTok"><TikTokIcon size={18} /></a>
           </div>
           <div className="mt-8">
@@ -94,7 +94,7 @@ export function Footer() {
           >
             <span className="flex min-w-0 w-full items-center gap-3 rounded-[15px] bg-white p-3.5 transition group-hover:bg-orange-50">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-flame text-lg shadow-md shadow-orange-200 group-hover:scale-110 transition-transform">
-                <span className="soft-float" role="img" aria-label="phone">📞</span>
+                <span className="soft-float" role="img" aria-label="phone">💬</span>
               </span>
               <span className="min-w-0">
                 <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{tr('contactCta')}</span>
@@ -113,7 +113,7 @@ export function Footer() {
       <div className="border-t border-orange-100">
         <div className="mx-auto flex max-w-8xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-neutral-500 sm:flex-row">
           <p>© {new Date().getFullYear()} Bazzo. {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
-          <p>{lang === 'bn' ? 'ভালোবাসা দিয়ে তৈরি খুলনায়' : 'Made with care in Khulna'}</p>
+          <p>{lang === 'bn' ? 'আখিরাতের ভয়, সততাই আমাদের পথ' : 'Mindful of Akhirah, always honest.'}</p>
         </div>
       </div>
     </footer>
