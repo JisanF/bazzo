@@ -4,7 +4,7 @@ import { TextLogo } from './Header';
 import { useStore } from '../context/StoreContext';
 import { FacebookIcon, WhatsAppIcon, TikTokIcon } from './BrandIcons';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
-import { ArrowRight, Banknote, Landmark, Loader2 } from 'lucide-react';
+import { ArrowRight, Loader2 } from 'lucide-react';
 
 export function Footer() {
   const { tr, settings, lang } = useStore();
@@ -114,28 +114,28 @@ export function Footer() {
       </div>
 
       <div className="border-t border-orange-100">
-              <div className="mx-auto max-w-md px-4 pb-10 text-center">
-        <style>{`@keyframes payGlow{0%,100%{text-shadow:0 0 4px #86efac}50%{text-shadow:0 0 12px #22c55e,0 0 26px #22c55e}}`}</style>
-        <h4 className="mb-4 text-base font-black uppercase tracking-wider text-green-600" style={{ animation: 'payGlow 1.8s ease-in-out infinite' }}>
+                 <div className="mx-auto max-w-md px-4 pb-5 pt-4 text-center">
+        <style>{`@keyframes payGlow{0%,100%{text-shadow:0 0 4px #86efac}50%{text-shadow:0 0 12px #22c55e,0 0 22px #22c55e}}`}</style>
+        <h4 className="mb-2 text-xs font-black uppercase tracking-wider text-green-600" style={{ animation: 'payGlow 1.8s ease-in-out infinite' }}>
           {lang === 'bn' ? 'আমরা গ্রহণ করি' : 'We Accept'}
         </h4>
-        <div className="grid grid-cols-2 gap-3 text-xs font-bold">
-          <div className="flex h-16 items-center justify-center rounded-xl border border-green-200 bg-white p-3">
-            <img src="/payments/bkash.png" alt="bKash" className="max-h-10 max-w-full object-contain" />
+        <div className="grid grid-cols-4 gap-1.5 text-[10px] font-bold">
+                    <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#e2136e]">
+            <img src="https://www.google.com/s2/favicons?domain=bkash.com&sz=64" alt="" className="h-5 w-5 object-contain" />
+            bKash
           </div>
-          <div className="flex h-16 items-center justify-center rounded-xl border border-green-200 bg-white p-3">
-            <img src="/payments/nagad.png" alt="Nagad" className="max-h-10 max-w-full object-contain" />
+          <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#ec1c24]">
+            <img src="https://www.google.com/s2/favicons?domain=nagad.com.bd&sz=64" alt="" className="h-5 w-5 object-contain" />
+            Nagad
           </div>
-          <div className="flex h-16 flex-col items-center justify-center rounded-xl border border-green-200 bg-white">
-            <Landmark size={22} className="text-green-600" />
-            Bank Transfer
+          <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white">
+            <span className="text-sm leading-none">🏦</span>Bank
           </div>
-          <div className="flex h-16 flex-col items-center justify-center rounded-xl border border-green-200 bg-white">
-            <Banknote size={22} className="text-green-600" />
-            Cash on Delivery
+          <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white">
+            <span className="text-sm leading-none">💵</span>Cash
           </div>
         </div>
-      </div>
+      </div>   
         <div className="mx-auto flex max-w-8xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-neutral-500 sm:flex-row">
           <p>© {new Date().getFullYear()} Bazzo -mini—project-. {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
           <p>{lang === 'bn' ? 'আখিরাতের ভয়, সততাই আমাদের পথ' : 'Mindful of Akhirah, always honest.'}</p>
