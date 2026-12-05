@@ -32,6 +32,7 @@ const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage').t
 const AdminVisitorsPage = lazy(() => import('./pages/admin/AdminVisitorsPage').then(({ AdminVisitorsPage: page }) => ({ default: page })));
 import { STORAGE_KEYS } from './lib/constants';
 import { Wrench } from 'lucide-react';
+setTimeout(() => { void import('./pages/ProductDetailPage'); }, 2000);
 
 function RuntimeError() {
   return (
@@ -100,7 +101,7 @@ function MaintenanceScreen() {
           <Wrench size={28} className="text-flame-600" />
         </div>
         <h1 className="mt-5 text-2xl font-black text-ink">
-          {lang === 'bn' ? 'আমরা সাময়িক ভর্তির জন্য বন্ধ' : 'We are closed for maintenance'}
+          {lang === 'bn' ? 'আমরা সাময়িক কিছুখুন বন্ধ' : 'We are closed for maintenance'}
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-neutral-500">
           {lang === 'bn'
