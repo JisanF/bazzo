@@ -5,7 +5,7 @@ import { useSettings } from '../hooks/useSettings';
 import { formatTaka } from '../lib/constants';
 import { DISTRICTS } from '../lib/types';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
-import { Loader2, ArrowLeft, Upload, X } from 'lucide-react';
+import { Loader2, ArrowLeft, Upload, X, Minus, Plus, Trash2 } from 'lucide-react';
 import { BkashMark, NagadMark } from '../components/BrandIcons';
 import { CheckoutTrustBadges } from '../components/TrustBadges';
 
@@ -67,7 +67,7 @@ function compressScreenshot(file: File): Promise<{ base64: string; mime: string;
 }
 
 export function CheckoutPage() {
-  const { tr, cart, clearCart, lang } = useStore();
+  const { tr, cart, clearCart, updateQty, removeFromCart, lang } = useStore();
   const settings = useSettings();
   const navigate = useNavigate();
 
@@ -304,7 +304,17 @@ export function CheckoutPage() {
         <aside className="h-fit min-w-0 rounded-2xl border border-neutral-100 bg-white p-4 shadow-sm sm:p-6 lg:sticky lg:top-40">
           <h2 className="text-lg font-black text-ink">3. Order Summary</h2>
           <div className="mt-4 max-h-56 space-y-3 overflow-y-auto pr-1">
-            {cart.map((item) => <div key={item.id} className="flex items-center justify-between gap-3 text-sm"><span className="clamp-2 flex-1 font-medium text-neutral-700">{item.name} × {item.quantity}</span><span className="shrink-0 font-bold">{formatTaka(item.price * item.quantity)}</span></div>)}
+            {cart.map((item) => (
+              <div key={item.id} className="flex items-center gap-2 text-sm">
+                <span className="clamp-2 flex-1 font-medium text-neutral-700">{item.name} × {item.quantity}</span>
+                <span className="shrink-0 font-bold">{formatTaka(item.price * item.quantity)}</span>
+                <span className="flex shrink-0 items-center gap-0.5">
+                  <button type="button" onClick={() => updateQty(item.id, item.quantity - 1)} className="rounded-full p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-flame-600" aria-label="decrease quantity"><Minus size={13} /></button>
+                  <button type="button" onClick={() => updateQty(item.id, item.quantity + 1)} className="rounded-full p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-flame-600" aria-label="increase quantity"><Plus size={13} /></button>
+                  <button type="button" onClick={() => removeFromCart(item.id)} className="rounded-full p-1.5 text-neutral-400 transition hover:bg-red-50 hover:text-red-500" aria-label="remove item"><Trash2 size={13} /></button>
+                </span>
+              </div>
+            ))}
           </div>
           <div className="mt-4 space-y-2 border-t border-neutral-100 pt-4 text-sm">
             <div className="flex justify-between"><span className="text-neutral-500">{tr('subtotalLabel')}</span><span className="font-bold">{formatTaka(subtotal)}</span></div>

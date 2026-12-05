@@ -7,9 +7,9 @@ import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
 import { Countdown } from '../components/Countdown';
 import { CATEGORIES } from '../lib/types';
+import { ChevronDown } from 'lucide-react';
 import type { Banner, Product } from '../lib/types';
 import { FALLBACK_BANNERS } from '../lib/catalog';
-import { pickedForUser } from '../lib/recommend';
 import {
   Shirt, Sparkles, UtensilsCrossed, Smartphone, Armchair, Flower2, Baby, ShoppingBasket,
   Truck, ShieldCheck, BadgePercent, Headphones, ChevronLeft, ChevronRight, Star, Quote,
@@ -66,6 +66,7 @@ export function HomePage() {
     dhaka.setHours(24, 0, 0, 0);
     return dhaka.getTime();
   });
+  const [catsOpen, setCatsOpen] = useState(false);
 
   const onTouchStart = (e: React.TouchEvent) => {
     touchStartX.current = { x: e.touches[0].clientX };
@@ -95,15 +96,9 @@ export function HomePage() {
   }, [banners.length]);
 
   const flashProducts = products.filter((p) => p.flash_deal).slice(0, 4);
-  // Most-choice block: the strongest products get the prime home-page spot.
-  const topChoice = [...products]
-    .filter((p) => p.stock > 0)
-    .sort((a, b) => (b.rating * Math.log10(b.rating_count + 1)) - (a.rating * Math.log10(a.rating_count + 1)))
-    .slice(0, 8);
   const featured = products.filter((p) => p.featured).slice(0, 8);
   const bestsellers = products.filter((p) => p.bestseller).slice(0, 8);
   const newArrivals = products.filter((p) => p.new_arrival).slice(0, 8);
-  const picked = pickedForUser(products, 4);
 
   const heroText = (b: Banner) => ({
     title: lang === 'bn' ? b.title_bn : b.title_en,
@@ -199,28 +194,35 @@ export function HomePage() {
         </div>
       </div>
 
-      {/* ================= CATEGORIES ================= */}
-      <section className="mx-auto max-w-8xl px-4 py-14">
-        <Reveal>
-          <SectionTitle title={tr('categories')} link="/shop" />
-        </Reveal>
-        <div className="mt-8 grid grid-cols-4 gap-2 sm:gap-4 md:grid-cols-8">
-          {CATEGORIES.map((c, i) => (
-            <Reveal key={c} delay={i * 50}>
-              <Link
-                to={`/shop?category=${encodeURIComponent(c)}`}
-                className="group flex flex-col items-center gap-2.5 rounded-2xl p-1.5 transition active:scale-95 sm:gap-3"
-              >
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-flame-50 text-flame-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-flame group-hover:text-white sm:h-[4.5rem] sm:w-[4.5rem] md:h-20 md:w-20 [&_svg]:h-6 [&_svg]:w-6 sm:[&_svg]:h-7 sm:[&_svg]:w-7">
-                  {CATEGORY_ICONS[c]}
-                </div>
-                <span className="text-[11px] font-semibold leading-tight text-neutral-700 transition group-hover:text-flame-600 sm:text-xs md:text-sm">
-                  {cat(c)}
-                </span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
+      {/* ================= CATEGORIES (hidden by default, open with the arrow) ================= */}
+      <section className="mx-auto max-w-8xl px-4 pt-6 pb-2">
+        <button
+          onClick={() => setCatsOpen((v) => !v)}
+          className="mx-auto flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-5 py-2.5 text-sm font-bold text-neutral-600 shadow-sm transition hover:border-flame-300 hover:text-flame-600"
+          aria-expanded={catsOpen}
+        >
+          {tr('categories')}
+          <ChevronDown size={16} className={`transition-transform duration-300 ${catsOpen ? 'rotate-180' : ''}`} />
+        </button>
+        {catsOpen && (
+          <div className="mt-6 grid grid-cols-4 gap-2 sm:gap-4 md:grid-cols-8">
+            {CATEGORIES.map((c, i) => (
+              <Reveal key={c} delay={i * 50}>
+                <Link
+                  to={`/shop?category=${encodeURIComponent(c)}`}
+                  className="group flex flex-col items-center gap-2.5 rounded-2xl p-1.5 transition active:scale-95 sm:gap-3"
+                >
+                  <div className="flex h-16 w-16 items-center justify-center rounded-full bg-flame-50 text-flame-600 transition-all duration-300 group-hover:scale-110 group-hover:bg-gradient-flame group-hover:text-white sm:h-[4.5rem] sm:w-[4.5rem] md:h-20 md:w-20 [&_svg]:h-6 [&_svg]:w-6 sm:[&_svg]:h-7 sm:[&_svg]:w-7">
+                    {CATEGORY_ICONS[c]}
+                  </div>
+                  <span className="text-[11px] font-semibold leading-tight text-neutral-700 transition group-hover:text-flame-600 sm:text-xs md:text-sm">
+                    {cat(c)}
+                  </span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* ================= FLASH DEAL — daily timer ================= */}
@@ -253,34 +255,6 @@ export function HomePage() {
           </div>
         </section>
       )}
-
-      {/* ================= PICKED FOR YOU (learns from views) ================= */}
-      {picked.length > 0 && (
-        <section className="bg-gradient-to-r from-orange-50 via-white to-red-50 py-14">
-          <div className="mx-auto max-w-8xl px-4">
-            <Reveal>
-              <SectionTitle title={tr('pickedForYou')} />
-            </Reveal>
-            <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-              {picked.map((p, i) => (
-                <Reveal key={p.id} delay={i * 60}>
-                  <ProductCard product={p} />
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ================= MOST CHOICE (what customers actually love) ================= */}
-      <ProductSection
-        title={lang === 'bn' ? '🔥 সবার পছন্দ' : '🔥 Most Choice'} link="/shop" items={topChoice} loading={loading}
-      />
-
-      {/* ================= FEATURED ================= */}
-      <ProductSection
-        title={tr('featured')} link="/shop" items={featured} loading={loading}
-      />
 
       {/* ================= BEST SELLERS ================= */}
       <div className="bg-orange-50/40">
