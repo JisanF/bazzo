@@ -81,6 +81,7 @@ export interface StoreSettings {
   telegram_chat_id: string;
   telegram_chat_ids: string;
   telegram_bot_token: string;
+  maintenance_mode: boolean;
 }
 
 export const CATEGORIES = [

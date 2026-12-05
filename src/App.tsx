@@ -1,6 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { StoreProvider } from './context/StoreContext';
+import { StoreProvider, useStore } from './context/StoreContext';
 import { supabaseConfigError } from './lib/supabase';
 import { VisitorTracker } from './components/VisitorTracker';
 import { Header } from './components/Header';
@@ -31,6 +31,7 @@ const AdminBannersPage = lazy(() => import('./pages/admin/AdminBannersPage').the
 const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage').then(({ AdminSettingsPage: page }) => ({ default: page })));
 const AdminVisitorsPage = lazy(() => import('./pages/admin/AdminVisitorsPage').then(({ AdminVisitorsPage: page }) => ({ default: page })));
 import { STORAGE_KEYS } from './lib/constants';
+import { Wrench } from 'lucide-react';
 
 function RuntimeError() {
   return (
@@ -89,7 +90,31 @@ function PageLoading() {
   );
 }
 
+function MaintenanceScreen() {
+  const { lang } = useStore();
+  return (
+    <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-5 py-10">
+      <section className="w-full max-w-lg rounded-3xl bg-white p-8 text-center shadow-xl sm:p-12">
+        <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-14 w-44 object-contain object-center" />
+        <div className="mx-auto mt-7 flex h-16 w-16 items-center justify-center rounded-full bg-flame-50">
+          <Wrench size={28} className="text-flame-600" />
+        </div>
+        <h1 className="mt-5 text-2xl font-black text-ink">
+          {lang === 'bn' ? 'আমরা সাময়িক ভর্তির জন্য বন্ধ' : 'We are closed for maintenance'}
+        </h1>
+        <p className="mt-3 text-sm leading-relaxed text-neutral-500">
+          {lang === 'bn'
+            ? 'আমরা এই মুহূর্তে ওয়েবসাইটটি হালনাগাদ করছি। খুব শীঘ্রই ফিরে আসছি — ধন্যবাদ ধৈর্যের জন্য!'
+            : 'We are currently updating the website and will be back very soon. Thank you for your patience!'}
+        </p>
+      </section>
+    </main>
+  );
+}
+
 function StorefrontLayout() {
+  const { settings } = useStore();
+  if (settings.maintenance_mode) return <MaintenanceScreen />;
   return (
     <>
       <Header />

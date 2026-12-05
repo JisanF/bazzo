@@ -1,15 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAdminApi, AdminLoading, AdminError, PageHeader } from './AdminLayout';
-import type { StoreSettings } from '../../lib/types';
-import { Loader2, ShieldCheck, Send } from 'lucide-react';
+import { supabase } from '../../lib/supabase';
+import { Loader2, ShieldCheck, Wrench } from 'lucide-react';
 
 export function AdminSettingsPage() {
   const { api } = useAdminApi();
-  const [settings, setSettings] = useState<StoreSettings | null>(null);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
+
+  // maintenance mode
+  const [maintenance, setMaintenance] = useState(false);
+  const [mSaving, setMSaving] = useState(false);
 
   // password change
   const [currentPw, setCurrentPw] = useState('');
@@ -20,24 +21,22 @@ export function AdminSettingsPage() {
 
   useEffect(() => {
     api('settings')
-      .then((d) => setSettings(d.settings))
+      .then((d) => setMaintenance(!!d.settings?.maintenance_mode))
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
   }, [api]);
 
-  const save = async () => {
-    if (!settings) return;
-    setSaving(true);
+  const toggleMaintenance = async (next: boolean) => {
+    setMaintenance(next);
+    setMSaving(true);
     setError('');
     try {
-      const { id, created_at, ...fields } = settings as StoreSettings & { id?: number; created_at?: string };
-      await api('settings', { method: 'PUT', body: JSON.stringify(fields) });
-      setSaved(true);
-      setTimeout(() => setSaved(false), 2500);
+      await api('settings', { method: 'PUT', body: JSON.stringify({ maintenance_mode: next }) });
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Save failed');
+      setMaintenance(!next);
+      setError(e instanceof Error ? e.message : 'Failed to update maintenance mode');
     } finally {
-      setSaving(false);
+      setMSaving(false);
     }
   };
 
@@ -60,113 +59,56 @@ export function AdminSettingsPage() {
     }
   };
 
-  if (loading || !settings) return <AdminLoading />;
-
-  const fields: Array<{ key: keyof StoreSettings; label: string }> = [
-    { key: 'store_name', label: 'Store Name' },
-    { key: 'tagline_en', label: 'Tagline (English)' },
-    { key: 'tagline_bn', label: 'Tagline (Bangla)' },
-    { key: 'bkash_number', label: 'bKash Number' },
-    { key: 'nagad_number', label: 'Nagad Number' },
-    { key: 'delivery_inside_khulna', label: 'Delivery Charge — Inside Khulna (৳)' },
-    { key: 'delivery_outside_khulna', label: 'Delivery Charge — Outside Khulna (৳)' },
-    { key: 'whatsapp_number', label: 'WhatsApp Number (8801...)' },
-    { key: 'facebook_link', label: 'Facebook Page Link' },
-  ];
+  if (loading) return <AdminLoading />;
 
   return (
     <div>
-      <PageHeader
-        title="Settings"
-        subtitle="Store configuration shown across the site"
-        action={
-          <button
-            onClick={save} disabled={saving}
-            className="flex items-center gap-2 rounded-full bg-gradient-flame px-6 py-2.5 text-sm font-bold text-white disabled:opacity-60"
-          >
-            {saving && <Loader2 size={16} className="animate-spin" />}
-            {saved ? 'Saved!' : 'Save Changes'}
-          </button>
-        }
-      />
+      <PageHeader title="Settings" subtitle="Password and site availability" />
 
       {error && <AdminError message={error} />}
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl bg-white p-6 shadow-sm">
-          <h2 className="mb-5 font-black text-ink">Store & Payments</h2>
-          <div className="space-y-4">
-            {fields.map((f) => (
-              <label key={f.key} className="block">
-                <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">{f.label}</span>
-                <input
-                  value={String(settings[f.key] ?? '')}
-                  onChange={(e) => setSettings({ ...settings, [f.key]: e.target.value })}
-                  dir={['store_name', 'tagline_en', 'tagline_bn'].includes(f.key) ? undefined : 'ltr'}
-                  className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-sm outline-none focus:border-flame-500"
-                />
-              </label>
-            ))}
-          </div>
-        </div>
-
         <div className="h-fit rounded-2xl bg-white p-6 shadow-sm">
           <h2 className="flex items-center gap-2 font-black text-ink">
-            <Send size={18} className="text-flame-600" /> Telegram Notifications
+            <Wrench size={18} className="text-flame-600" /> Maintenance Mode
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-neutral-500">
-            Telegram sends you a message for every new order, customer support messages, and a
-            one-time alert for each new visitor type (country + source + device). Create a bot with{' '}
-            <span className="font-bold text-ink">@BotFather</span> in Telegram (send it
-            <span className="font-bold text-ink"> /newbot</span>), copy the token it gives you, and
-            your user ID is what <span className="font-bold text-ink">@userinfobot</span> shows.
+            When turned on, visitors see a &ldquo;closed for maintenance&rdquo; screen instead of the
+            store — nobody can browse or place orders. Your admin panel keeps working normally, so
+            you can turn the store back on here at any time.
           </p>
-          <div className="mt-5 space-y-4">
-            <label className="block">
-              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">
-                Telegram User ID / Chat ID
+          <button
+            onClick={() => toggleMaintenance(!maintenance)}
+            disabled={mSaving}
+            aria-pressed={maintenance}
+            className={`mt-5 flex w-full items-center justify-between rounded-2xl border-2 px-5 py-4 text-left transition ${
+              maintenance ? 'border-red-200 bg-red-50' : 'border-neutral-200 bg-white hover:border-flame-300'
+            }`}
+          >
+            <span>
+              <span className={`block text-sm font-black ${maintenance ? 'text-red-600' : 'text-ink'}`}>
+                {maintenance ? 'Store is CLOSED (maintenance on)' : 'Store is OPEN (live)'}
               </span>
-              <input
-                value={settings.telegram_chat_id ?? ''}
-                onChange={(e) => setSettings({ ...settings, telegram_chat_id: e.target.value })}
-                dir="ltr" placeholder="2144107007" inputMode="numeric"
-                className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-sm outline-none focus:border-flame-500"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">
-                Bot Token (from @BotFather)
+              <span className="mt-0.5 block text-xs text-neutral-500">
+                {maintenance ? 'Visitors see the maintenance screen' : 'Visitors can browse and order'}
               </span>
-              <input
-                value={settings.telegram_bot_token ?? ''}
-                onChange={(e) => setSettings({ ...settings, telegram_bot_token: e.target.value })}
-                dir="ltr" placeholder="7123456789:AAH..." type="password" autoComplete="off"
-                className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-sm outline-none focus:border-flame-500"
-              />
-            </label>
-            <label className="block">
-              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">
-                Additional Telegram Accounts (optional)
+            </span>
+            {mSaving ? (
+              <Loader2 size={22} className="animate-spin text-flame-600" />
+            ) : (
+              <span
+                className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${
+                  maintenance ? 'bg-red-500' : 'bg-mint-500'
+                }`}
+              >
+                <span
+                  className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-all ${
+                    maintenance ? 'left-6' : 'left-1'
+                  }`}
+                />
               </span>
-              <input
-                value={settings.telegram_chat_ids ?? ''}
-                onChange={(e) => setSettings({ ...settings, telegram_chat_ids: e.target.value })}
-                dir="ltr" placeholder="987654321, 123456789" autoComplete="off"
-                className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-sm outline-none focus:border-flame-500"
-              />
-              <span className="mt-1 block text-[11px] text-neutral-400">
-                Add more chat IDs separated by commas. Every order, support message, and first-time visitor alert goes to all of them.
-              </span>
-            </label>
-            <p className="rounded-xl bg-flame-50 px-4 py-3 text-xs font-medium leading-relaxed text-neutral-600">
-              Saved securely on the server. Visitors and customers can never see your token — only
-              this admin panel and the notification service can read it.
-            </p>
-            <p className="text-xs text-neutral-400">
-              Tip: after entering your details, send any message to your new bot once in Telegram
-              (press START) so it is allowed to message you.
-            </p>
-          </div>
+            )}
+          </button>
         </div>
 
         <div className="h-fit rounded-2xl bg-white p-6 shadow-sm">

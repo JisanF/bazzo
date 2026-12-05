@@ -14,6 +14,7 @@ export const DEFAULT_SETTINGS: StoreSettings = {
   telegram_chat_id: '',
   telegram_chat_ids: '',
   telegram_bot_token: '',
+  maintenance_mode: false,
 };
 
 export const FALLBACK_PRODUCTS = [

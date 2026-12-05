@@ -3,7 +3,7 @@
   "functions": {
     "admin-api": {
       "hasChanged": false,
-      "hash": "f22ab4dbfe96227b8207a102482e2af98c96c01d9e58219b81be080a2115418a"
+      "hash": "53907c87200bf42191832e95ddb86a4023c5f00227f13f57121414bb0bc1e21d"
     },
     "create-order": {
       "hasChanged": false,
@@ -24,10 +24,6 @@
     "track-visitor": {
       "hasChanged": false,
       "hash": "24f15b42a14fe59b891e0afb7932d8c647d1011ab0bc82822df40ad0d5285bf1"
-    },
-    "recent-activity": {
-      "hasChanged": false,
-      "hash": "b9b3ae63948701853d1c57af4b4034e9cee98f3fa19eb30388818ece3212ff18"
     }
   }
 }
