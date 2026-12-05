@@ -120,8 +120,8 @@ export function Footer() {
           {lang === 'bn' ? 'আমরা গ্রহণ করি' : 'We Accept'}
         </h4>
         <div className="grid grid-cols-4 gap-1.5 text-[10px] font-bold">
-                    <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#e2136e]">
-                        <img src="https://icons.duckduckgo.com/ip3/www.bkash.com.ico" alt="" className="h-5 w-5 object-contain" />
+          <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#e2136e]">
+           <img src="https://raw.githubusercontent.com/JisanF/client/main/bkash.jpeg" alt="" className="h-5 w-5 rounded object-contain" />
             bKash
           </div>
           <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#ec1c24]">
