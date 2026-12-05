@@ -84,16 +84,16 @@ export function AdminOrdersPage() {
 
       {error && <AdminError message={error} />}
 
-      <div className="mb-4 flex items-center gap-2 rounded-full border-2 border-neutral-200 bg-white px-4 py-2 max-w-md">
+      <div className="mb-4 flex w-full max-w-md min-w-0 items-center gap-2 overflow-hidden rounded-full border-2 border-neutral-200 bg-white px-4 py-2">
         <Search size={16} className="text-neutral-400" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && load(search)}
           placeholder="Search by phone, name or order ID..."
-          className="bare-field flex-1 bg-transparent text-sm outline-none"
+          className="bare-field min-w-0 flex-1 bg-transparent text-sm outline-none"
         />
-        <button onClick={() => load(search)} className="rounded-full bg-gradient-flame px-4 py-1.5 text-xs font-bold text-white">
+        <button onClick={() => load(search)} className="shrink-0 rounded-full bg-gradient-flame px-4 py-1.5 text-xs font-bold text-white">
           Search
         </button>
       </div>
