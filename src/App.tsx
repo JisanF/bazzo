@@ -32,7 +32,7 @@ const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage').t
 const AdminVisitorsPage = lazy(() => import('./pages/admin/AdminVisitorsPage').then(({ AdminVisitorsPage: page }) => ({ default: page })));
 import { STORAGE_KEYS } from './lib/constants';
 import { Wrench } from 'lucide-react';
-setTimeout(() => { void import('./pages/ProductDetailPage'); }, 2000);
+setTimeout(() => { void import('./pages/ProductDetailPage'); void import('./pages/CheckoutPage'); }, 2000);
 
 function RuntimeError() {
   return (
