@@ -54,15 +54,29 @@ export function Footer() {
             {lang === 'bn' ? 'বাংলাদেশের বিশ্বস্ত অনলাইন শপ— সারা দেশে ডেলিভারি।' : 'Bangladesh\u2019s trusted online store— delivery nationwide.'}
           </p>
           <div className="mt-6">
-            <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ করুন' : 'Get in touch'}</h4>
+            <h4 className="animate-text-glow mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ করুন' : 'Get in touch'}</h4>
             <div className="flex gap-3">
             <a href={settings.facebook_link} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-[#1877F2] shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Facebook"><FacebookIcon size={18} /></a>
   
             <a href="https://www.tiktok.com/@bazzobd" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="TikTok"><TikTokIcon size={18} /></a>
             </div>
           </div>
+          <Link
+            to="/contact"
+            className="group mt-5 flex items-center gap-3 rounded-2xl bg-gradient-flame p-px shadow-lg shadow-orange-200"
+          >
+            <span className="flex min-w-0 w-full items-center gap-3 rounded-[15px] bg-white p-3.5 transition group-hover:bg-orange-50">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-flame text-lg shadow-md shadow-orange-200 group-hover:scale-110 transition-transform">
+                <span className="soft-float" role="img" aria-label="phone">💬</span>
+              </span>
+              <span className="min-w-0">
+                <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{lang === 'bn' ? 'যোগাযোগ দরকার?' : 'Need contact?'}</span>
+                <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? 'কল, WhatsApp, ইমেইল বা মেসেজ — ৯টা-১০টা' : 'Call, WhatsApp, email or message — 9 AM-10 PM'}</span>
+              </span>
+            </span>
+          </Link>
           <div className="mt-8">
-            <h4 className="mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
+            <h4 className="animate-text-glow mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
             <div className="w-full max-w-md rounded-2xl border-2 border-flame-200 bg-white p-px shadow-sm">
               <form onSubmit={subscribe} className="flex h-12 min-w-0 w-full overflow-hidden rounded-[15px] bg-white p-1">
                 <input
@@ -91,20 +105,6 @@ export function Footer() {
 
         <div>
           <h4 className="animate-text-glow mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}</h4>
-          <Link
-            to="/contact"
-            className="group mb-5 flex items-center gap-3 rounded-2xl bg-gradient-flame p-px shadow-lg shadow-orange-200"
-          >
-            <span className="flex min-w-0 w-full items-center gap-3 rounded-[15px] bg-white p-3.5 transition group-hover:bg-orange-50">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-flame text-lg shadow-md shadow-orange-200 group-hover:scale-110 transition-transform">
-                <span className="soft-float" role="img" aria-label="phone">💬</span>
-              </span>
-              <span className="min-w-0">
-                <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{lang === 'bn' ? 'যোগাযোগ দরকার?' : 'Need contact?'}</span>
-                <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? 'কল, WhatsApp, ইমেইল বা মেসেজ — ৯টা-১০টা' : 'Call, WhatsApp, email or message — 9 AM-10 PM'}</span>
-              </span>
-            </span>
-          </Link>
           <ul className="space-y-2.5">
             {quickLinks.map((link) => (
               <li key={link.to}><Link to={link.to} className="text-sm text-neutral-600 transition hover:text-flame-600">{tr(link.key)}</Link></li>
