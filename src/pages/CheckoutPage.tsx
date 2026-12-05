@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { useSettings } from '../hooks/useSettings';
@@ -78,6 +78,11 @@ export function CheckoutPage() {
   const [placing, setPlacing] = useState(false);
   const [error, setError] = useState('');
   const [placedCode, setPlacedCode] = useState('');
+
+  useEffect(() => {
+    if (!placedCode) return;
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  }, [placedCode]);
 
   const subtotal = useMemo(() => cart.reduce((sum, item) => sum + item.price * item.quantity, 0), [cart]);
   const delivery = 0;

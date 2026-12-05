@@ -24,6 +24,7 @@ export function ProductDetailPage() {
   const [shared, setShared] = useState(false);
 
   const product = useMemo(() => products.find((p) => p.slug === slug), [products, slug]);
+  const related = useMemo(() => product ? relatedFor(product, products, 4) : [], [product, products]);
 
   useEffect(() => {
     if (product) recordProductView(product.id, product.category);
@@ -60,8 +61,6 @@ export function ProductDetailPage() {
   const discount = computeDiscount(product.price, product.old_price);
   const inStock = product.stock > 0;
   const inWishlist = wishlist.includes(product.id);
-  const related = product ? relatedFor(product, products, 4) : [];
-
   const handleAdd = () => {
     addToCart(product, qty);
     setAdded(true);
@@ -102,6 +101,7 @@ export function ProductDetailPage() {
             <img
               src={product.images[imgIdx]}
               alt={product.name}
+              decoding="async"
               className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-105"
             />
             {discount > 0 && (
@@ -118,7 +118,7 @@ export function ProductDetailPage() {
                   onClick={() => setImgIdx(i)}
                   className={`overflow-hidden rounded-xl border-2 transition ${i === imgIdx ? 'border-flame-500' : 'border-transparent opacity-60 hover:opacity-100'}`}
                 >
-                  <img src={img} alt="" className="h-20 w-20 object-cover" />
+                  <img src={img} alt="" loading="lazy" decoding="async" className="h-20 w-20 object-cover" />
                 </button>
               ))}
             </div>
@@ -172,10 +172,10 @@ export function ProductDetailPage() {
               {(product.media_urls || []).filter(isHttpUrl).map((url, i) => {
                 const kind = mediaKind(url);
                 if (kind === 'image') {
-                  return <img key={i} src={url} alt={`${product.name} detail ${i + 1}`} loading="lazy" className="w-full rounded-2xl object-cover" />;
+                  return <img key={i} src={url} alt={`${product.name} detail ${i + 1}`} loading="lazy" decoding="async" className="w-full rounded-2xl object-cover" />;
                 }
                 if (kind === 'video') {
-                  return <video key={i} src={url} controls preload="metadata" className="w-full rounded-2xl bg-black" />;
+                  return <video key={i} src={url} controls preload="none" className="w-full rounded-2xl bg-black" />;
                 }
                 return (
                   <div key={i} className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">

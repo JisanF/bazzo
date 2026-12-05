@@ -91,7 +91,7 @@
   animation: bazzo-soft-float 3.5s ease-in-out infinite;
 }
 
-/* reveal-on-scroll — direction-aware: slides up when scrolling down, slides down from above when scrolling back up */
+/* reveal-on-scroll */
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -99,12 +99,6 @@
 }
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
-}
-.reveal.from-above {
-  transform: translateY(-24px);
-}
-.reveal.from-above.is-visible {
   transform: translateY(0);
 }
 

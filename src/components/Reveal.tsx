@@ -14,29 +14,17 @@ export function Reveal({ children, className = '', delay = 0 }: RevealProps) {
     const el = ref.current;
     if (!el) return;
 
-    let lastScrollY = window.scrollY;
-    let scrollingUp = false;
-    const onScroll = () => {
-      scrollingUp = window.scrollY < lastScrollY;
-      lastScrollY = window.scrollY;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-
+    let frame = 0;
     const obs = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          el.classList.toggle('from-above', scrollingUp);
-          requestAnimationFrame(() => el.classList.add('is-visible'));
-        } else {
-          el.classList.remove('is-visible');
-        }
-      });
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      obs.unobserve(el);
+      frame = requestAnimationFrame(() => el.classList.add('is-visible'));
     }, { threshold: 0.12 });
     obs.observe(el);
 
     return () => {
       obs.disconnect();
-      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
