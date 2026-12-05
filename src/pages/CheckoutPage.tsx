@@ -132,6 +132,7 @@ export function CheckoutPage() {
     }
 
     setPlacing(true);
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     try {
       const response = await fetch(`${FUNCTIONS_URL}/create-order`, {
         method: 'POST',
@@ -172,8 +173,8 @@ export function CheckoutPage() {
           </h1>
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-neutral-600">
             {lang === 'bn'
-              ? 'আপনার অর্ডার সফলভাবে গৃহীত হয়েছে। আমাদের টিম খুব শীঘ্রই কল করে নিশ্চিত করবে। আপনার সাথে থাকার জন্য ধন্যবাদ! ❤️'
-              : 'Your order has been received successfully. Our team will call you very shortly to confirm. Thank you for shopping with us! ❤️'}
+              ? 'আপনার অর্ডার সফলভাবে গৃহীত হয়েছে। আমাদের টিম খুব শীঘ্রই এটি নিশ্চিত করবো। আমাদের সাথে থাকার জন্য ধন্যবাদ! ❤️'
+              : 'Your order has been received successfully. Our team will verify it shortly. Thank you for shopping with us! ❤️'}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link to="/track" className="animate-glow rounded-full border-2 border-flame-500 bg-white px-8 py-3 font-bold text-flame-600 transition hover:bg-flame-50">{tr('trackOrder')}</Link>
