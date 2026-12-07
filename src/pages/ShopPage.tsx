@@ -117,7 +117,7 @@ export function ShopPage() {
       <div className="mb-8">
         <h1 className="text-3xl font-black text-ink md:text-4xl">{tr_shopTitle(lang)}</h1>
         <p className="mt-2 text-neutral-500">
-          {loading ? '...' : `${filtered.length} ${lang === 'bn' ? 'টি প্রোডাক্ট পাওয়া গেছে' : 'products found'}`}
+          {loading ? '...' : `${filtered.length} ${lang === 'bn' ? 'প্রোডাক্ট পাওয়া গেছে' : 'products found'}`}
         </p>
       </div>
 
