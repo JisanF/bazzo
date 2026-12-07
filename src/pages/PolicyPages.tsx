@@ -39,14 +39,14 @@ const REFUND_SECTIONS: Section[] = [
   {
     t: 'How to Request a Refund',
     bnT: 'রিফান্ড চাইভাবে নেবেন',
-    a: 'Call or WhatsApp us at +8801344224546 within 7 days, or email bazzobd@gmail.com with your order details and a photo of the product. Our team responds within 24 hours.',
-    bnA: '৭ দিনের মধ্যে +৮৮০১৩৪৪২২৪৫৪৬ নম্বরে কল বা WhatsApp করুন, অথবা bazzobd@gmail.com এ অর্ডারের বিবরণ ও পণ্যের ছবি পাঠান। ২৪ ঘণ্টার মধ্যে উত্তর পাবেন।',
+    a: 'Call or WhatsApp us at +8801344224546 within 7 days, With your order details and a photo of the product. Our team responds within 24 hours.',
+    bnA: '৭ দিনের মধ্যে +৮৮০১৩৪৪২২৪৫৪৬ নম্বরে কল বা WhatsApp করুন, এ অর্ডারের বিবরণ ও পণ্যের ছবি পাঠান। ২৪ ঘণ্টার মধ্যে উত্তর পাবেন।',
   },
   {
     t: 'How You Get Your Money Back',
     bnT: 'টাকা কীভাবে ফেরত পাবেন',
-    a: 'Choose whatever is easiest for you: a replacement product, or a refund through bKash / Nagad / bank transfer. Refunds are processed within 3-5 working days after we receive the returned item.',
-    bnA: 'যেটি আপনার জন্য সহজ: নতুন পণ্য বা bKash / নগদ / ব্যাংক ট্রান্সফারে টাকা ফেরত। ফেরত পণ্য গ্রহণের ৩-৫ কর্মদিবসের মধ্যে টাকা পাঠানো হয়।',
+    a: 'Choose whatever is easiest for you: a replacement product, or a refund through bKash / Nagad / bank transfer. Refunds are processed within 3 working days after we receive the returned item.',
+    bnA: 'যেটি আপনার জন্য সহজ: নতুন পণ্য বা bKash / নগদ / ব্যাংক ট্রান্সফারে টাকা ফেরত। ফেরত পণ্য গ্রহণের ৩ কর্মদিবসের মধ্যে টাকা পাঠানো হয়।',
   },
   {
     t: 'What Cannot Be Returned',
@@ -88,14 +88,14 @@ const TERMS_SECTIONS: Section[] = [
   {
     t: 'Delivery',
     bnT: 'ডেলিভারি',
-    a: 'Delivery is free across Bangladesh and usually takes 24-72 hours (next day inside Khulna). Deliveries may take longer during holidays or extreme weather. Someone must be available at the address to receive the order.',
-    bnA: 'সারা বাংলাদেশে ডেলিভারি ফ্রি এবং সাধারণত ২৪-৭২ ঘণ্টা সময় নেয় (খুলনার ভিতরে পরের দিন)। ছুটি বা প্রতিকূল আবহাওয়ায় সময় বেশি লাগতে পারে। ঠিকানায় অর্ডার বুঝে নেওয়ার জন্য কাউকে থাকতে হবে।',
+    a: 'Delivery is all across Bangladesh and usually takes 24-72 hours (next day inside Khulna). Deliveries may take longer during holidays or extreme weather. Someone must be available at the address to receive the order.',
+    bnA: 'সারা বাংলাদেশে ডেলিভারি এবং সাধারণত ২৪-৭২ ঘণ্টা সময় নেয় (খুলনার ভিতরে পরের দিন)। ছুটি বা প্রতিকূল আবহাওয়ায় সময় বেশি লাগতে পারে। ঠিকানায় অর্ডার বুঝে নেওয়ার জন্য কাউকে থাকতে হবে।',
   },
   {
     t: 'Returns & Refunds',
     bnT: 'রিটার্ন ও রিফান্ড',
-    a: 'Returns and refunds follow our Refund Policy. In short: unused products in original condition can be returned within 7 days, and fake or wrong items are refunded 100%.',
-    bnA: 'রিটার্ন ও রিফান্ড আমাদের রিফান্ড পলিসি অনুযায়ী হয়। সংক্ষেপে: আসল অবস্থায় থাকা অব্যবহৃত পণ্য ৭ দিনে ফেরত দেওয়া যায়, আর নকল বা ভুল পণ্যে ১০০% টাকা ফেরত।',
+    a: 'Returns and refunds follow our Refund Policy. In short: unused products in original condition can be returned within 2-4 days, and fake or wrong items are refunded 100%.',
+    bnA: 'রিটার্ন ও রিফান্ড আমাদের রিফান্ড পলিসি অনুযায়ী হয়। সংক্ষেপে: আসল অবস্থায় থাকা অব্যবহৃত পণ্য ২-৪ দিনে ফেরত দেওয়া যায়, আর নকল বা ভুল পণ্যে ১০০% টাকা ফেরত।',
   },
   {
     t: 'Fair Use',
@@ -117,8 +117,8 @@ export function TermsPage() {
 
 const SOURCING_SECTIONS: Section[] = [
   {
-    t: 'Straight from the Factory',
-    bnT: 'সোজা কারখানা থেকে',
+    t: 'product source',
+    bnT: 'পণ্যের উংস',
     a: 'We buy directly from factories and authorised manufacturers — not from third-party agents or middlemen. Removing every middle layer is the single biggest reason our prices stay low.',
     bnA: 'আমরা সরাসরি কারখানা ও অনুমোদিত প্রস্তুতকারকের কাছ থেকে কিনি — কোনো তৃতীয় পক্ষের এজেন্ট বা দালালের মাধ্যমে নয়। মাঝখানের প্রতিটি স্তর বাদ দেওয়াই আমাদের দাম কম রাখার সবচেয়ে বড় কারণ।',
   },
