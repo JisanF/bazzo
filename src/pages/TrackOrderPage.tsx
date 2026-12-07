@@ -156,7 +156,7 @@ function OrderCard({ order, lang }: { order: TrackedOrder; lang: 'en' | 'bn' }) 
         ))}
         <div className="flex justify-between border-t border-neutral-100 pt-2">
           <span className="flex items-center gap-1.5 text-neutral-500"><MapPin size={14} /> Delivery</span>
-          <span className="animate-text-glow font-black text-flame-600">FREE 🚚</span>
+          <span className="animate-text-glow font-black text-flame-600">TRA 🚚</span>
         </div>
         <div className="flex justify-between pt-1">
           <span className="flex items-center gap-1.5 font-bold text-ink"><CreditCard size={14} /> {payLabel[order.payment_method] || order.payment_method}</span>
