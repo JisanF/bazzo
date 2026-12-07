@@ -27,8 +27,8 @@ export function AboutPage() {
           </p>
           <p>
             {lang === 'bn'
-              ? 'আমরা ২০২৪ সালে খুলনা থেকে যাত্রা শুরু করি। আমাদের লক্ষ্য একটাই — সারা বাংলাদেশের মানুষ যেন সঠিক দামে ১০০% আসল পণ্য কিনতে পারে, ঘরে বসেই।'
-              : 'We started in 2024 from Khulna with one simple mission: let every person in Bangladesh buy 100% authentic products at honest prices, without leaving home.'}
+              ? 'তমাদের লক্ষ্য একটাই — সারা বাংলাদেশের মানুষ যেন সঠিক দামে ১০০% আসল পণ্য কিনতে পারে, ঘরে বসেই।'
+              : 'One simple mission: let every person in Bangladesh buy 100% authentic products at honest prices, without leaving home.'}
           </p>
           <div className="grid gap-4 sm:grid-cols-3">
             {[
@@ -70,11 +70,9 @@ export function ContactPage() {
       <div className="mt-10 grid gap-8 md:grid-cols-2">
         <div className="space-y-4">
           {[
-            { icon: Phone, title: 'Phone', value: '+8801344224546' },
-            { icon: MessageCircle, title: 'WhatsApp', value: '+' + settings.whatsapp_number, href: `https://wa.me/${settings.whatsapp_number}` },
+      
             { icon: Mail, title: 'Email', value: 'bazzobd@gmail.com', href: 'mailto:bazzobd@gmail.com' },
-            { icon: Facebook, title: 'Facebook', value: '@bazzobd', href: 'https://www.facebook.com/bazzobd' },
-            { icon: Music2, title: 'TikTok', value: '@bazzobd', href: 'https://www.tiktok.com/@bazzobd' },
+            
             { icon: MapPin, title: 'Address', value: 'Press Club Khulna, Khulna, Bangladesh', href: 'https://www.google.com/maps/search/?api=1&query=Khulna+Press+Club' },
           ].map((c) => (
             <a
@@ -121,8 +119,7 @@ export function ContactPage() {
               {lang === 'bn' ? 'ধন্যবাদ! আমরা শীঘ্রই যোগাযোগ করব।' : 'Thank you! We will get back to you soon.'}
             </div>
           ) : (
-            <div className="mt-5 space-y-4">
-              <input required placeholder={lang === 'bn' ? 'আপনার নাম' : 'Your name'} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="input" />
+            <div className="mt-5 space-y-4"
               <input required placeholder={lang === 'bn' ? 'ফোন নম্বর' : 'Phone number'} dir="ltr" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="input" />
               <textarea required rows={4} placeholder={lang === 'bn' ? 'আপনার বার্তা...' : 'Your message...'} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input resize-none" />
               {sendErr && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{lang === 'bn' ? 'মেসেজ পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।' : 'Could not send the message. Please try again.'}</p>}
@@ -166,14 +163,14 @@ const FAQS = [
   {
     q: 'Can I return a product?',
     bnQ: 'প্রোডাক্ট ফেরত দেওয়া যাবে কি?',
-    a: 'Yes, within 7 days of receiving it, if the product is unused and in original packaging. Delivery charge is non-refundable.',
-    bnA: 'হ্যাঁ, পাওয়ার ৭ দিনের মধ্যে, অব্যবহৃত ও আসল প্যাকেজিংয়ে থাকলে। ডেলিভারি চার্জ ফেরতযোগ্য নয়।',
+    a: 'Yes, within 4 days of receiving it, if the product is unused and in original packaging. Delivery charge is non-refundable.',
+    bnA: 'হ্যাঁ, পাওয়ার ৪ দিনের মধ্যে, অব্যবহৃত ও আসল প্যাকেজিংয়ে থাকলে। ডেলিভারি চার্জ ফেরতযোগ্য নয়।',
   },
   {
     q: 'Do you deliver outside Khulna?',
     bnQ: 'খুলনার বাইরে ডেলিভারি হয়?',
-    a: 'Yes, we deliver to all 64 districts of Bangladesh. Delivery is completely FREE nationwide for now, so you pay nothing extra for shipping.',
-    bnA: 'হ্যাঁ, বাংলাদেশের সব ৬৪ জেলায় ডেলিভারি হয়। এখন সারাদেশে ডেলিভারি সম্পূর্ণ ফ্রি — শিপিংয়ের জন্য অতিরিক্ত কিছু দিতে হবে না।',
+    a: 'Yes, we deliver to all 64 districts of Bangladesh.',
+    bnA: 'হ্যাঁ, বাংলাদেশের সব ৬৪ জেলায় ডেলিভারি হয়।',
   },
   {
     q: 'How can I track my order?',
@@ -222,8 +219,8 @@ export function PrivacyPage() {
     {
       t: 'Information We Collect',
       bnT: 'আমরা যা তথ্য সংগ্রহ করি',
-      a: 'When you place an order, we collect your phone number and delivery address. We also collect basic visit analytics (IP, city, device type) to improve our service.',
-      bnA: 'অর্ডার করার সময় আমরা আপনার ফোন নম্বর ও ঠিকানা সংগ্রহ করি। সার্ভিস উন্নত করতে সাধারণ ভিজিট তথ্য (IP, শহর, ডিভাইস) সংগ্রহ করা হয়।'
+      a: 'When you place an order, we collect your phone number and delivery address.',
+      bnA: 'অর্ডার করার সময় আমরা আপনার ফোন নম্বর ও ঠিকানা সংগ্রহ করি।'
     },
     {
       t: 'How We Use Your Information',
@@ -234,7 +231,7 @@ export function PrivacyPage() {
     {
       t: 'Payment Information',
       bnT: 'পেমেন্ট তথ্য',
-      a: 'We never see or store your bKash/Nagad PIN or password. For mobile payments, the payment screenshot is sent to our order notification inbox.',
+      a: 'We never see or store your bKash/Nagad PIN. For mobile payments, the payment screenshot is sent to our order notification inbox.',
       bnA: 'আমরা কখনো আপনার বিকাশ/নগদ PIN দেখি বা সংরক্ষণ করি না। মোবাইল পেমেন্টের স্ক্রিনশট শুধু অর্ডার নোটিফিকেশনের জন্য পাঠানো হয়।'
     },
     {
