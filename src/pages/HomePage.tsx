@@ -26,32 +26,6 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
   Grocery: <ShoppingBasket />,
 };
 
-const TESTIMONIALS = [
-  {
-    name: 'Rahim Uddin', city: 'Dhaka', rating: 5,
-    text: 'Ordered a Walton TV and groceries together. Delivered next day, everything packed perfectly. Bazzo is now my go-to store.',
-  },
-  {
-    name: 'Nusrat Jahan', city: 'Khulna', rating: 5,
-    text: 'The saree I bought is even more beautiful than the photos. Cash on delivery made it so easy to trust them the first time.',
-  },
-  {
-    name: 'Tanvir Hasan', city: 'Chattogram', rating: 4,
-    text: 'Prices are honest and the flash deals are real. Customer support replied on WhatsApp within minutes. Highly recommended.',
-  },
-  {
-    name: 'Sadia Islam', city: 'Sylhet', rating: 5,
-    text: 'From panjabi to baby toys, I shop everything here now. Love the Bangla language option for my mother!',
-  },
-];
-
-const WHY = [
-  { icon: Truck, title: 'Fast Nationwide Delivery', text: '24-72 hours across Bangladesh, next-day inside Khulna.' },
-  { icon: ShieldCheck, title: '100% Authentic Products', text: 'Every item sourced from authorized suppliers.' },
-  { icon: BadgePercent, title: 'Real Flash Deals', text: 'Genuine discounts daily, no inflated price games.' },
-  { icon: Headphones, title: 'Friendly Support', text: 'Call, WhatsApp or message us 9 AM - 10 PM every day.' },
-];
-
 export function HomePage() {
   const { lang, tr, cat } = useStore();
   const { products, loading } = useProducts();
@@ -184,7 +158,7 @@ export function HomePage() {
         <div className="flex w-max animate-marquee gap-10 text-sm font-semibold text-flame-800">
           {[0, 1].map((n) => (
             <div key={n} className="flex gap-10">
-              {['CASH ON DELIVERY', 'DELIVERY IN 24-72 HOURS', '100% AUTHENTIC', 'EASY RETURNS', 'BEST PRICES IN BANGLADESH'].map((txt) => (
+              {['DELIVERY IN 24-72 HOURS', '100% AUTHENTIC', 'EASY RETURNS', 'BEST PRICES IN BANGLADESH'].map((txt) => (
                 <span key={txt} className="flex items-center gap-3">
                   <span className="h-1.5 w-1.5 rounded-full bg-flame-500" /> {txt}
                 </span>
@@ -263,57 +237,6 @@ export function HomePage() {
 
       {/* ================= NEW ARRIVALS ================= */}
       <ProductSection title={tr('newArrivals')} link="/shop" items={newArrivals} loading={loading} />
-
-      {/* ================= WHY BAZZO ================= */}
-      <section className="mx-auto max-w-8xl px-4 py-16">
-        <Reveal>
-          <h2 className="text-center text-3xl font-black text-ink md:text-4xl">{tr('whyBazzo')}</h2>
-          <p className="mt-3 text-center text-neutral-500">
-            {lang === 'bn' ? 'যে কারণে হাজারো গ্রাহক ব্যাজোকে বিশ্বাস করেন' : 'Why thousands of customers trust Bazzo every day'}
-          </p>
-        </Reveal>
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {WHY.map((w, i) => (
-            <Reveal key={w.title} delay={i * 80}>
-              <div className="group rounded-2xl border border-neutral-100 p-7 text-center transition-all duration-300 hover:border-flame-200 hover:shadow-lg">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-flame-50 text-flame-600 transition-all duration-300 group-hover:bg-gradient-flame group-hover:text-white [&_svg]:h-6 [&_svg]:w-6">
-                  <w.icon />
-                </div>
-                <h3 className="mt-4 font-bold text-ink">{w.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-neutral-500">{w.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      {/* ================= TESTIMONIALS ================= */}
-      <section className="bg-neutral-50 py-16">
-        <div className="mx-auto max-w-8xl px-4">
-          <Reveal>
-            <h2 className="text-center text-3xl font-black text-ink md:text-4xl">{tr('testimonials')}</h2>
-          </Reveal>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {TESTIMONIALS.map((tst, i) => (
-              <Reveal key={tst.name} delay={i * 80}>
-                <div className="flex h-full flex-col rounded-2xl bg-white p-6 shadow-sm">
-                  <Quote size={22} className="text-flame-500" />
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-neutral-600">"{tst.text}"</p>
-                  <div className="mt-4 flex items-center gap-1 text-amber-400">
-                    {Array.from({ length: tst.rating }).map((_, s) => (
-                      <Star key={s} size={14} fill="currentColor" />
-                    ))}
-                  </div>
-                  <div className="mt-3 border-t border-neutral-100 pt-3">
-                    <p className="text-sm font-bold text-ink">{tst.name}</p>
-                    <p className="text-xs text-neutral-400">{tst.city}</p>
-                  </div>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <style>{`
         @keyframes fadeInUp {
