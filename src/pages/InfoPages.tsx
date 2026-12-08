@@ -119,7 +119,7 @@ export function ContactPage() {
               {lang === 'bn' ? 'ধন্যবাদ! আমরা শীঘ্রই যোগাযোগ করব।' : 'Thank you! We will get back to you soon.'}
             </div>
           ) : (
-            <div className="mt-5 space-y-4"
+            <div className="mt-5 space-y-4">
               <input required placeholder={lang === 'bn' ? 'ফোন নম্বর' : 'Phone number'} dir="ltr" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="input" />
               <textarea required rows={4} placeholder={lang === 'bn' ? 'আপনার বার্তা...' : 'Your message...'} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input resize-none" />
               {sendErr && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{lang === 'bn' ? 'মেসেজ পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।' : 'Could not send the message. Please try again.'}</p>}
@@ -165,12 +165,6 @@ const FAQS = [
     bnQ: 'প্রোডাক্ট ফেরত দেওয়া যাবে কি?',
     a: 'Yes, within 4 days of receiving it, if the product is unused and in original packaging. Delivery charge is non-refundable.',
     bnA: 'হ্যাঁ, পাওয়ার ৪ দিনের মধ্যে, অব্যবহৃত ও আসল প্যাকেজিংয়ে থাকলে। ডেলিভারি চার্জ ফেরতযোগ্য নয়।',
-  },
-  {
-    q: 'Do you deliver outside Khulna?',
-    bnQ: 'খুলনার বাইরে ডেলিভারি হয়?',
-    a: 'Yes, we deliver to all 64 districts of Bangladesh.',
-    bnA: 'হ্যাঁ, বাংলাদেশের সব ৬৪ জেলায় ডেলিভারি হয়।',
   },
   {
     q: 'How can I track my order?',
