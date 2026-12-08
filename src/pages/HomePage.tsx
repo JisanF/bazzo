@@ -152,7 +152,22 @@ export function HomePage() {
           </>
         )}
       </section>
-
+      
+{/* marquee strip */}
+      <div className="overflow-hidden bg-flame-50 py-2.5">
+        <div className="flex w-max animate-marquee gap-10 text-sm font-semibold text-flame-800">
+          {[0, 1].map((n) => (
+            <div key={n} className="flex gap-10">
+              {['DELIVERY IN 24-72 HOURS', '100% AUTHENTIC', 'EASY RETURNS', 'BEST PRICES IN BANGLADESH'].map((txt) => (
+                <span key={txt} className="flex items-center gap-3">
+                  <span className="h-1.5 w-1.5 rounded-full bg-flame-500" /> {txt}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+      
       {/* ================= CATEGORIES (hidden by default, open with the arrow) ================= */}
       <section className="mx-auto max-w-8xl px-4 pt-6 pb-2">
         <button
