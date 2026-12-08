@@ -11,8 +11,8 @@ import { CheckoutTrustBadges } from '../components/TrustBadges';
 
 const PAY_METHODS = [
   { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
-  { id: 'bkash', label: 'bKash (Send Money)', bn: 'বিকাশ (সেন্ড মানি)' },
-  { id: 'nagad', label: 'Nagad (Send Money)', bn: 'নগদ (সেন্ড মানি)' },
+  { id: 'bkash', label: 'BKash', bn: 'বিকাশ' },
+  { id: 'nagad', label: 'Nagad', bn: 'নগদ' },
 ] as const;
 
 const MAX_SCREENSHOT_BYTES = 4 * 1024 * 1024;
@@ -169,7 +169,7 @@ export function CheckoutPage() {
             <span role="img" aria-label="Shopping cart" className="cart-drive text-5xl leading-none">🛒</span>
           </div>
           <h1 className="animate-text-glow mt-8 text-3xl font-black text-flame-600 sm:text-4xl">
-            {lang === 'bn' ? 'ব্যাজো পরিবারে স্বাগতম! 🎉' : 'Welcome to the Bazzo Family! 🎉'}
+            {lang === 'bn' ? 'BazZõ হতে অভিনন্দন! 🎉' : 'Congratulations! 🎉'}
           </h1>
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-neutral-600">
             {lang === 'bn'
@@ -272,7 +272,7 @@ export function CheckoutPage() {
                 <span aria-hidden="true" className="text-lg leading-none">🚚</span>
                 <p className="text-xs font-semibold leading-relaxed text-orange-800">
                   {lang === 'bn'
-                    ? 'ক্যাশ অন ডেলিভারি শুধুমাত্র খুলনার ভিতরে দেওয়া হয়। খুলনার বাইরে কুরিয়ারের কাছে টাকা পরিশোধ করতে হতে পারে, অথবা আগে বিকাশ/নগদে পেমেন্ট করতে হবে।'
+                    ? 'ক্যাশ অন ডেলিভারি শুধুমাত্র খুলনার ভিতরে দেওয়া হয়। খুলনার বাইরে কুরিয়ারের কাছে টাকা পরিশোধ করতে হতে পারে, অথবা আগে বিকাশ/নগদে পেমেন্ট করতে হবে। (আমি নিশ্চিত, এই অর্ডার সত্যিই নিতে প্রতিশ্রুতিবদ্ধ। রিসিভ না করলে আল্লাহর গজব আমার উপর পড়বে এবং পরকালে কঠোর শাস্তি হবে।)'
                     : 'Cash on Delivery is only available inside Khulna. Outside Khulna, you may need to pay the courier directly or prepay via bKash/Nagad first.'}
                 </p>
               </div>
@@ -315,16 +315,16 @@ export function CheckoutPage() {
                 <span className="clamp-2 flex-1 font-medium text-neutral-700">{item.name} × {item.quantity}</span>
                 <span className="shrink-0 font-bold">{formatTaka(item.price * item.quantity)}</span>
                 <span className="flex shrink-0 items-center gap-0.5">
-                  <button type="button" onClick={() => updateQty(item.id, item.quantity - 1)} className="rounded-full p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-flame-600" aria-label="decrease quantity"><Minus size={13} /></button>
-                  <button type="button" onClick={() => updateQty(item.id, item.quantity + 1)} className="rounded-full p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-flame-600" aria-label="increase quantity"><Plus size={13} /></button>
-                  <button type="button" onClick={() => removeFromCart(item.id)} className="rounded-full p-1.5 text-neutral-400 transition hover:bg-red-50 hover:text-red-500" aria-label="remove item"><Trash2 size={13} /></button>
+                  <button type="button" onClick={() => updateQty(item.id, item.quantity - 1)} className="rounded-full p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-flame-600" aria-label="decrease quantity"><Minus size={18} /></button>
+                  <button type="button" onClick={() => updateQty(item.id, item.quantity + 1)} className="rounded-full p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-flame-600" aria-label="increase quantity"><Plus size={18} /></button>
+                  <button type="button" onClick={() => removeFromCart(item.id)} className="rounded-full p-1.5 text-neutral-400 transition hover:bg-red-50 hover:text-red-500" aria-label="remove item"><Trash2 size={20} /></button>
                 </span>
               </div>
             ))}
           </div>
           <div className="mt-4 space-y-2 border-t border-neutral-100 pt-4 text-sm">
             <div className="flex justify-between"><span className="text-neutral-500">{tr('subtotalLabel')}</span><span className="font-bold">{formatTaka(subtotal)}</span></div>
-            <div className="flex justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="flex items-center gap-2"><span className="text-xs text-neutral-400 line-through">{formatTaka(120)}</span><span className="animate-text-glow text-sm font-black text-flame-600">FREE 🚚</span></span></div>
+            <div className="flex justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="flex items-center gap-2"><span className="text-xs text-neutral-400 line-through">{formatTaka(120)}</span><span className="animate-text-glow text-sm font-black text-flame-600">Only for you FREE 🚚</span></span></div>
             <div className="flex justify-between pt-2 text-lg"><span className="font-bold">{tr('total')}</span><span className="font-black text-flame-600">{formatTaka(total)}</span></div>
           </div>
           {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>}
