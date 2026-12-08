@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TextLogo } from './Header';
 import { useStore } from '../context/StoreContext';
-import { FacebookIcon, WhatsAppIcon, TikTokIcon } from './BrandIcons';
+import { FacebookIcon, TikTokIcon, XIcon, InstagramIcon } from './BrandIcons';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { ArrowRight, Loader2 } from 'lucide-react';
 
