@@ -3,35 +3,22 @@ export type Lang = 'en' | 'bn';
 const dict = {
   // nav / header
   home: { en: 'Home', bn: 'হোম' },
-  shop: { en: 'Shop', bn: 'শপ' },
-  about: { en: 'About', bn: 'আমাদের সম্পর্কে' },
-  contact: { en: 'Contact Us', bn: 'যোগাযোগ করুন' },
-  contactCta: { en: '📞 Contact Us — we reply fast!', bn: '📞 যোগাযোগ করুন — দ্রুত উত্তর পাবেন!' },
+  about: { en: 'About us', bn: 'আমাদের সম্পর্কে' },
   faq: { en: 'FAQ', bn: 'সাধারণ প্রশ্ন' },
   privacy: { en: 'Privacy Policy', bn: 'গোপনীয়তা নীতি' },
   refundPolicy: { en: 'Refund Policy', bn: 'রিফান্ড পলিসি' },
   terms: { en: 'Terms & Conditions', bn: 'শর্তাবলী' },
-  sourcing: { en: 'Why Prices Are Low', bn: 'দাম কম কেন' },
+  sourcing: { en: 'Source Of Product', bn: 'পণ্যের উংস' },
   marketing: { en: 'Marketing & Sponsorship', bn: 'মার্কেটিং ও স্পনসরশিপ' },
-  pickedForYou: { en: '🎯 Picked for You', bn: '🎯 আপনার জন্য বাছাই' },
-  offerTitle: { en: "This Month's MEGA Offer", bn: 'এই মাসের মেগা অফার' },
-  offerLose: { en: 'Use it now — or lose it forever!', bn: 'এখনই ব্যবহার করুন — নাহলে মিস!' },
-  offerAuto: { en: 'LIVE NOW', bn: 'এখন চলছে' },
   trackOrder: { en: 'Track Order', bn: 'অর্ডার ট্র্যাক' },
   searchPlaceholder: { en: 'Search products...', bn: 'প্রোডাক্ট খুঁজুন...' },
   cart: { en: 'Cart', bn: 'কার্ট' },
   wishlist: { en: 'Wishlist', bn: 'উইশলিস্ট' },
 
   // home
-  shopNow: { en: 'Shop Now', bn: 'কিনুন এখনই' },
-  categories: { en: 'Shop by Category', bn: 'ক্যাটাগরি অনুযায়ী কিনুন' },
-  featured: { en: 'Featured Products', bn: 'ফিচার্ড প্রোডাক্ট' },
-  flashDeal: { en: 'Flash Deal', bn: 'ফ্ল্যাশ ডিল' },
   bestSellers: { en: 'Best Sellers', bn: 'বেস্ট সেলার' },
   newArrivals: { en: 'New Arrivals', bn: 'নতুন এসেছে' },
   endsIn: { en: 'Ends in', bn: 'শেষ হবে' },
-  whyBazzo: { en: 'Why Bazzo?', bn: 'কেন ব্যাজো?' },
-  testimonials: { en: 'What Customers Say', bn: 'গ্রাহকদের মতামত' },
   viewAll: { en: 'View All', bn: 'সব দেখুন' },
 
   // product
@@ -47,7 +34,7 @@ const dict = {
   // cart / checkout
   cartEmpty: { en: 'Your cart is empty', bn: 'আপনার কার্ট খালি' },
   continueShopping: { en: 'Continue Shopping', bn: 'কেনাকাটা চালিয়ে যান' },
-  subtotalLabel: { en: 'Subtotal', bn: 'সাবটোটাল' },
+  subtotalLabel: { en: 'Subtotal', bn: 'সর্বমোট' },
   delivery: { en: 'Delivery', bn: 'ডেলিভারি' },
   total: { en: 'Total', bn: 'মোট' },
   checkout: { en: 'Checkout', bn: 'চেকআউট' },
@@ -78,7 +65,7 @@ const categoryMap: Record<string, { en: string; bn: string }> = {
   Home: { en: 'Home', bn: 'হোম' },
   Beauty: { en: 'Beauty', bn: 'বিউটি' },
   Kids: { en: 'Kids', bn: 'কিডস' },
-  Grocery: { en: 'Grocery', bn: 'গ্রোসারি' },
+  Grocery: { en: 'Groccery', bn: 'গ্রোসারি' },
 };
 
 export function categoryName(name: string, lang: Lang): string {
