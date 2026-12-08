@@ -57,8 +57,8 @@ export function Footer() {
             <h4 className="animate-text-glow mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ করুন' : 'Get in touch'}</h4>
             <div className="flex gap-3">
             <a href={settings.facebook_link} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-[#1877F2] shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Facebook"><FacebookIcon size={18} /></a>
-            <a href="https://www.x.com/" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Twitter"><xIcon size={18} /></a>
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Instagram"><InstagramIcon size={18} /></a>
+            <a href="https://www.x.com/" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="X.com"><XIcon size={18} /></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Instagram"><svg width="0" height="0" className="absolute"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#feda75"/><stop offset="0.25" stopColor="#fa7e1e"/><stop offset="0.5" stopColor="#d62976"/><stop offset="0.75" stopColor="#962fbf"/><stop offset="1" stopColor="#4f5bd5"/></linearGradient></defs></svg><InstagramIcon size={18} className="ig-grad" /></a>
             <a href="https://www.tiktok.com/@bazzobd" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="TikTok"><TikTokIcon size={18} /></a>
             </div>
           </div>
