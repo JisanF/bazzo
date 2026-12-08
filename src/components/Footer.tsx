@@ -57,7 +57,8 @@ export function Footer() {
             <h4 className="animate-text-glow mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ করুন' : 'Get in touch'}</h4>
             <div className="flex gap-3">
             <a href={settings.facebook_link} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-[#1877F2] shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Facebook"><FacebookIcon size={18} /></a>
-  
+            <a href="https://www.x.com/" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Twitter"><xIcon size={18} /></a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Instagram"><InstagramIcon size={18} /></a>
             <a href="https://www.tiktok.com/@bazzobd" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="TikTok"><TikTokIcon size={18} /></a>
             </div>
           </div>
@@ -122,7 +123,7 @@ export function Footer() {
         <div className="grid grid-cols-4 gap-1.5 text-[10px] font-bold">
           <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#e2136e]">
            <img src="https://raw.githubusercontent.com/JisanF/client/main/bkash.jpeg" alt="" className="h-5 w-5 rounded object-contain" />
-            bKash
+            BKash
           </div>
           <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#ec1c24]">
             <img src="https://www.google.com/s2/favicons?domain=nagad.com.bd&sz=64" alt="" className="h-5 w-5 object-contain" />
