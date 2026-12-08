@@ -15,7 +15,7 @@ export function EmptyState({ message, sub }: Props) {
         to="/shop"
         className="mt-6 rounded-full bg-gradient-flame px-8 py-3 text-sm font-bold text-white shadow-lg shadow-orange-200 transition hover:opacity-90"
       >
-        Continue Shopping
+        Continue Shopping 🛍️ 
       </Link>
     </div>
   );
