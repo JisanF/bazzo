@@ -46,7 +46,7 @@ export function BkashMark({ className = '' }: { className?: string }) {
       aria-label="bKash"
       className={`inline-flex items-center justify-center rounded-md bg-[#E2136E] px-2 py-1 text-[11px] font-black italic leading-none tracking-tight text-white ${className}`}
     >
-      bKash
+      BKash
     </span>
   );
 }
