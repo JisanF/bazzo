@@ -212,21 +212,11 @@ export function ProductDetailPage() {
             </div>
 
             <button
-              onClick={handleAdd}
-              disabled={!inStock}
-              className={`flex flex-1 items-center justify-center gap-2 rounded-full px-8 py-3.5 font-bold text-white transition-all duration-300 sm:flex-none ${
-                added ? 'bg-mint-500' : 'bg-gradient-flame hover:opacity-90'
-              } disabled:cursor-not-allowed disabled:opacity-40`}
-            >
-              {added ? <><Check size={18} /> Added!</> : <><ShoppingBag size={18} /> {tr('addToCart')}</>}
-            </button>
-
-            <button
               onClick={handleBuyNow}
               disabled={!inStock}
               className="flex items-center justify-center gap-2 rounded-full bg-gradient-flame px-8 py-3.5 font-bold text-white shadow-lg shadow-orange-200 transition hover:opacity-90 disabled:opacity-40"
             >
-              <Zap size={18} className="text-flame-400" /> {tr('buyNow')}
+              <Zap size={21} className="text-flame-400" /> {tr('buyNow')}
             </button>
 
             <button
@@ -234,7 +224,7 @@ export function ProductDetailPage() {
               className={`rounded-full border-2 p-3 transition ${inWishlist ? 'border-flame-500 bg-flame-50 text-flame-600' : 'border-neutral-200 text-neutral-500 hover:border-flame-500 hover:text-flame-600'}`}
               aria-label="wishlist"
             >
-              <Heart size={18} fill={inWishlist ? 'currentColor' : 'none'} />
+              <Heart size={18} fill={inWishlist ? 'currentColor' : 'red'} />
             </button>
 
             <button
@@ -251,14 +241,14 @@ export function ProductDetailPage() {
               <Truck size={20} className="mt-0.5 shrink-0 text-flame-600" />
               <div>
                 <p className="text-sm font-bold text-ink">Fast Delivery...</p>
-                <p className="text-xs text-neutral-500">24-72 hrs across Bangladesh 😃</p>
+                <p className="text-xs text-neutral-500">24-72 hrs all across Bangladesh 😃</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <ShieldCheck size={20} className="mt-0.5 shrink-0 text-mint-500" />
               <div>
                 <p className="text-sm font-bold text-ink">Authentic Product ✅</p>
-                <p className="text-xs text-neutral-500">100% genuine, checked before dispatch 🔍</p>
+                <p className="text-xs text-neutral-500">100% genuine, checked before we dispatch 🔍</p>
               </div>
             </div>
           </div>
