@@ -70,8 +70,8 @@ export function Footer() {
                 <span className="soft-float" role="img" aria-label="phone">💬</span>
               </span>
               <span className="min-w-0">
-                <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{lang === 'bn' ? 'যোগাযোগ দরকার?' : 'Need contact?'}</span>
-                <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? 'কল, WhatsApp, ইমেইল বা মেসেজ — ৯টা-১০টা' : 'Call, WhatsApp, email or message — 9 AM-10 PM'}</span>
+                <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{lang === 'bn' ? 'যোগাযোগ দরকার?' : 'Contact us?'}</span>
+                <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? 'কল, WhatsApp, ইমেইল বা মেসেজ — ২৪ ঘন্টা' : 'Call, WhatsApp, email or message — 24H'}</span>
               </span>
             </span>
           </Link>
