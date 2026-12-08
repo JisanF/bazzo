@@ -70,7 +70,7 @@ export function CartPage() {
               <span className="text-neutral-500">{tr('delivery')}</span>
               <span className="flex items-center gap-2">
                 <span className="text-xs text-neutral-400 line-through">{formatTaka(120)}</span>
-                <span className="animate-text-glow text-sm font-black text-flame-600">FREE 🚚</span>
+                <span className="animate-text-glow text-sm font-black text-flame-600">Only for you FREE 🚚</span>
               </span>
             </div>
           </div>
