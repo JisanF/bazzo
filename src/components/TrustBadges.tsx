@@ -1,10 +1,10 @@
 import { Truck, ShieldCheck, RefreshCcw, PhoneCall } from 'lucide-react';
 
 const BADGES = [
-  { icon: Truck, en: 'FREE Nationwide Delivery', bn: 'সারাদেশে ফ্রি ডেলিভারি' },
+  { icon: Truck, en: 'Nationwide Delivery', bn: 'সারাদেশে ডেলিভারি' },
   { icon: ShieldCheck, en: '100% Authentic Products', bn: '১০০% আসল পণ্য' },
   { icon: RefreshCcw, en: '7-Day Easy Returns', bn: '৭ দিনের সহজ রিটার্ন' },
-  { icon: PhoneCall, en: 'Support 9 AM - 10 PM', bn: 'সকাল ৯টা - রাত ১০টা সাপোর্ট' },
+  { icon: PhoneCall, en: 'Support -24Hour', bn: '২৪ ঘন্টা —সাপোর্ট' },
 ];
 
 /* Trust badges strip shown at the top of checkout. */
@@ -28,7 +28,7 @@ export function FreeShippingBar() {
       <div className="flex w-max animate-marquee items-center gap-12 text-xs font-black tracking-widest text-white sm:text-sm">
         {[0, 1].map((n) => (
           <div key={n} className="flex items-center gap-12">
-            {['🚚 FREE DELIVERY EVERYWHERE IN BANGLADESH', '💳 CASH ON DELIVERY AVAILABLE', '⚡ ORDER TODAY — DELIVERED IN 24-72 HOURS'].map((txt) => (
+            {['🚚 DELIVERY EVERYWHERE IN BANGLADESH', '💵 CASH ON DELIVERY AVAILABLE', '⚡ ORDER TODAY — DELIVERED IN 24-72 HOURS'].map((txt) => (
               <span key={txt} className="flex items-center gap-3">
                 {txt} <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
               </span>
