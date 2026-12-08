@@ -272,7 +272,7 @@ export function CheckoutPage() {
                 <span aria-hidden="true" className="text-lg leading-none">🚚</span>
                 <p className="text-xs font-semibold leading-relaxed text-orange-800">
                   {lang === 'bn'
-                    ? 'ক্যাশ অন ডেলিভারি শুধুমাত্র খুলনার ভিতরে দেওয়া হয়। খুলনার বাইরে কুরিয়ারের কাছে টাকা পরিশোধ করতে হতে পারে, অথবা আগে বিকাশ/নগদে পেমেন্ট করতে হবে। (আমি নিশ্চিত, এই অর্ডার সত্যিই নিতে প্রতিশ্রুতিবদ্ধ। রিসিভ না করলে আল্লাহর গজব আমার উপর পড়বে এবং পরকালে কঠোর শাস্তি হবে।)'
+                    ? 'ক্যাশ অন ডেলিভারি শুধুমাত্র খুলনার ভিতরে দেওয়া হয়। খুলনার বাইরে কুরিয়ারের কাছে টাকা পরিশোধ করতে হতে পারে, অথবা আগে বিকাশ/নগদে পেমেন্ট করতে হবে।'
                     : 'Cash on Delivery is only available inside Khulna. Outside Khulna, you may need to pay the courier directly or prepay via bKash/Nagad first.'}
                 </p>
               </div>
@@ -324,7 +324,7 @@ export function CheckoutPage() {
           </div>
           <div className="mt-4 space-y-2 border-t border-neutral-100 pt-4 text-sm">
             <div className="flex justify-between"><span className="text-neutral-500">{tr('subtotalLabel')}</span><span className="font-bold">{formatTaka(subtotal)}</span></div>
-            <div className="flex justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="flex items-center gap-2"><span className="text-xs text-neutral-400 line-through">{formatTaka(120)}</span><span className="animate-text-glow text-sm font-black text-flame-600">(Offer only for —you a FREE 🚚)</span></span></div>
+            <div className="flex justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="flex items-center gap-2"><span className="text-xs text-neutral-400 line-through">{formatTaka(120)}</span><span className="animate-text-glow text-sm font-black text-flame-600">(Offer only for —YOU 🚚)</span></span></div>
             <div className="flex justify-between pt-2 text-lg"><span className="font-bold">{tr('total')}</span><span className="font-black text-flame-600">{formatTaka(total)}</span></div>
           </div>
           {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>}
