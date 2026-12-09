@@ -16,6 +16,7 @@ export interface Product {
   media_urls?: string[];
   rating: number;
   rating_count: number;
+  sold_count?: number;
   created_at: string;
 }
 
