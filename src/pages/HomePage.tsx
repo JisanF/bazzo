@@ -71,9 +71,18 @@ export function HomePage() {
 
   const flashProducts = products.filter((p) => p.flash_deal).slice(0, 4);
   const featured = products.filter((p) => p.featured).slice(0, 8);
-  const bestsellers = products.filter((p) => p.bestseller).slice(0, 8);
-  const newArrivals = products.filter((p) => p.new_arrival).slice(0, 8);
-
+    // Best sellers = most sold. Until 4 products have sales, it is filled with products you marked as best seller.
+  const bestsellers = (() => {
+    const sold = products.filter((p) => (p.sold_count ?? 0) > 0).sort((a, b) => (b.sold_count ?? 0) - (a.sold_count ?? 0));
+    const fill = sold.length < 4 ? products.filter((p) => p.bestseller && !sold.includes(p)) : [];
+    return [...sold, ...fill].slice(0, 8);
+  })();
+  const bestIds = new Set(bestsellers.map((p) => p.id));
+  // New arrivals = the newest products added, never repeating a best seller
+  const newArrivals = [...products]
+    .sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+    .filter((p) => !bestIds.has(p.id))
+    .slice(0, 8);
   const heroText = (b: Banner) => ({
     title: lang === 'bn' ? b.title_bn : b.title_en,
     subtitle: lang === 'bn' ? b.subtitle_bn : b.subtitle_en,
