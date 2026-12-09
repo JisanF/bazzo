@@ -216,7 +216,7 @@ export function ProductDetailPage() {
               disabled={!inStock}
               className="flex items-center justify-center gap-2 rounded-full bg-gradient-flame px-8 py-3.5 font-bold text-white shadow-lg shadow-orange-200 transition hover:opacity-90 disabled:opacity-40"
             >
-              <Zap size={21} className="text-flame-400" /> {tr('buyNow')}
+              <Zap size={24} className="text-flame-400" /> {tr('buyNow')}
             </button>
 
             <button
@@ -224,7 +224,7 @@ export function ProductDetailPage() {
               className={`rounded-full border-2 p-3 transition ${inWishlist ? 'border-flame-500 bg-flame-50 text-flame-600' : 'border-neutral-200 text-neutral-500 hover:border-flame-500 hover:text-flame-600'}`}
               aria-label="wishlist"
             >
-              <Heart size={18} fill={inWishlist ? 'currentColor' : 'red'} />
+              <Heart size={18} fill={inWishlist ? 'currentColor' : 'none'} />
             </button>
 
             <button
@@ -248,7 +248,7 @@ export function ProductDetailPage() {
               <ShieldCheck size={20} className="mt-0.5 shrink-0 text-mint-500" />
               <div>
                 <p className="text-sm font-bold text-ink">Authentic Product ✅</p>
-                <p className="text-xs text-neutral-500">100% genuine, checked before we dispatch 🔍</p>
+                <p className="text-xs text-neutral-500">100% genuine, checked before     we dispatch 🔍</p>
               </div>
             </div>
           </div>
