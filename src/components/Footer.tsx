@@ -137,11 +137,11 @@ export function Footer() {
             <span className="text-sm leading-none">💵</span>Cash
           </div>
         </div>
-      </div>   
-        <div className="mx-auto flex max-w-8xl flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-neutral-500 sm:flex-row">
+      </div>
+          <DeliveryRoad>
           <p>© {new Date().getFullYear()} Bazzo Bangladesh — {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
           <p>{lang === 'bn' ? 'আখিরাতের ভয়, সততাই আমাদের পথ' : 'Mindful of Akhirah, always honest.'}</p>
-        </div>
+        </DeliveryRoad>
       </div>
     </footer>
   );
