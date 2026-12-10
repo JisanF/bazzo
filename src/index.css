@@ -227,26 +227,34 @@
 .mailcard form:hover,
 .mailcard form:focus-within { box-shadow: 0 0 26px rgba(249,115,22,.45); }
 @supports (offset-path: inset(0)) {
-  .mailcard form::before {
+  .mailcard form::before,
+  .mailcard form::after {
     content: '';
     position: absolute;
     top: 0; left: 0;
-    width: 48px; height: 9px;
     pointer-events: none;
     offset-path: inset(2px round 14px);
     offset-anchor: 100% 50%;
     offset-rotate: auto;
-    transform-origin: 100% 50%;
+    animation: cometRun 7s linear infinite;
+  }
+  /* rocket head: bright nose with a very short flame (short, so it never sticks out at corners) */
+  .mailcard form::before {
+    width: 13px; height: 9px;
     background:
       radial-gradient(circle, #fff 0 2px, #fde68a 3px, rgba(251,191,36,0) 4.5px) right center / 9px 9px no-repeat,
-      linear-gradient(90deg, rgba(249,115,22,0), #f97316 75%, #fbbf24) left center / 100% 3px no-repeat;
+      linear-gradient(90deg, rgba(249,115,22,0), #f97316 85%) left center / 100% 3px no-repeat;
     filter: drop-shadow(0 0 4px rgba(249,115,22,.9));
-    animation: cometRun 3.6s linear infinite, cometFlame .18s ease-in-out infinite alternate;
+  }
+  /* small spark trailing right behind the head */
+  .mailcard form::after {
+    width: 6px; height: 6px;
+    background: radial-gradient(circle, rgba(251,146,60,.95) 0 1.5px, rgba(249,115,22,0) 3px);
+    animation-delay: .12s;
   }
 }
 @keyframes cometRun { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-@keyframes cometFlame { from { transform: scaleX(.8); } to { transform: scaleX(1.1); } }
-@media (prefers-reduced-motion: reduce) { .mailcard form::before { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mailcard form::before, .mailcard form::after { animation: none; } }
 
 /* ---- Contact card: background glow that pulses on/off like the Quick Links title ---- */
 @keyframes cardGlow {
