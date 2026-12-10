@@ -224,10 +224,10 @@
   box-shadow: -5px 0 16px rgba(34,211,238,.28), 5px 0 16px rgba(139,92,246,.28);
   transition: box-shadow .3s ease;
 }
-.mailcard form:hover,
-.mailcard form:focus-within { box-shadow: -6px 0 24px rgba(34,211,238,.5), 6px 0 24px rgba(139,92,246,.5); }
-.mail-ring { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); overflow: visible; pointer-events: none; }
-.mail-ring rect {
+.mailcard form { box-shadow: -5px 0 16px rgba(251,146,60,.35), 5px 0 16px rgba(234,88,12,.35); }
+.mailcard form:hover, .mailcard form:focus-within { box-shadow: -6px 0 24px rgba(251,146,60,.6), 6px 0 24px rgba(234,88,12,.6); }
+.mail-ring .mr1 { stroke: #ea580c; }
+.mail-ring .mr2 { stroke: #fb923c; }
   x: 1px; y: 1px;
   width: calc(100% - 2px); height: calc(100% - 2px);
   rx: 15px;
