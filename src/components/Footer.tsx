@@ -70,7 +70,7 @@ export function Footer() {
           </div>
           <Link
             to="/contact"
-            className="group mt-5 flex items-center gap-3 rounded-2xl border-2 border-orange-200 bg-white shadow-sm transition duration-300 hover:border-flame-400 hover:shadow-[0_0_24px_rgba(249,115,22,0.4)]"
+            className="group mt-5 flex items-center gap-3 rounded-2xl border-2 border-orange-200 bg-white animate-card-glow transition duration-300 hover:border-flame-400"
           >
             <span className="flex min-w-0 w-full items-center gap-3 rounded-[15px] bg-white p-3.5 transition group-hover:bg-orange-50">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-flame text-lg shadow-md shadow-orange-200 group-hover:scale-110 transition-transform">
