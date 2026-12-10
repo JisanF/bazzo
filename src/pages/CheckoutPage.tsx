@@ -324,7 +324,7 @@ export function CheckoutPage() {
           </div>
           <div className="mt-4 space-y-2 border-t border-neutral-100 pt-4 text-sm">
             <div className="flex justify-between"><span className="text-neutral-500">{tr('subtotalLabel')}</span><span className="font-bold">{formatTaka(subtotal)}</span></div>
-            <div className="flex justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="flex items-center gap-2"><span className="text-xs text-neutral-400 line-through">{formatTaka(120)}</span><span className="animate-text-glow text-sm font-black text-flame-600">(Offer only for     —YOU 🚚)</span></span></div>
+            <div className="flex justify-between"><span className="text-neutral-500">{tr('delivery')} ({form.district})</span><span className="flex items-center gap-2"><span className="text-xs text-neutral-400 line-through">{formatTaka(120)}</span><span className="animate-text-glow text-sm font-black text-flame-600">(Only for —YOU 🚚)</span></span></div>
             <div className="flex justify-between pt-2 text-lg"><span className="font-bold">{tr('total')}</span><span className="font-black text-flame-600">{formatTaka(total)}</span></div>
           </div>
           {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>}
