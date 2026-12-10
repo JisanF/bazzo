@@ -76,7 +76,7 @@ export default function DeliveryRoad({ children }: { children?: ReactNode }) {
         <path d={roadM} fill="none" stroke="#57534e" strokeWidth="15" strokeLinecap="round" />
         <path d={roadM} fill="none" stroke="#fde68a" strokeWidth="1.4" strokeDasharray="6 7" />
         <path d="M0 148 Q90 130 200 150 T400 144 V200 H0Z" fill="#ea580c" />
-        <Truck path={roadM} dur="14s" />
+        <Truck path={roadM} dur="17s" />
       </svg>
 
       {/* Desktop / tablet scene */}
@@ -102,7 +102,7 @@ export default function DeliveryRoad({ children }: { children?: ReactNode }) {
 
       {children && (
         <div
-          className="absolute inset-x-0 bottom-0 mx-auto flex max-w-6xl flex-col items-center justify-between gap-1 px-4 pb-3 text-center text-[11px] font-semibold text-white sm:flex-row sm:text-xs"
+          className="absolute inset-x-0 bottom-0 mx-auto flex max-w-6xl flex-col items-center justify-between gap-1 px-4 pb-3 text-center text-[9px] font-semibold text-white sm:flex-row sm:text-xs"
           style={{ textShadow: '0 1px 3px rgba(0,0,0,.45)' }}
         >
           {children}
