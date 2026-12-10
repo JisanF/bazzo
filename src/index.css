@@ -184,7 +184,9 @@
   }
 }
 
+
 .ig-grad path { fill: url(#igGrad); }
+
 
 @property --beam-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
 
@@ -208,84 +210,6 @@
 @keyframes beamSpin { to { --beam-angle: 360deg; } }
 @media (prefers-reduced-motion: reduce) {
   .beam::before, .beam::after { animation: none; }
-}
-
-
-/* ---- Mail card: double beam + pointer spotlight + sheen ---- */
-@property --beam-angle2 { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-
-.mailcard {
-  position: relative;
-  isolation: isolate;
-  border-radius: 1.25rem;
-  padding: 2px;
-  background: #fed7aa;
-  --mx: 50%;
-  --my: 40%;
-  transition: box-shadow .35s ease, transform .35s ease;
-  box-shadow: 0 6px 18px -8px rgba(249,115,22,.25);
-}
-.mailcard:hover,
-.mailcard:focus-within {
-  box-shadow: 0 14px 34px -10px rgba(249,115,22,.5), 0 0 22px rgba(236,72,153,.12);
-}
-.mailcard::before,
-.mailcard::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  padding: 2px;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-}
-.mailcard::before {
-  background: conic-gradient(from var(--beam-angle), transparent 0 55%, rgba(249,115,22,.3) 70%, #f97316 88%, #ec4899 100%);
-  animation: beamSpin 5s linear infinite;
-}
-.mailcard::after {
-  background: conic-gradient(from var(--beam-angle2), transparent 0 70%, rgba(250,204,21,.4) 85%, #facc15 100%);
-  animation: beamSpinRev 8s linear infinite;
-}
-@keyframes beamSpinRev { to { --beam-angle2: -360deg; } }
-
-.mailcard-inner {
-  position: relative;
-  overflow: hidden;
-  border-radius: calc(1.25rem - 2px);
-  padding: 1rem;
-  background: linear-gradient(145deg, #ffffff 0%, #fff7ed 60%, #ffedd5 100%);
-}
-/* pointer spotlight (shows on hover; on touch it glows from the middle while typing) */
-.mailcard-inner::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(220px circle at var(--mx) var(--my), rgba(251,146,60,.28), rgba(236,72,153,.08) 45%, transparent 70%);
-  opacity: 0;
-  transition: opacity .3s ease;
-  pointer-events: none;
-}
-.mailcard:hover .mailcard-inner::before,
-.mailcard:focus-within .mailcard-inner::before { opacity: 1; }
-/* slow light sheen that sweeps across the card */
-.mailcard-inner::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 38%, rgba(255,255,255,.75) 50%, transparent 62%);
-  background-size: 250% 100%;
-  background-position: 160% 0;
-  animation: mailSheen 6s ease-in-out infinite;
-  pointer-events: none;
-}
-@keyframes mailSheen { 0%, 55% { background-position: 160% 0; } 100% { background-position: -60% 0; } }
-.mailcard-inner > * { position: relative; z-index: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .mailcard::before, .mailcard::after, .mailcard-inner::after { animation: none; }
 }
 
 /* ---- Email box: 2 beams + glow ---- */
