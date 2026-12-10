@@ -11,7 +11,7 @@ import { CheckoutTrustBadges } from '../components/TrustBadges';
 
 const PAY_METHODS = [
   { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
-  { id: 'bkash', label: 'BKash', bn: 'বিকাশ' },
+  { id: 'bkash', label: 'BKash (recommended)', bn: 'বিকাশ (সেরা-পছন্দ)' },
   { id: 'nagad', label: 'Nagad', bn: 'নগদ' },
 ] as const;
 
