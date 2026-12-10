@@ -185,3 +185,27 @@
 }
 
 .ig-grad path { fill: url(#igGrad); }
+
+@property --beam-angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+
+.beam { position: relative; border-radius: 1rem; background: #fed7aa; }
+.beam::before,
+.beam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(from var(--beam-angle), transparent 0 55%, rgba(251,146,60,.25) 70%, #f97316 92%, #ec4899 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: beamSpin 4s linear infinite;
+  pointer-events: none;
+}
+.beam::after { filter: blur(7px); opacity: .75; }
+.beam > * { position: relative; z-index: 1; }
+@keyframes beamSpin { to { --beam-angle: 360deg; } }
+@media (prefers-reduced-motion: reduce) {
+  .beam::before, .beam::after { animation: none; }
+}
