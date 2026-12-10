@@ -212,7 +212,7 @@
   .beam::before, .beam::after { animation: none; }
 }
 
-/* ---- Email box: short light dashes running round the border + cyan/violet glow ---- */
+/* ---- Email box: short light dashes running round the border + orange glow ---- */
 .mailcard, .mailcard-inner { padding: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
 .mailcard .soft-float { display: none; }
 .mailcard form {
@@ -221,13 +221,13 @@
   border: 2px solid #fed7aa;
   border-radius: 1rem;
   background: #fff;
-  box-shadow: -5px 0 16px rgba(34,211,238,.28), 5px 0 16px rgba(139,92,246,.28);
+  box-shadow: -5px 0 16px rgba(251,146,60,.35), 5px 0 16px rgba(234,88,12,.35);
   transition: box-shadow .3s ease;
 }
-.mailcard form { box-shadow: -5px 0 16px rgba(251,146,60,.35), 5px 0 16px rgba(234,88,12,.35); }
-.mailcard form:hover, .mailcard form:focus-within { box-shadow: -6px 0 24px rgba(251,146,60,.6), 6px 0 24px rgba(234,88,12,.6); }
-.mail-ring .mr1 { stroke: #ea580c; }
-.mail-ring .mr2 { stroke: #fb923c; }
+.mailcard form:hover,
+.mailcard form:focus-within { box-shadow: -6px 0 24px rgba(251,146,60,.6), 6px 0 24px rgba(234,88,12,.6); }
+.mail-ring { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); overflow: visible; pointer-events: none; }
+.mail-ring rect {
   x: 1px; y: 1px;
   width: calc(100% - 2px); height: calc(100% - 2px);
   rx: 15px;
@@ -236,8 +236,8 @@
   stroke-linecap: round;
   animation: ringRun 10s linear infinite;
 }
-.mail-ring .mr1 { stroke: #8b5cf6; stroke-dasharray: 26 1200; }
-.mail-ring .mr2 { stroke: #3b82f6; stroke-dasharray: 22 1200; animation-delay: -3.4s; }
+.mail-ring .mr1 { stroke: #ea580c; stroke-dasharray: 26 1200; }
+.mail-ring .mr2 { stroke: #fb923c; stroke-dasharray: 22 1200; animation-delay: -3.4s; }
 @keyframes ringRun { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1226; } }
 @media (prefers-reduced-motion: reduce) { .mail-ring rect { animation: none; } }
 
