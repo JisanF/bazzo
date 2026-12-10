@@ -287,3 +287,42 @@
 @media (prefers-reduced-motion: reduce) {
   .mailcard::before, .mailcard::after, .mailcard-inner::after { animation: none; }
 }
+
+/* ---- Email box: 2 beams + glow ---- */
+.mailcard, .mailcard-inner { padding: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.mailcard .soft-float { display: none; }
+.mailcard form {
+  position: relative;
+  overflow: visible !important;
+  border: 2px solid #fed7aa;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 0 14px rgba(249,115,22,.2);
+  transition: box-shadow .3s ease;
+}
+.mailcard form:hover,
+.mailcard form:focus-within { box-shadow: 0 0 28px rgba(249,115,22,.45), 0 0 14px rgba(34,211,238,.3); }
+.mailcard form::before,
+.mailcard form::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  padding: 2px;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: beamSpin 4.5s linear infinite;
+}
+.mailcard form::before {
+  background: conic-gradient(from var(--beam-angle), transparent 0 62%, rgba(236,72,153,.35) 78%, #f97316 92%, #ec4899 100%);
+  filter: drop-shadow(0 0 4px rgba(236,72,153,.6));
+}
+.mailcard form::after {
+  background: conic-gradient(from calc(var(--beam-angle) + 180deg), transparent 0 62%, rgba(34,211,238,.35) 78%, #22d3ee 92%, #6366f1 100%);
+  filter: drop-shadow(0 0 4px rgba(34,211,238,.6));
+}
+@media (prefers-reduced-motion: reduce) {
+  .mailcard form::before, .mailcard form::after { animation: none; }
+}
