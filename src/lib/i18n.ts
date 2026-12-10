@@ -4,7 +4,7 @@ const dict = {
   // nav / header
   home: { en: 'Home', bn: 'হোম' },
   shop: { en: 'Shop', bn: 'শপ' },
-  about: { en: 'About us', bn: 'আমাদের সম্পর্কে' },
+  about: { en: 'About', bn: 'আমাদের সম্পর্কে' },
   contact: { en: 'Contact Us', bn: 'যোগাযোগ করুন' },
   contactCta: { en: '📞 Contact Us — we reply fast!', bn: '📞 যোগাযোগ করুন — দ্রুত উত্তর পাবেন!' },
   faq: { en: 'FAQ', bn: 'সাধারণ প্রশ্ন' },
