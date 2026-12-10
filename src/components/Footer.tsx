@@ -78,7 +78,7 @@ export function Footer() {
               </span>
               <span className="min-w-0">
                 <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{lang === 'bn' ? 'যোগাযোগ দরকার?' : 'Contact us?'}</span>
-                <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? 'কল, WhatsApp, ইমেইল বা <br /> মেসেজ — ২৪ ঘন্টা' : 'Call, WhatsApp, email or <br /> message — 24H'}</span>
+                <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? <>কল, WhatsApp, ইমেইল বা <br /> মেসেজ — ২৪ ঘন্টা</> : <>Call, WhatsApp, email or <br /> message — 24H</>}</span>
               </span>
             </span>
           </Link>
@@ -99,6 +99,7 @@ export function Footer() {
                   <h4 className="animate-text-glow text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
                 </div>
                 <form onSubmit={subscribe} className="flex h-12 min-w-0 w-full overflow-hidden rounded-xl border border-orange-200 bg-white p-1 shadow-inner transition focus-within:border-flame-500">
+                  <svg className="mail-ring" aria-hidden="true"><rect className="mr1" /><rect className="mr2" /></svg>
                   <input
                     type="email"
                     required
