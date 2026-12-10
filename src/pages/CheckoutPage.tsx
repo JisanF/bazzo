@@ -269,7 +269,7 @@ export function CheckoutPage() {
 
             {payment === 'cod' && (
               <div className="mt-4 flex items-start gap-3 rounded-xl border border-orange-200 bg-orange-50 p-4">
-                <span aria-hidden="true" className="text-lg leading-none">🚚</span>
+                <span aria-hidden="true" className="text-lg leading-none">⚠️</span>
                 <p className="text-xs font-semibold leading-relaxed text-orange-800">
                   {lang === 'bn'
                     ? 'ক্যাশ অন ডেলিভারি শুধুমাত্র খুলনার ভিতরে দেওয়া হয়। খুলনার বাইরে কুরিয়ারের কাছে টাকা পরিশোধ করতে হতে পারে, অথবা আগে বিকাশ/নগদে পেমেন্ট করতে হবে।'
