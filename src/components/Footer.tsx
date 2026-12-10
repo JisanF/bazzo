@@ -78,7 +78,7 @@ export function Footer() {
               </span>
               <span className="min-w-0">
                 <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{lang === 'bn' ? 'যোগাযোগ দরকার?' : 'Contact us?'}</span>
-                <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? 'কল, WhatsApp, ইমেইল বা মেসেজ — ২৪ ঘন্টা' : 'Call, WhatsApp, email or message — 24H'}</span>
+                <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? 'কল, WhatsApp, ইমেইল বা <br /> মেসেজ — ২৪ ঘন্টা' : 'Call, WhatsApp, email or <br /> message — 24H'}</span>
               </span>
             </span>
           </Link>
