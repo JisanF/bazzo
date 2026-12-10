@@ -248,7 +248,7 @@ export function ProductDetailPage() {
               <ShieldCheck size={20} className="mt-0.5 shrink-0 text-mint-500" />
               <div>
                 <p className="text-sm font-bold text-ink">Authentic Product ✅</p>
-                <p className="text-xs text-neutral-500">100% genuine, checked before     we dispatch 🔍</p>
+                <p className="text-xs text-neutral-500">100% genuine, <br/> checked before we dispatch 🔍</p>
               </div>
             </div>
           </div>
