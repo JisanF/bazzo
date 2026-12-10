@@ -77,34 +77,6 @@ export function Footer() {
               </span>
             </span>
           </Link>
-          <div className="mt-8">
-            <h4 className="animate-text-glow mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
-            <div className="beam w-full max-w-md rounded-2xl p-[2px] shadow-sm">
-              <form onSubmit={subscribe} className="flex h-12 min-w-0 w-full overflow-hidden rounded-[15px] bg-white p-1">
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(event) => { setEmail(event.target.value); setSubscribeState('idle'); }}
-                  placeholder={lang === 'bn' ? 'আপনার ইমেইল' : 'Your email address'}
-                  className="bare-field min-w-0 flex-1 overflow-hidden bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-neutral-400"
-                  aria-label={lang === 'bn' ? 'ইমেইল ঠিকানা' : 'Email address'}
-                />
-                <button type="submit" disabled={subscribeState === 'loading'} className="flex shrink-0 items-center justify-center rounded-xl bg-gradient-flame px-3 py-2 text-white transition hover:opacity-90 disabled:opacity-60" aria-label="Subscribe">
-                  {subscribeState === 'loading' ? <Loader2 size={17} className="animate-spin" /> : <ArrowRight size={17} />}
-                </button>
-              </form>
-            </div>
-            <p className={`mt-2 text-xs font-semibold ${subscribeState === 'error' ? 'text-red-600' : 'text-mint-600'}`}>
-              {subscribeState === 'success'
-                ? (lang === 'bn' ? 'সাবস্ক্রাইব সফল! আপনার ইমেইলে একটি স্বাগতম বার্তা পাঠানো হয়েছে।' : 'Subscribed! A welcome message is on its way to your inbox.')
-                : subscribeState === 'error'
-                  ? (lang === 'bn' ? 'আবার চেষ্টা করুন।' : 'Please try again.')
-                  : ''}
-            </p>
-          </div>
-        </div>
-
         <div>
           <h4 className="animate-text-glow mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}</h4>
           <ul className="space-y-2.5">
@@ -114,7 +86,35 @@ export function Footer() {
           </ul>
         </div>
       </div>
-
+<div>
+  <h4 className="animate-text-glow mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
+  <div className="beam w-full max-w-md rounded-2xl p-[2px] shadow-sm">
+    <form onSubmit={subscribe} className="flex h-12 min-w-0 w-full overflow-hidden rounded-[15px] bg-white p-1">
+      <input
+        type="email"
+        required
+        value={email}
+        onChange={(event) => { setEmail(event.target.value); setSubscribeState('idle'); }}
+        placeholder={lang === 'bn' ? 'আপনার ইমেইল' : 'Your email address'}
+        className="bare-field min-w-0 flex-1 overflow-hidden bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-neutral-400"
+        aria-label={lang === 'bn' ? 'ইমেইল ঠিকানা' : 'Email address'}
+      />
+      <button type="submit" disabled={subscribeState === 'loading'} className="flex shrink-0 items-center justify-center rounded-xl bg-gradient-flame px-3 py-2 text-white transition hover:opacity-90 disabled:opacity-60" aria-label="Subscribe">
+        {subscribeState === 'loading' ? <Loader2 size={17} className="animate-spin" /> : <ArrowRight size={17} />}
+      </button>
+    </form>
+  </div>
+  <p className="mt-2 text-center text-[11px] font-medium text-neutral-500">
+    {lang === 'bn' ? 'কোনো স্প্যাম নয় — শুধু আপনার কাজে লাগবে সুবিধা।' : 'No spam — only benefits that help you.'}
+  </p>
+  <p className={`mt-1 text-xs font-semibold ${subscribeState === 'error' ? 'text-red-600' : 'text-mint-600'}`}>
+    {subscribeState === 'success'
+      ? (lang === 'bn' ? 'সাবস্ক্রাইব সফল! আপনার ইমেইলে একটি স্বাগতম বার্তা পাঠানো হয়েছে।' : 'Subscribed! A welcome message is on its way to your inbox.')
+      : subscribeState === 'error'
+        ? (lang === 'bn' ? 'আবার চেষ্টা করুন।' : 'Please try again.')
+        : ''}
+  </p>
+</div>
       <div className="border-t border-orange-100">
                  <div className="mx-auto max-w-md px-4 pb-5 pt-4 text-center">
         <style>{`@keyframes payGlow{0%,100%{text-shadow:0 0 4px #86efac}50%{text-shadow:0 0 12px #22c55e,0 0 22px #22c55e}}`}</style>
