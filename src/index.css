@@ -212,7 +212,7 @@
   .beam::before, .beam::after { animation: none; }
 }
 
-/* ---- Email box: rocket comet + glow ---- */
+/* ---- Email box: short light dashes running round the border + cyan/violet glow ---- */
 .mailcard, .mailcard-inner { padding: 0; background: none; box-shadow: none; border-radius: 0; overflow: visible; }
 .mailcard .soft-float { display: none; }
 .mailcard form {
@@ -221,40 +221,25 @@
   border: 2px solid #fed7aa;
   border-radius: 1rem;
   background: #fff;
-  box-shadow: 0 0 14px rgba(249,115,22,.2);
+  box-shadow: -5px 0 16px rgba(34,211,238,.28), 5px 0 16px rgba(139,92,246,.28);
   transition: box-shadow .3s ease;
 }
 .mailcard form:hover,
-.mailcard form:focus-within { box-shadow: 0 0 26px rgba(249,115,22,.45); }
-@supports (offset-path: inset(0)) {
-  .mailcard form::before,
-  .mailcard form::after {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    pointer-events: none;
-    offset-path: inset(2px round 14px);
-    offset-anchor: 100% 50%;
-    offset-rotate: auto;
-    animation: cometRun 7s linear infinite;
-  }
-  /* rocket head: bright nose with a very short flame (short, so it never sticks out at corners) */
-  .mailcard form::before {
-    width: 13px; height: 9px;
-    background:
-      radial-gradient(circle, #fff 0 2px, #fde68a 3px, rgba(251,191,36,0) 4.5px) right center / 9px 9px no-repeat,
-      linear-gradient(90deg, rgba(249,115,22,0), #f97316 85%) left center / 100% 3px no-repeat;
-    filter: drop-shadow(0 0 4px rgba(249,115,22,.9));
-  }
-  /* small spark trailing right behind the head */
-  .mailcard form::after {
-    width: 6px; height: 6px;
-    background: radial-gradient(circle, rgba(251,146,60,.95) 0 1.5px, rgba(249,115,22,0) 3px);
-    animation-delay: .12s;
-  }
+.mailcard form:focus-within { box-shadow: -6px 0 24px rgba(34,211,238,.5), 6px 0 24px rgba(139,92,246,.5); }
+.mail-ring { position: absolute; inset: -2px; width: calc(100% + 4px); height: calc(100% + 4px); overflow: visible; pointer-events: none; }
+.mail-ring rect {
+  x: 1px; y: 1px;
+  width: calc(100% - 2px); height: calc(100% - 2px);
+  rx: 15px;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: ringRun 10s linear infinite;
 }
-@keyframes cometRun { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-@media (prefers-reduced-motion: reduce) { .mailcard form::before, .mailcard form::after { animation: none; } }
+.mail-ring .mr1 { stroke: #8b5cf6; stroke-dasharray: 26 1200; }
+.mail-ring .mr2 { stroke: #3b82f6; stroke-dasharray: 22 1200; animation-delay: -3.4s; }
+@keyframes ringRun { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1226; } }
+@media (prefers-reduced-motion: reduce) { .mail-ring rect { animation: none; } }
 
 /* ---- Contact card: background glow that pulses on/off like the Quick Links title ---- */
 @keyframes cardGlow {
