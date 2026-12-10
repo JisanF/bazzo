@@ -71,8 +71,8 @@ export function CheckoutPage() {
   const settings = useSettings();
   const navigate = useNavigate();
 
-  const [form, setForm] = useState({ phone: '', address: '', district: 'Khulna', note: '' });
-  const [payment, setPayment] = useState<PaymentMethod>('cod');
+  const [form, setForm] = useState({ phone: '', address: '', district: 'Dhaka', note: '' });
+  const [payment, setPayment] = useState<PaymentMethod>('bkash');
   const [screenshot, setScreenshot] = useState<ScreenshotUpload | null>(null);
   const [reading, setReading] = useState(false);
   const [placing, setPlacing] = useState(false);
