@@ -143,7 +143,7 @@ type Walker = { s: number; b: number; dur: number; dir: 1 | -1; row: number; loo
 // Most people are in front (clear), a few in the middle and far rows (blurred and faded).
 const makeCrowd = (n: number): Walker[] =>
   Array.from({ length: n }, (_, i) => {
-    const row = [0, 0, 1, 0, 2, 0, 1, 0, 0, 2][i % 10]; // 6 of 10 people are in front
+    const row = [0, 1, 2, 0, 1, 2, 0, 1, 2, 0][i % 10];
     const r = (i * 0.618) % 1;
     return {
       row,
@@ -173,7 +173,7 @@ export default function FooterCrowd() {
 
   const mobile = useMedia('(max-width: 639px)');
   const reduced = useMedia('(prefers-reduced-motion: reduce)');
-  const count = mobile ? 14 : 42;       // fewer people on phones
+  const count = mobile ? 9 : 34;       // fewer people on phones
   const maxBubbles = mobile ? 1 : 3;   // and fewer labels at once
   const [crowd, setCrowd] = useState<Walker[]>(() => makeCrowd(42));
   const walkers = crowd.slice(0, count);
