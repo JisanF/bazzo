@@ -102,12 +102,28 @@ export default function FooterCrowd() {
               animationDelay: `${-(((i * 0.618) % 1) * w.dur).toFixed(2)}s`,
               animationDirection: w.dir > 0 ? 'normal' : 'reverse',
             }}
-          >
-            {activeMap.has(i) && (
-              <div className="fc-tag" key={activeMap.get(i)!.id}>
-                <span>{tags[activeMap.get[STRIPPED 84 bytes]"-55 -56 110 182" style={{ transform: `scaleX(${w.dir})` }}>
-              <Person kind={w.kind} delay={(i % 5) * 0.27} />
-            </svg>
+          {WALKERS.map((w, i) => {
+  const pop = activeMap.get(i);
+  return (
+    <div
+      key={i}
+      className="fc-walker"
+      style={{
+        ['--s' as string]: w.s,
+        bottom: w.b,
+        zIndex: Math.round(w.s * 10),
+        animationDuration: `${w.dur}s`,
+        animationDelay: `${-(((i * 0.618) % 1) * w.dur).toFixed(2)}s`,
+        animationDirection: w.dir > 0 ? 'normal' : 'reverse',
+      }}
+    >
+      {pop && (
+        <div className="fc-tag"[STRIPPED 102 bytes]"-55 -56 110 182" style={{ transform: `scaleX(${w.dir})` }}>
+        <Person kind={w.kind} delay={(i % 5) * 0.27} />
+      </svg>
+    </div>
+  );
+})}
           </div>
         ))}
       </div>
