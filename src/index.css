@@ -271,7 +271,7 @@
   will-change: transform;
 }
 .mail-ring::before { background: linear-gradient(90deg, transparent, #ea580c, transparent); }
-.mail-ring::after { background: linear-gradient(90deg, transparent, #fb923c, transparent); animation-duration: 11s; animation-delay: -4s; }
+.mail-ring::after { background: linear-gradient(90deg, transparent, #fb923c, transparent); animation-duration: 14s; animation-delay: -4s; }
 @keyframes ringTravel {
   0%      { transform: translate(0,1.5px) translate(-50%,-50%) rotate(0deg); }
   42%     { transform: translate(calc(100cqw + 6px),1.5px) translate(-50%,-50%) rotate(0deg); }
@@ -281,14 +281,7 @@
   92%     { transform: translate(0,calc(100cqh + 4.5px)) translate(-50%,-50%) rotate(180deg); }
   92.01%  { transform: translate(1.5px,calc(100cqh + 6px)) translate(-50%,-50%) rotate(270deg); }
   100%    { transform: translate(1.5px,0) translate(-50%,-50%) rotate(270deg); }
-}
-  42.01%  { left: calc(100% - 1.5px); top: 0;               transform: translate(-50%,-50%) rotate(90deg); }
-  50%     { left: calc(100% - 1.5px); top: 100%;            transform: translate(-50%,-50%) rotate(90deg); }
-  50.01%  { left: 100%;            top: calc(100% - 1.5px); transform: translate(-50%,-50%) rotate(180deg); }
-  92%     { left: 0;               top: calc(100% - 1.5px); transform: translate(-50%,-50%) rotate(180deg); }
-  92.01%  { left: 1.5px;           top: 100%;               transform: translate(-50%,-50%) rotate(270deg); }
-  100%    { left: 1.5px;           top: 0;                  transform: translate(-50%,-50%) rotate(270deg); }
-}
+
 @media (prefers-reduced-motion: reduce) { .mail-ring::before, .mail-ring::after, .mailcard form::before { animation: none; } }
 
 /* ---- Contact card: deep-orange background glow that pulses on/off like the Quick Links title ---- */
@@ -297,5 +290,5 @@
 .animate-card-glow::before {
   content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
   box-shadow: 0 0 16px rgba(234,88,12,.55), 0 0 34px rgba(234,88,12,.3);
-  opacity: 0; will-change: opacity; animation: cardGlow 1.8s ease-in-out infinite;
+  opacity: 0; will-change: opacity; animation: cardGlow 2.8s ease-in-out infinite;
 }
