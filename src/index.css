@@ -281,7 +281,7 @@
   92%     { transform: translate(0,calc(100cqh + 4.5px)) translate(-50%,-50%) rotate(180deg); }
   92.01%  { transform: translate(1.5px,calc(100cqh + 6px)) translate(-50%,-50%) rotate(270deg); }
   100%    { transform: translate(1.5px,0) translate(-50%,-50%) rotate(270deg); }
-
+}
 @media (prefers-reduced-motion: reduce) { .mail-ring::before, .mail-ring::after, .mailcard form::before { animation: none; } }
 
 /* ---- Contact card: deep-orange background glow that pulses on/off like the Quick Links title ---- */
