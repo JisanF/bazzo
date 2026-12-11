@@ -39,8 +39,8 @@ const REFUND_SECTIONS: Section[] = [
   {
     t: 'How to Request a Refund',
     bnT: 'রিফান্ড চাইভাবে নেবেন',
-    a: 'Call or WhatsApp us at +8801344224546 within 7 days, With your order details and a photo of the product. Our team responds within 24 hours.',
-    bnA: '৭ দিনের মধ্যে +৮৮০১৩৪৪২২৪৫৪৬ নম্বরে কল বা WhatsApp করুন, এ অর্ডারের বিবরণ ও পণ্যের ছবি পাঠান। ২৪ ঘণ্টার মধ্যে উত্তর পাবেন।',
+    a: 'Call or WhatsApp us at 01344224546 within 5 days, With your order details and a photo of the product. Our team responds within 24 hours.',
+    bnA: '৫ দিনের মধ্যে ০১৩৪৪২২৪৫৪৬ নম্বরে কল বা WhatsApp করুন, এ অর্ডারের বিবরণ ও পণ্যের ছবি পাঠান। ২৪ ঘণ্টার মধ্যে উত্তর পাবেন।',
   },
   {
     t: 'How You Get Your Money Back',
@@ -174,8 +174,8 @@ const MARKETING_SECTIONS: Section[] = [
   {
     t: 'Talk to Us',
     bnT: 'কথা বলুন',
-    a: 'Call or WhatsApp +8801344224546, email bazzobd@gmail.com, or message us on Facebook or TikTok @bazzobd. Tell us your goal and budget — we will send a proposal within 48 hours.',
-    bnA: 'কল বা WhatsApp করুন +৮৮০১৩৪৪২২৪৫৪৬ নম্বরে, ইমেইল করুন bazzobd@gmail.com এ, অথবা Facebook বা TikTok @bazzobd এ মেসেজ দিন। আপনার লক্ষ্য ও বাজেট জানান — ৪৮ ঘণ্টার মধ্যে প্রস্তাব পাঠাব।',
+    a: 'Call or WhatsApp 01344224546, email bazzobd@gmail.com, or message us on Facebook or TikTok @bazzobd. Tell us your goal and budget — we will send a proposal within 24 hours.',
+    bnA: 'কল বা WhatsApp করুন ০১৩৪৪২২৪৫৪৬ নম্বরে, ইমেইল করুন bazzobd@gmail.com এ, অথবা Facebook বা TikTok @bazzobd এ মেসেজ দিন। আপনার লক্ষ্য ও বাজেট জানান — ২৪ ঘণ্টার মধ্যে প্রস্তাব পাঠাব।',
   },
 ];
 
