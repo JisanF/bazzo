@@ -1,24 +1,22 @@
 import { useEffect, useState } from 'react';
 import { useStore } from '../context/StoreContext';
 
-/* Put <FooterCrowd /> as the first thing inside <footer> in Footer.tsx */
-
 const EN = ['Visiting the site', 'Buying a product', 'Watching an item', 'Adding to cart', 'Paying with bKash', 'Tracking an order', 'Hunting a deal'];
 const BN = ['সাইট ঘুরে দেখছেন', 'পণ্য কিনছেন', 'পণ্য দেখছেন', 'কার্টে যোগ করছেন', 'বিকাশে পেমেন্ট করছেন', 'অর্ডার ট্র্যাক করছেন', 'অফার খুঁজছেন'];
 
 const W = '#fff';
 const OUT = '#111';
 
-function Person({ kind, delay }: { kind: number; delay: number }) {
+function Person({ kind, delay }: any) {
   const stripes = kind === 1 || kind === 4;
   return (
     <g>
-      <g className="fc-bob" style={{ animationDelay: `${delay}s` }}>
+      <g className="fc-bob" style={{ animationDelay: delay + 's' }}>
         {kind === 0 && <circle cx="0" cy="-8" r="46" fill="#000" stroke={OUT} strokeWidth="3" />}
         {kind === 2 && <path d="M-34,-6 C-34,-46 34,-46 34,-6 C34,30 40,60 40,80 L-40,80 C-40,60 -34,30 -34,-6Z" fill="#000" stroke={OUT} strokeWidth="3" />}
         {kind === 4 && <circle cx="0" cy="-42" r="12" fill="#000" stroke={OUT} strokeWidth="3" />}
         <path d="M-50,120 C-50,52 -28,38 0,38 C28,38 50,52 50,120Z" fill="#000" stroke={OUT} strokeWidth="3" />
-        {stripes && [58, 72, 86, 100].map((yy) => <path key={yy} d={`M-46,${yy} H46`} stroke={W} strokeWidth="3" />)}
+        {stripes && [58, 72, 86, 100].map((yy) => <path key={yy} d={'M-46,' + yy + ' H46'} stroke={W} strokeWidth="3" />)}
         {kind === 3 && <path d="M-14,40 L0,64 L14,40" fill="none" stroke={W} strokeWidth="3" />}
         <rect x="-8" y="22" width="16" height="20" fill="#000" stroke={OUT} strokeWidth="3" />
         <ellipse cx="0" cy="0" rx="27" ry="30" fill="#000" stroke={OUT} strokeWidth="3" />
@@ -59,47 +57,46 @@ const WALKERS = [
 export default function FooterCrowd() {
   const { lang } = useStore();
   const tags = lang === 'bn' ? BN : EN;
-  const [active, setActive] = useState<{ walker: number; tag: number; id: number }[]>([]);
+  const [active, setActive] = useState<any>({});
 
   useEffect(() => {
-    const pickRandom = () => {
+    const pick = () => {
       const isMobile = typeof window !== 'undefined' && window.innerWidth < 640;
       const count = isMobile ? 1 : 2;
-      const shuffled = [...WALKERS.keys()].sort(() => Math.random() - 0.5).slice(0, count);
-      setActive(shuffled.map((walker) => ({
-        walker,
-        tag: Math.floor(Math.random() * tags.length),
-        id: Date.now() + Math.random(),
-      })));
+      const all = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+      for (let i = all.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = all[i]; all[i] = all[j]; all[j] = tmp;
+      }
+      const next: any = {};
+      all.slice(0, count).forEach((walker) => {
+        next[walker] = { tag: Math.floor(Math.random() * tags.length), id: Date.now() + Math.random() };
+      });
+      setActive(next);
     };
-    pickRandom();
-    const id = setInterval(pickRandom, 2400);
-    return () => clearInterval(id);
-  }, [tags.length, lang]);
-
-  const activeMap = new Map(active.map((a) => [a.walker, a]));
+    pick();
+    const timer = setInterval(pick, 2400);
+    return () => clearInterval(timer);
+  }, [lang]);
 
   return (
     <section className="fc" aria-hidden="true">
       <style>{CSS}</style>
       <div className="fc-walkers">
         {WALKERS.map((w, i) => {
-          const pop = activeMap.get(i);
+          const pop = active[i];
+          const styleObj: any = {
+            '--s': w.s,
+            bottom: w.b,
+            zIndex: Math.round(w.s * 10),
+            animationDuration: w.dur + 's',
+            animationDelay: (-(((i * 0.618) % 1) * w.dur).toFixed(2)) + 's',
+            animationDirection: w.dir > 0 ? 'normal' : 'reverse',
+          };
           return (
-            <div
-              key={i}
-              className="fc-walker"
-              style={{
-                ['--s' as string]: w.s,
-                bottom: w.b,
-                zIndex: Math.round(w.s * 10),
-                animationDuration: `${w.dur}s`,
-                animationDelay: `${-(((i * 0.618) % 1) * w.dur).toFixed(2)}s`,
-                animationDirection: w.dir > 0 ? 'normal' : 'reverse',
-              }}
-            >
+            <div key={i} className="fc-walker" style={styleObj}>
               {pop && (
-                <div className="fc-tag"[STRIPPED 134 bytes]"-55 -56 110 182" style={{ transform: `scaleX(${w.dir})` }}>
+                <div className="fc-tag"[STRIPPED 134 bytes]"-55 -56 110 182" style={{ transform: 'scaleX(' + w.dir + ')' }}>
                 <Person kind={w.kind} delay={(i % 5) * 0.27} />
               </svg>
             </div>
@@ -115,7 +112,7 @@ const CSS = `
 .fc-walkers{position:relative;height:200px;container-type:inline-size}
 @media(min-width:900px){.fc-walkers{height:230px}}
 .fc-walker{position:absolute;left:0;width:calc(80px * var(--s));display:flex;flex-direction:column;align-items:center;animation:fcWalk linear infinite;will-change:transform}
-.fc-walker svg{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 2px 0 rgba(0,0,0,0.04))}
+.fc-walker svg{display:block;width:100%;height:auto;overflow:visible}
 .fc-tag{display:flex;flex-direction:column;align-items:center;margin-bottom:2px;animation:fcPop .45s cubic-bezier(.2,1.4,.4,1) both}
 .fc-tag span{white-space:nowrap;font:700 10.5px/1 Poppins,system-ui,sans-serif;color:#fff;padding:5px 9px;border-radius:999px;background:linear-gradient(135deg,#FB7C3C,#C93F08);box-shadow:0 4px 14px rgba(249,106,31,.45)}
 .fc-tag i{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #D9490B}
