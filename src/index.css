@@ -235,12 +235,20 @@
   border: 2px solid #fed7aa;
   border-radius: 1rem;
   background: #fff;
+  box-shadow: -4px 0 12px rgba(250,204,21,.25), 4px 0 12px rgba(251,146,60,.25);
+}
+.mailcard form::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: -6px 0 24px rgba(250,204,21,.6), 6px 0 24px rgba(251,146,60,.6);
+  opacity: 0;
+  will-change: opacity;
   animation: mailGlow 2.2s ease-in-out infinite;
 }
-@keyframes mailGlow {
-  0%, 100% { box-shadow: -4px 0 12px rgba(250,204,21,.25), 4px 0 12px rgba(251,146,60,.25); }
-  50% { box-shadow: -6px 0 24px rgba(250,204,21,.6), 6px 0 24px rgba(251,146,60,.6); }
-}
+@keyframes mailGlow { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 .mail-ring {
   position: absolute;
   inset: -2px;
@@ -251,6 +259,7 @@
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
+  container-type: size;
 }
 .mail-ring::before,
 .mail-ring::after {
@@ -259,12 +268,20 @@
   left: 0; top: 0;
   width: 70px; height: 7px;
   animation: ringTravel 8s linear infinite;
+  will-change: transform;
 }
 .mail-ring::before { background: linear-gradient(90deg, transparent, #ea580c, transparent); }
 .mail-ring::after { background: linear-gradient(90deg, transparent, #fb923c, transparent); animation-duration: 11s; animation-delay: -4s; }
 @keyframes ringTravel {
-  0%      { left: 0;               top: 1.5px;              transform: translate(-50%,-50%) rotate(0deg); }
-  42%     { left: 100%;            top: 1.5px;              transform: translate(-50%,-50%) rotate(0deg); }
+  0%      { transform: translate(0,1.5px) translate(-50%,-50%) rotate(0deg); }
+  42%     { transform: translate(calc(100cqw + 6px),1.5px) translate(-50%,-50%) rotate(0deg); }
+  42.01%  { transform: translate(calc(100cqw + 4.5px),0) translate(-50%,-50%) rotate(90deg); }
+  50%     { transform: translate(calc(100cqw + 4.5px),calc(100cqh + 6px)) translate(-50%,-50%) rotate(90deg); }
+  50.01%  { transform: translate(calc(100cqw + 6px),calc(100cqh + 4.5px)) translate(-50%,-50%) rotate(180deg); }
+  92%     { transform: translate(0,calc(100cqh + 4.5px)) translate(-50%,-50%) rotate(180deg); }
+  92.01%  { transform: translate(1.5px,calc(100cqh + 6px)) translate(-50%,-50%) rotate(270deg); }
+  100%    { transform: translate(1.5px,0) translate(-50%,-50%) rotate(270deg); }
+}
   42.01%  { left: calc(100% - 1.5px); top: 0;               transform: translate(-50%,-50%) rotate(90deg); }
   50%     { left: calc(100% - 1.5px); top: 100%;            transform: translate(-50%,-50%) rotate(90deg); }
   50.01%  { left: 100%;            top: calc(100% - 1.5px); transform: translate(-50%,-50%) rotate(180deg); }
@@ -272,11 +289,13 @@
   92.01%  { left: 1.5px;           top: 100%;               transform: translate(-50%,-50%) rotate(270deg); }
   100%    { left: 1.5px;           top: 0;                  transform: translate(-50%,-50%) rotate(270deg); }
 }
-@media (prefers-reduced-motion: reduce) { .mail-ring::before, .mail-ring::after, .mailcard form { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .mail-ring::before, .mail-ring::after, .mailcard form::before { animation: none; } }
 
 /* ---- Contact card: deep-orange background glow that pulses on/off like the Quick Links title ---- */
-@keyframes cardGlow {
-  0%, 100% { box-shadow: 0 0 6px rgba(234,88,12,.25), 0 0 14px rgba(234,88,12,.12); }
-  50% { box-shadow: 0 0 16px rgba(234,88,12,.55), 0 0 34px rgba(234,88,12,.3); }
+@keyframes cardGlow { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.animate-card-glow { position: relative; box-shadow: 0 0 6px rgba(234,88,12,.25), 0 0 14px rgba(234,88,12,.12); }
+.animate-card-glow::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 16px rgba(234,88,12,.55), 0 0 34px rgba(234,88,12,.3);
+  opacity: 0; will-change: opacity; animation: cardGlow 1.8s ease-in-out infinite;
 }
-.animate-card-glow { animation: cardGlow 1.8s ease-in-out infinite; }
