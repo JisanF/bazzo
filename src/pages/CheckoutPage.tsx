@@ -8,6 +8,7 @@ import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { Loader2, ArrowLeft, Upload, X, Minus, Plus, Trash2 } from 'lucide-react';
 import { BkashMark, NagadMark } from '../components/BrandIcons';
 import { CheckoutTrustBadges } from '../components/TrustBadges';
+import { GlowButton, GLOW } from '../components/GlowButton';
 
 const PAY_METHODS = [
   { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
@@ -328,9 +329,9 @@ export function CheckoutPage() {
             <div className="flex justify-between pt-2 text-lg"><span className="font-bold">{tr('total')}</span><span className="font-black text-flame-600">{formatTaka(total)}</span></div>
           </div>
           {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>}
-          <button type="submit" disabled={placing} className="mt-5 flex w-full min-w-0 items-center justify-center gap-2 rounded-full bg-gradient-flame py-4 font-bold text-white shadow-lg shadow-orange-500/30 transition hover:opacity-90 active:scale-[0.98] disabled:opacity-60 lg:sticky lg:bottom-4 lg:py-3.5 lg:shadow-none">
-            {placing ? <Loader2 size={18} className="animate-spin" /> : <>{tr('placeOrder')} • {formatTaka(total)}</>}
-          </button>
+          <GlowButton type="submit" disabled={placing} colors={GLOW.green} className="mt-5 w-full min-w-0 text-base font-bold lg:sticky lg:bottom-4">
+  {placing ? <Loader2 size={18} className="animate-spin" /> : <>{tr('placeOrder')} • {formatTaka(total)}</>}
+</GlowButton>
           <p className="mt-3 text-center text-xs text-neutral-400">{lang === 'bn' ? 'অর্ডার করার আগে তথ্য যাচাই করুন' : 'Please verify your information before placing the order'}</p>
         </aside>
       </form>
