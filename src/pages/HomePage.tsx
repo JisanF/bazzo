@@ -190,7 +190,7 @@ export function HomePage() {
         {catsOpen && (
           <div className="mt-6 grid grid-cols-4 gap-2 sm:gap-4 md:grid-cols-8">
             {CATEGORIES.map((c, i) => (
-              <div key={c}>
+              <Reveal key={c} delay={i * 50}>
                 <Link
                   to={`/shop?category=${encodeURIComponent(c)}`}
                   className="group flex flex-col items-center gap-2.5 rounded-2xl p-1.5 transition active:scale-95 sm:gap-3"
@@ -202,7 +202,7 @@ export function HomePage() {
                     {cat(c)}
                   </span>
                 </Link>
-              </div>
+              </Reveal>
             ))}
           </div>
         )}
