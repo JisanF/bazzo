@@ -86,13 +86,13 @@ export function AdminDashboardPage() {
           <h2 className="font-black text-ink">Sales — Last 7 Days</h2>
           <div className="mt-6 flex h-52 items-end gap-3">
             {data.chart.map((c) => (
-              <div key={c.day} className="flex flex-1 flex-col items-center gap-2">
+              <div key={c.day} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
                 <span className="text-[10px] font-bold text-neutral-400">
                   {c.sales > 0 ? formatTaka(c.sales) : ''}
                 </span>
                 <div
                   className="w-full rounded-t-lg bg-gradient-to-t from-orange-600 to-orange-400 transition-all"
-                  style={{ height: `${Math.max(4, (c.sales / maxSales) * 100)}%` }}
+                  style={{ height: `${Math.max(4, (c.sales / maxSales) * 100)}%`, minHeight: 4 }}
                 />
                 <span className="text-[10px] text-neutral-400">
                   {new Date(c.day).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
