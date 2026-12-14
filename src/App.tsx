@@ -119,6 +119,8 @@ function StorefrontLayout() {
   if (settings.maintenance_mode) return <MaintenanceScreen />;
   return (
     <>
+      <>
+  <LiquidBackground />
       <Header />
       <FreeShippingBar />
       <main className="page-enter min-h-[60vh]">
