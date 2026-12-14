@@ -184,6 +184,7 @@ export function ProductDetailPage() {
                       className="absolute inset-0 h-full w-full"
                     />
                   </div>
+                  </div>
                 );
               })}
             </div>
@@ -250,7 +251,7 @@ export function ProductDetailPage() {
           </div>
         </div>
       </div>
-</div>
+    
       {related.length > 0 && (
         <section className="mt-20">
           <Reveal>
