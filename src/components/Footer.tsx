@@ -137,9 +137,9 @@ export function Footer() {
         </Reveal>
       </div>
 
-      <div className="border-t border-orange-100">
+      <div className="bg-gradient-to-b from-orange-50/70 via-orange-50/40 to-transparent">
         <Reveal variant="pop">
-                 <div className="mx-auto max-w-md px-4 pb-5 pt-4 text-center">
+                 <div className="mx-auto max-w-md px-4 pb-2 pt-4 text-center">
         <style>{`@keyframes payGlow{0%,100%{text-shadow:0 0 4px #86efac}50%{text-shadow:0 0 12px #22c55e,0 0 22px #22c55e}}`}</style>
         <h4 className="mb-2 text-xs font-black uppercase tracking-wider text-green-600" style={{ animation: 'payGlow 1.8s ease-in-out infinite' }}>
           {lang === 'bn' ? 'আমরা গ্রহণ করি' : 'We Accept'}
