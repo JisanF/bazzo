@@ -3,7 +3,7 @@ import { createElement, useEffect, useRef, type ReactNode } from 'react';
 type Variant = 'auto' | 'up' | 'down' | 'left' | 'right' | 'pop' | 'zoom' | 'fade';
 
 // 'auto' picks a different effect for each block so the page feels alive
-const CYCLE = ['up', 'left', 'right', 'pop', 'zoom', 'up', 'right', 'left'] as const;
+const CYCLE = ['left', 'right', 'pop', 'zoom', 'up', 'right', 'left'] as const;
 let seq = 0;
 
 // One shared scroll listener and one shared observer for the whole site
@@ -77,7 +77,7 @@ interface RevealProps {
 
 export function Reveal({ children, className = '', delay = 0, variant = 'auto', once = false }: RevealProps) {
   const picked = useRef<string>('');
-  if (!picked.current) picked.current = variant === 'auto' ? CYCLE[seq++ % CYCLE.length] : variant;
+  if (!picked.current) picked.current = variant === 'auto' ? CYCLE[seq++ % CYCLE.length] : (variant === 'up' || variant === 'zoom' ? 'pop' : variant);
   const ref = useReveal<HTMLDivElement>(once, picked.current === 'up');
   return (
     <div
