@@ -211,9 +211,23 @@ colors={GLOW.orange}
           </div>
         )}
       </section>
-
+      
+      {/* ================= random ================= */}
+      {flashProducts.length > 0 && (
+        <section className="py-14">
+            <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+              {flashProducts.map((p, i) => (
+                <Reveal key={p.id} delay={i * 60}>
+                  <ProductCard product={p} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+      
       {/* ================= BEST SELLERS ================= */}
-      <div className="bg-orange-50/40">
+      <div>
         <ProductSection title={tr('bestSellers')} link="/shop" items={bestsellers} loading={loading} />
       </div>
 
