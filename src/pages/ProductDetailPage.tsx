@@ -77,7 +77,8 @@ export function ProductDetailPage() {
   };
 
   return (
-    <div className="mx-auto max-w-8xl px-4 py-8">
+      <div className="min-h-screen bg-white">
+  <div className="mx-auto max-w-8xl px-4 py-8">
       <nav className="mb-6 flex items-center gap-1.5 text-sm text-neutral-400">
         <Link to="/" className="hover:text-flame-600">Home</Link>
         <ChevronRight size={14} />
@@ -261,6 +262,7 @@ export function ProductDetailPage() {
           </div>
         </section>
       )}
+    </div>
     </div>
   );
 }
