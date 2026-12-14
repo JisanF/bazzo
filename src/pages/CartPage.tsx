@@ -37,8 +37,8 @@ export function CartPage() {
                   {item.name}
                 </Link>
                 <p className="mt-1 text-sm text-neutral-500">{formatTaka(item.price)} each</p>
-                <div className="mt-3 flex flex-wrap items-center gap-3">
-                  <div className="flex shrink-0 items-center overflow-hidden rounded-full border border-neutral-200">
+                <div className="mt-3 flex items-center gap-3">
+                  <div className="flex items-center overflow-hidden rounded-full border border-neutral-200">
                     <button onClick={() => updateQty(item.id, item.quantity - 1)} className="p-2 hover:bg-neutral-100" aria-label="decrease">
                       <Minus size={14} />
                     </button>
