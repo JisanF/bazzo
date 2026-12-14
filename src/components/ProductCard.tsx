@@ -16,7 +16,7 @@ export function ProductCard({ product, compact = false }: Props) {
   const inStock = product.stock > 0;
 
   return (
-    <div className="group relative flex flex-col rounded-2xl border-2 border-black-200 shadow-md shadow-orange-100/70 bg-white overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-orange-100/60 hover:-translate-y-1">
+    <div className="group relative flex flex-col rounded-2xl border-2 border-black-200 shadow-md shadow-black-100/70 bg-transparent overflow-hidden transition-all duration-300 hover:shadow-xl hover:shadow-black-100/60 hover:-translate-y-1">
       <Link to={`/product/${product.slug}`} className="relative block overflow-hidden bg-neutral-50">
         <img
           src={product.images[0]}
