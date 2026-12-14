@@ -5,6 +5,7 @@ import { useStore } from '../context/StoreContext';
 import { FacebookIcon, TikTokIcon, XIcon, InstagramIcon } from './BrandIcons';
 import DeliveryRoad from './DeliveryRoad';
 import FooterCrowd from './FooterCrowd';
+import { Reveal } from './Reveal';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { ArrowRight, Loader2, Mail } from 'lucide-react';
 
@@ -48,13 +49,13 @@ export function Footer() {
   return (
     <footer className="mt-16 bg-orange-50/50 text-ink">
   <FooterCrowd />
-  <div className="mx-auto grid max-w-8xl grid-cols-1 gap-10 px-4 py-14 md:grid-cols-2">
+  <Reveal variant="up" className="min-w-0">
         <div className="min-w-0">
           <div className="mb-4">
             <Link to="/" aria-label="Bazzo home">
               <TextLogo />
             </Link>
-          </div>
+          </Reveal>
           <p className="text-sm leading-relaxed text-neutral-600">
             {lang === 'bn' ? settings.tagline_bn : settings.tagline_en}
           </p>
