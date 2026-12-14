@@ -38,19 +38,17 @@ export function FreeShippingBar() {
   const { lang } = useStore();
   const t = useFlashLeft();
   const txt = lang === 'bn' ? `⚡ আজকের ফ্ল্যাশ ডিল শেষ হতে ${t}` : `⚡ DAILY FLASH DEAL ENDS IN ${t}`;
-  return (
-    <div className="relative overflow-hidden bg-gradient-flame py-2">
-      <div className="flex w-max animate-marquee items-center gap-12 text-xs font-black tracking-widest text-white sm:text-sm">
-        {[0, 1].map((n) => (
-          <div key={n} className="flex items-center gap-12">
-            {[0, 1, 2].map((k) => (
-              <span key={k} className="flex items-center gap-3">
-                {txt} <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
+    return (
+    <div className="relative overflow-hidden bg-gradient-flame py-2.5 text-center">
+      <style>{`
+        @keyframes hbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.1)}28%{transform:scale(1)}42%{transform:scale(1.06)}70%{transform:scale(1)}}
+        @media (prefers-reduced-motion:reduce){.hbeat{animation:none!important}}
+      `}</style>
+      <span
+        className="hbeat inline-block text-xs font-black tracking-widest text-white sm:text-sm"
+        style={{ animation: 'hbeat 1.3s ease-in-out infinite' }}
+      >
+        {txt}
+      </span>
     </div>
   );
-}
