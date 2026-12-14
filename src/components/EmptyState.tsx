@@ -13,7 +13,7 @@ export function EmptyState({ message, sub }: Props) {
       <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-flame-50 text-4xl">🛒</div>
       <p className="text-lg font-bold text-ink">{message}</p>
       {sub && <p className="mt-1 text-sm text-neutral-500">{sub}</p>}
-      <GlowButton onClick={() => navigate('/shop')} trigger="hover" colors={GLOW.orange} className="mt-6">
+      <GlowButton onClick={() => navigate('/shop')} colors={GLOW.orange} className="mt-6">
         Continue Shopping 🛍️
       </GlowButton>
     </div>
