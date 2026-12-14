@@ -10,7 +10,7 @@ import { mediaKind, embedUrl, isHttpUrl } from '../lib/media';
 import { GlowButton, GLOW } from '../components/GlowButton';
 import type { Product } from '../lib/types';
 import {
-  Star, Heart, Share2, ShoppingBag, Zap, Minus, Plus, ChevronRight, Truck, ShieldCheck, Check,
+  Star, Heart, Share2, Zap, Minus, Plus, ChevronRight, Truck, ShieldCheck, Check,
 } from 'lucide-react';
 
 export function ProductDetailPage() {
@@ -21,7 +21,6 @@ export function ProductDetailPage() {
 
   const [qty, setQty] = useState(1);
   const [imgIdx, setImgIdx] = useState(0);
-  const [added, setAdded] = useState(false);
   const [shared, setShared] = useState(false);
 
   const product = useMemo(() => products.find((p) => p.slug === slug), [products, slug]);
@@ -62,12 +61,6 @@ export function ProductDetailPage() {
   const discount = computeDiscount(product.price, product.old_price);
   const inStock = product.stock > 0;
   const inWishlist = wishlist.includes(product.id);
-  const handleAdd = () => {
-    addToCart(product, qty);
-    setAdded(true);
-    setTimeout(() => setAdded(false), 1600);
-  };
-
   const handleBuyNow = () => {
     addToCart(product, qty);
     navigate('/checkout');
@@ -211,15 +204,6 @@ export function ProductDetailPage() {
                 <Plus size={16} />
               </button>
             </div>
-
-            <GlowButton
-              onClick={handleAdd}
-              disabled={!inStock}
-              colors={GLOW.orange}
-              className="flex-1 justify-center sm:flex-none"
-            >
-              {added ? <Check size={22} /> : <ShoppingBag size={22} />} {added ? 'Added!' : tr('addToCart')}
-            </GlowButton>
 
             <GlowButton
               onClick={handleBuyNow}
