@@ -52,3 +52,4 @@ export function FreeShippingBar() {
       </span>
     </div>
   );
+}
