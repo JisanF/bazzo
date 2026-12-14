@@ -96,8 +96,9 @@ export function Footer() {
               <li key={link.to}><Link to={link.to} className="text-sm text-neutral-600 transition hover:text-flame-600">{tr(link.key)}</Link></li>
             ))}
           </ul>
-
+          </Reveal>
           <div className="mt-8">
+            <Reveal variant="right">
             <div className="mailcard" onMouseMove={spotlight}>
               <div className="mailcard-inner">
                 <div className="mb-3 flex items-center gap-2.5">
@@ -161,12 +162,10 @@ export function Footer() {
         </div>
       </div>
       </Reveal>
-        <Reveal variant="up">
           <DeliveryRoad>
           <p>© {new Date().getFullYear()} Bazzo Bangladesh — {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
           <p>{lang === 'bn' ? 'আখিরাতের ভয়, সততাই আমাদের পথ' : 'Mindful of Akhirah, always honest.'}</p>
         </DeliveryRoad>
-          </Reveal>
       </div>
     </footer>
   );
