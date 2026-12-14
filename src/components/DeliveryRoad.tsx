@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 // Pure SVG (no images, no JS). Phone and desktop get their own scene so neither is stretched.
 
 function Sun({ id, x, y, r }: { id: string; x: number; y: number; r: number }) {
+  const big = Math.min(r * 4.2, y - 1);
   return (
     <g>
       <defs>
@@ -18,8 +19,8 @@ function Sun({ id, x, y, r }: { id: string; x: number; y: number; r: number }) {
           <stop offset="1" stopColor="#fb923c" />
         </radialGradient>
       </defs>
-      <circle cx={x} cy={y} r={r * 4.2} fill={`url(#${id}Halo)`}>
-        <animate attributeName="r" values={`${r * 3.8};${r * 4.6};${r * 3.8}`} dur="6s" repeatCount="indefinite" />
+      <circle cx={x} cy={y} r={big} fill={`url(#${id}Halo)`}>
+  <animate attributeName="r" values={`${big * 0.9};${big};${big * 0.9}`} dur="6s" repeatCount="indefinite" />
       </circle>
       <circle cx={x} cy={y} r={r * 1.7} fill="#fff7d6" opacity="0.35" />
       <circle cx={x} cy={y} r={r} fill={`url(#${id}Core)`} />
