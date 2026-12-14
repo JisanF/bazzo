@@ -50,7 +50,7 @@ export function Footer() {
     <footer className="mt-16 bg-orange-50/50 text-ink">
   <FooterCrowd />
   <div className="mx-auto grid max-w-8xl grid-cols-1 gap-10 px-4 py-14 md:grid-cols-2">
-  <Reveal variant="auto">
+  <Reveal variant="fade">
         <div className="min-w-0">
           <div className="mb-4">
             <Link to="/" aria-label="Bazzo home">
@@ -66,11 +66,12 @@ export function Footer() {
           <div className="mt-6">
             <h4 className="animate-text-glow mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ করুন' : 'Get in touch'}</h4>
             <div className="flex gap-3">
+              <Reveal variant="right">
             <a href={settings.facebook_link} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-[#1877F2] shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Facebook"><FacebookIcon size={18} /></a>
             <a href="https://www.x.com/" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="X.com"><XIcon size={18} /></a>
             <a href="https://www.instagram.com/" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Instagram"><svg width="0" height="0" className="absolute"><defs><linearGradient id="igGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#feda75"/><stop offset="0.25" stopColor="#fa7e1e"/><stop offset="0.5" stopColor="#d62976"/><stop offset="0.75" stopColor="#962fbf"/><stop offset="1" stopColor="#4f5bd5"/></linearGradient></defs></svg><InstagramIcon size={18} className="ig-grad" /></a>
             <a href="https://www.tiktok.com/@bazzobd" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="TikTok"><TikTokIcon size={18} /></a>
-            </div>
+          </div>
           </div>
           <Link
             to="/contact"
@@ -88,7 +89,7 @@ export function Footer() {
           </Link>
         </div>
         </Reveal>
-        <Reveal variant="auto" delay={120}>
+        <Reveal variant="left" delay={120}>
         <div className="min-w-0">
           <h4 className="animate-text-glow mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}</h4>
           <ul className="space-y-2.5">
@@ -137,7 +138,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-orange-100">
-        <Reveal variant="auto">
+        <Reveal variant="fade">
                  <div className="mx-auto max-w-md px-4 pb-5 pt-4 text-center">
         <style>{`@keyframes payGlow{0%,100%{text-shadow:0 0 4px #86efac}50%{text-shadow:0 0 12px #22c55e,0 0 22px #22c55e}}`}</style>
         <h4 className="mb-2 text-xs font-black uppercase tracking-wider text-green-600" style={{ animation: 'payGlow 1.8s ease-in-out infinite' }}>
@@ -161,10 +162,12 @@ export function Footer() {
         </div>
       </div>
       </Reveal>
+        <Reveal variant="up">
           <DeliveryRoad>
           <p>© {new Date().getFullYear()} Bazzo Bangladesh — {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
           <p>{lang === 'bn' ? 'আখিরাতের ভয়, সততাই আমাদের পথ' : 'Mindful of Akhirah, always honest.'}</p>
         </DeliveryRoad>
+          </Reveal>
       </div>
     </footer>
   );
