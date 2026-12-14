@@ -221,7 +221,7 @@ export default function FooterCrowd() {
 }
 
 const CSS = `
-.fc{position:relative;z-index:0;overflow:hidden;background:#fff;border-bottom:1px solid #ffedd5}
+.fc{position:relative;z-index:0;overflow:hidden;background:transparent}
 .fc-walkers{position:relative;height:172px}
 @media(max-width:639px){.fc-walkers{height:128px}}
 .fc-p{position:absolute;left:0;will-change:transform}
