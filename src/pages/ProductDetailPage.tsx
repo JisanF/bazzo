@@ -250,7 +250,7 @@ export function ProductDetailPage() {
           </div>
         </div>
       </div>
-
+</div>
       {related.length > 0 && (
         <section className="mt-20">
           <Reveal>
@@ -262,7 +262,6 @@ export function ProductDetailPage() {
           </div>
         </section>
       )}
-    </div>
     </div>
   );
 }
