@@ -88,7 +88,7 @@ export function TrackOrderPage() {
             <Search size={18} />
           </span>
         </div>
-        <GlowButton type="submit" disabled={loading} colors={GLOW.blue} className="mt-4 w-full">
+        <GlowButton type="submit" disabled={loading} colors={GLOW.white} className="mt-4 w-full">
           {loading ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
           {lang === 'bn' ? 'খুঁজুন' : 'Find My Order'}
         </GlowButton>
