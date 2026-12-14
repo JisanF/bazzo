@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { useProducts } from '../hooks/useProducts';
+import { Reveal } from '../components/Reveal';
 import { ProductCard } from '../components/ProductCard';
 import { CATEGORIES } from '../lib/types';
 import { Search, SlidersHorizontal, X, PackageX } from 'lucide-react';
@@ -176,7 +177,7 @@ export function ShopPage() {
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-              {filtered.map((p) => <ProductCard key={p.id} product={p} />)}
+              {filtered.map((p, i) => <Reveal key={p.id} variant="pop" once delay={(i % 4) * 60}><ProductCard product={p} /></Reveal>)}
             </div>
           )}
         </div>
