@@ -215,7 +215,8 @@ colors={GLOW.orange}
       {/* ================= random ================= */}
       {flashProducts.length > 0 && (
         <section className="py-14">
-            <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="mx-auto max-w-8xl px-4">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {flashProducts.map((p, i) => (
                 <Reveal key={p.id} delay={i * 60}>
                   <ProductCard product={p} />
