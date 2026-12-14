@@ -33,9 +33,9 @@ export function AboutPage() {
           </p>
           <div className="grid gap-4 sm:grid-cols-3">
             {[
-              { n: '10,000+', l: lang === 'bn' ? 'সন্তুষ্ট গ্রাহক' : 'Happy Customers' },
+              { n: '8+', l: lang === 'bn' ? 'সন্তুষ্ট গ্রাহক' : 'Happy Customers' },
               { n: '64', l: lang === 'bn' ? 'জেলায় ডেলিভারি' : 'Districts Served' },
-              { n: '1,500+', l: lang === 'bn' ? 'প্রোডাক্ট' : 'Products Listed' },
+              { n: '19+', l: lang === 'bn' ? 'প্রোডাক্ট' : 'Products Listed' },
             ].map((s) => (
               <div key={s.n} className="rounded-2xl bg-neutral-50 p-6 text-center">
                 <p className="text-3xl font-black text-gradient-flame">{s.n}</p>
@@ -74,7 +74,7 @@ export function ContactPage() {
       
             { icon: Mail, title: 'Email', value: 'bazzobd@gmail.com', href: 'mailto:bazzobd@gmail.com' },
             
-            { icon: MapPin, title: 'Address', value: 'Press Club Khulna, Khulna, Bangladesh', href: 'https://www.google.com/maps/search/?api=1&query=Khulna+Press+Club' },
+            { icon: MapPin, title: 'Address', value: 'Press Club, Khulna, Bangladesh', href: 'https://www.google.com/maps/search/?api=1&query=Khulna+Press+Club' },
           ].map((c) => (
             <a
               key={c.title}
@@ -124,7 +124,7 @@ export function ContactPage() {
               <input required placeholder={lang === 'bn' ? 'ফোন নম্বর' : 'Phone number'} dir="ltr" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="input" />
               <textarea required rows={4} placeholder={lang === 'bn' ? 'আপনার বার্তা...' : 'Your message...'} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input resize-none" />
               {sendErr && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{lang === 'bn' ? 'মেসেজ পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।' : 'Could not send the message. Please try again.'}</p>}
-              <GlowButton type="submit" disabled={sending} colors={GLOW.orange} className="w-full">
+              <GlowButton type="submit" disabled={sending} colors={GLOW.white} className="w-full">
                 {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />} {lang === 'bn' ? 'পাঠান' : 'Send Message'}
               </GlowButton>
             </div>
