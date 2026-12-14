@@ -248,11 +248,13 @@ export function PrivacyPage() {
       <h1 className="text-4xl font-black text-ink">{lang === 'bn' ? 'গোপনীয়তা নীতি' : 'Privacy Policy'}</h1>
       <p className="mt-2 text-sm text-neutral-400">Last updated: December 2026</p>
       <div className="mt-8 space-y-8">
-        {sections.map((s) => (
-          <div key={s.t}>
+        {sections.map((s, i) => (
+  <Reveal key={s.t} variant="fade" delay={i * 40}>
+  <div>
             <h2 className="text-lg font-black text-ink">{lang === 'bn' ? s.bnT : s.t}</h2>
             <p className="mt-2 leading-relaxed text-neutral-600">{lang === 'bn' ? s.bnA : s.a}</p>
-          </div>
+  </Reveal>   
+  </div>
         ))}
       </div>
     </div>
