@@ -11,7 +11,7 @@ function PolicyPage({ titleEn, titleBn, sections }: { titleEn: string; titleBn: 
       <p className="mt-2 text-sm text-neutral-400">Last updated: December 2026</p>
       <div className="mt-8 space-y-8">
         {sections.map((s, i) => (
-          <Reveal key={s.t} delay={i * 40}>
+          <Reveal variant="fade" key={s.t} delay={i * 40}>
             <div>
               <h2 className="text-lg font-black text-ink">{lang === 'bn' ? s.bnT : s.t}</h2>
               <p className="mt-2 leading-relaxed text-neutral-600">{lang === 'bn' ? s.bnA : s.a}</p>
