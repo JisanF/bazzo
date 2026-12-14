@@ -4,6 +4,7 @@ import { StoreProvider, useStore } from './context/StoreContext';
 import { supabaseConfigError } from './lib/supabase';
 import { VisitorTracker } from './components/VisitorTracker';
 import { Header } from './components/Header';
+import { LiquidBackground } from './components/LiquidBackground';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { FreeShippingBar } from './components/TrustBadges';
