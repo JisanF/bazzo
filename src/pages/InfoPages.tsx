@@ -8,7 +8,7 @@ export function AboutPage() {
   const { lang } = useStore();
   return (
     <div className="mx-auto max-w-4xl px-4 py-14">
-      <Reveal>
+      <Reveal variant="fade">
         <div className="text-center">
           <span className="rounded-full bg-flame-50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-flame-600">
             About Bazzo
@@ -18,7 +18,7 @@ export function AboutPage() {
           </h1>
         </div>
       </Reveal>
-      <Reveal>
+      <Reveal variant="fade">
         <div className="prose prose-neutral mt-10 max-w-none space-y-5 text-[15px] leading-relaxed text-neutral-600">
           <p>
             {lang === 'bn'
@@ -185,7 +185,7 @@ export function FaqPage() {
       </h1>
       <div className="mt-10 space-y-3">
         {FAQS.map((f, i) => (
-          <Reveal key={i} delay={i * 40}>
+          <Reveal variant="fade" key={i} delay={i * 40}>
             <div className="overflow-hidden rounded-2xl border border-neutral-100 bg-white shadow-sm">
               <button
                 onClick={() => setOpen(open === i ? null : i)}
