@@ -137,7 +137,7 @@ export function Footer() {
         </Reveal>
       </div>
 
-      <div className="bg-gradient-to-b from-orange-50/70 via-orange-50/40 to-transparent">
+      <div>
         <Reveal variant="pop">
                  <div className="mx-auto max-w-md px-4 pb-2 pt-4 text-center">
         <style>{`@keyframes payGlow{0%,100%{text-shadow:0 0 4px #86efac}50%{text-shadow:0 0 12px #22c55e,0 0 22px #22c55e}}`}</style>
