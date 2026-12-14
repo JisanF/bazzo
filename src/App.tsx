@@ -4,7 +4,7 @@ import { StoreProvider, useStore } from './context/StoreContext';
 import { supabaseConfigError } from './lib/supabase';
 import { VisitorTracker } from './components/VisitorTracker';
 import { Header } from './components/Header';
-import { LiquidBackground } from './components/LiquidBackground';
+import { ShaderBackground } from './components/ShaderBackground';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { FreeShippingBar } from './components/TrustBadges';
@@ -119,7 +119,7 @@ function StorefrontLayout() {
   if (settings.maintenance_mode) return <MaintenanceScreen />;
   return (
     <>
-  <LiquidBackground />
+  <ShaderBackground />
       <Header />
       <FreeShippingBar />
       <main className="page-enter min-h-[60vh]">
