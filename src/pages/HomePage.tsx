@@ -91,7 +91,7 @@ export function HomePage() {
   });
 
   return (
-    <div>
+    <div className="bg-white">
       {/* ================= HERO SLIDER ================= */}
       <section
         className="relative h-[380px] overflow-hidden bg-flame-600 sm:h-[440px] md:h-[520px]"
@@ -225,10 +225,6 @@ colors={GLOW.orange}
                   <p className="mt-1 text-sm font-semibold text-neutral-600">
                     {lang === 'bn' ? '🔥 আজকের বিশেষ দাম — রাত ১২টায় শেষ!' : '🔥 Today only prices — gone at midnight!'}
                   </p>
-                </div>
-                <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
-                  <span className="text-sm font-bold uppercase tracking-wide text-flame-600">{tr('endsIn')}</span>
-                  <Countdown target={flashEnd} boxClassName="!bg-flame-600" />
                 </div>
               </div>
             </Reveal>
