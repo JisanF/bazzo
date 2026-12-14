@@ -119,7 +119,6 @@ function StorefrontLayout() {
   if (settings.maintenance_mode) return <MaintenanceScreen />;
   return (
     <>
-      <>
   <LiquidBackground />
       <Header />
       <FreeShippingBar />
