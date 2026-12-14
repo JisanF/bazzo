@@ -3,6 +3,7 @@ import { useStore } from '../context/StoreContext';
 import { Reveal } from '../components/Reveal';
 import { Mail, MapPin, Phone, MessageCircle, Facebook, Send, ChevronDown, Music2, Loader2 } from 'lucide-react';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
+import { GlowButton, GLOW } from '../components/GlowButton';
 
 export function AboutPage() {
   const { lang } = useStore();
@@ -123,9 +124,9 @@ export function ContactPage() {
               <input required placeholder={lang === 'bn' ? 'ফোন নম্বর' : 'Phone number'} dir="ltr" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="input" />
               <textarea required rows={4} placeholder={lang === 'bn' ? 'আপনার বার্তা...' : 'Your message...'} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="input resize-none" />
               {sendErr && <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{lang === 'bn' ? 'মেসেজ পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।' : 'Could not send the message. Please try again.'}</p>}
-              <button type="submit" disabled={sending} className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-flame py-3 font-bold text-white transition hover:opacity-90 disabled:opacity-60">
+              <GlowButton type="submit" disabled={sending} colors={GLOW.orange} className="w-full">
                 {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />} {lang === 'bn' ? 'পাঠান' : 'Send Message'}
-              </button>
+              </GlowButton>
             </div>
           )}
         </form>

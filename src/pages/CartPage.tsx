@@ -1,11 +1,13 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { EmptyState } from '../components/EmptyState';
+import { GlowButton, GLOW } from '../components/GlowButton';
 import { formatTaka } from '../lib/constants';
 import { Minus, Plus, Trash2, ArrowRight } from 'lucide-react';
 
 export function CartPage() {
   const { tr, cart, updateQty, removeFromCart } = useStore();
+  const navigate = useNavigate();
   const subtotal = cart.reduce((s, i) => s + i.price * i.quantity, 0);
 
   if (cart.length === 0) {
@@ -78,12 +80,9 @@ export function CartPage() {
             <span className="font-bold">{tr('total')}</span>
             <span className="font-black text-flame-600">{formatTaka(subtotal)}</span>
           </div>
-          <Link
-            to="/checkout"
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-flame py-3.5 font-bold text-white transition hover:opacity-90"
-          >
+          <GlowButton onClick={() => navigate('/checkout')} colors={GLOW.orange} className="w-full">
             {tr('proceedCheckout')} <ArrowRight size={18} />
-          </Link>
+          </GlowButton>
           <Link to="/shop" className="mt-3 block text-center text-sm font-semibold text-neutral-500 hover:text-flame-600">
             {tr('continueShopping')}
           </Link>

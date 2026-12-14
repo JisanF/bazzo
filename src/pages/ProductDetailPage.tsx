@@ -7,6 +7,7 @@ import { Reveal } from '../components/Reveal';
 import { formatTaka, computeDiscount } from '../lib/constants';
 import { recordProductView, relatedFor } from '../lib/recommend';
 import { mediaKind, embedUrl, isHttpUrl } from '../lib/media';
+import { GlowButton, GLOW } from '../components/GlowButton';
 import type { Product } from '../lib/types';
 import {
   Star, Heart, Share2, ShoppingBag, Zap, Minus, Plus, ChevronRight, Truck, ShieldCheck, Check,
@@ -51,9 +52,9 @@ export function ProductDetailPage() {
     return (
       <div className="flex flex-col items-center py-28 text-center">
         <p className="text-2xl font-black text-ink">Product not found</p>
-        <button onClick={() => navigate('/shop')} className="mt-6 rounded-full bg-gradient-flame px-8 py-3 font-bold text-white">
+        <GlowButton onClick={() => navigate('/shop')} trigger="hover" colors={GLOW.orange} className="mt-6">
           Back to Shop
-        </button>
+        </GlowButton>
       </div>
     );
   }
@@ -211,13 +212,23 @@ export function ProductDetailPage() {
               </button>
             </div>
 
-            <button
+            <GlowButton
+              onClick={handleAdd}
+              disabled={!inStock}
+              colors={GLOW.orange}
+              className="flex-1 justify-center sm:flex-none"
+            >
+              {added ? <Check size={22} /> : <ShoppingBag size={22} />} {added ? 'Added!' : tr('addToCart')}
+            </GlowButton>
+
+            <GlowButton
               onClick={handleBuyNow}
               disabled={!inStock}
-              className="flex items-center justify-center gap-2 rounded-full bg-gradient-flame px-8 py-3.5 font-bold text-white shadow-lg shadow-orange-200 transition hover:opacity-90 disabled:opacity-40"
+              colors={GLOW.green}
+              className="flex-1 justify-center sm:flex-none"
             >
-              <Zap size={24} className="text-flame-400" /> {tr('buyNow')}
-            </button>
+              <Zap size={22} className="text-amber-300" /> {tr('buyNow')}
+            </GlowButton>
 
             <button
               onClick={() => toggleWishlist(product.id)}

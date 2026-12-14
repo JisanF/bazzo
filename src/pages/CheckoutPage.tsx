@@ -179,7 +179,7 @@ export function CheckoutPage() {
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link to="/track" className="animate-glow rounded-full border-2 border-flame-500 bg-white px-8 py-3 font-bold text-flame-600 transition hover:bg-flame-50">{tr('trackOrder')}</Link>
-            <Link to="/shop" className="rounded-full bg-gradient-flame px-8 py-3 font-bold text-white transition hover:opacity-90">{tr('continueShopping')}</Link>
+            <GlowButton onClick={() => navigate('/shop')} trigger="hover" colors={GLOW.orange} className="w-full sm:w-auto">{tr('continueShopping')}</GlowButton>
           </div>
         </div>
       </div>
@@ -211,7 +211,7 @@ export function CheckoutPage() {
     return (
       <div className="mx-auto max-w-2xl px-4 py-24 text-center">
         <h1 className="text-2xl font-black text-ink">{tr('cartEmpty')}</h1>
-        <button onClick={() => navigate('/shop')} className="mt-6 rounded-full bg-gradient-flame px-8 py-3 font-bold text-white">{tr('continueShopping')}</button>
+        <GlowButton onClick={() => navigate('/shop')} trigger="hover" colors={GLOW.orange} className="mt-6">{tr('continueShopping')}</GlowButton>
       </div>
     );
   }

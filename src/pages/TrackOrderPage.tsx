@@ -4,6 +4,7 @@ import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { formatTaka } from '../lib/constants';
 import type { OrderStatus } from '../lib/types';
 import { Search, Loader2, PackageSearch, MapPin, CreditCard } from 'lucide-react';
+import { GlowButton, GLOW } from '../components/GlowButton';
 
 const STEPS: Array<{ id: OrderStatus; en: string; bn: string }> = [
   { id: 'pending', en: 'Pending', bn: 'অপেক্ষমাণ' },
@@ -73,19 +74,24 @@ export function TrackOrderPage() {
         <p className="mt-2 text-neutral-500">{tr('trackSubtitle')}</p>
       </div>
 
-      <form onSubmit={search} className="mx-auto mt-8 flex w-full max-w-lg items-center overflow-hidden rounded-full border-2 border-neutral-200 bg-white shadow-sm transition focus-within:border-flame-500 focus-within:shadow-lg focus-within:shadow-orange-100">
-        <input
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          placeholder="01712345678"
-          inputMode="tel"
-          dir="ltr"
-          className="bare-field min-w-0 flex-1 bg-transparent px-4 py-3 text-sm outline-none sm:px-5"
-        />
-        <button type="submit" disabled={loading} className="flex shrink-0 items-center gap-2 bg-gradient-flame px-5 py-3 text-sm font-bold text-white transition hover:brightness-110 disabled:opacity-60 sm:px-7">
+      <form onSubmit={search} className="mx-auto mt-8 w-full max-w-lg">
+        <div className="flex w-full items-center overflow-hidden rounded-full border-2 border-neutral-200 bg-white shadow-sm transition focus-within:border-flame-500 focus-within:shadow-lg focus-within:shadow-orange-100">
+          <input
+            value={phone}
+            onChange={(e) => setPhone(e.target.value)}
+            placeholder="01712345678"
+            inputMode="tel"
+            dir="ltr"
+            className="bare-field min-w-0 flex-1 bg-transparent px-4 py-3 text-base outline-none sm:px-5"
+          />
+          <span className="shrink-0 pr-4 text-neutral-400 sm:pr-5">
+            <Search size={18} />
+          </span>
+        </div>
+        <GlowButton type="submit" disabled={loading} colors={GLOW.blue} className="mt-4 w-full">
           {loading ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
-          {lang === 'bn' ? 'খুঁজুন' : 'Find'}
-        </button>
+          {lang === 'bn' ? 'খুঁজুন' : 'Find My Order'}
+        </GlowButton>
       </form>
 
       {error && (

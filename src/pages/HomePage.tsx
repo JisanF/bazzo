@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import { useStore } from '../context/StoreContext';
+import { GlowButton, GLOW } from '../components/GlowButton';
 import { useProducts } from '../hooks/useProducts';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
@@ -28,6 +29,7 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
 
 export function HomePage() {
   const { lang, tr, cat } = useStore();
+  const navigate = useNavigate();
   const { products, loading } = useProducts();
   const [banners, setBanners] = useState<Banner[]>([]);
   const [slide, setSlide] = useState(0);
@@ -119,12 +121,14 @@ export function HomePage() {
                       {ht.title}
                     </h1>
                     <p className="mt-3 text-sm text-white/90 drop-shadow sm:mt-4 sm:text-base md:text-lg">{ht.subtitle}</p>
-                    <Link
-                      to={b.cta_link}
-                      className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-flame px-8 py-3.5 text-sm font-bold text-white shadow-xl shadow-orange-900/40 transition hover:scale-105 active:scale-95 sm:mt-8 md:px-9 md:py-4"
+                    <GlowButton
+                      onClick={() => navigate(b.cta_link)}
+                      trigger="hover"
+                      colors={GLOW.orange}
+                      className="mt-6 text-sm sm:mt-8"
                     >
                       {tr('shopNow')}
-                    </Link>
+                    </GlowButton>
                   </div>
                 </div>
               </div>
