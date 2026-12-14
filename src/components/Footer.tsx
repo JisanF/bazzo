@@ -47,7 +47,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="mt-16 bg-orange-50/50 text-ink">
+  <footer className="mt-16 text-ink">
   <Reveal variant="fade"><FooterCrowd /></Reveal>
   <div className="mx-auto grid max-w-8xl grid-cols-1 gap-10 px-4 py-14 md:grid-cols-2">
   <Reveal variant="pop">
