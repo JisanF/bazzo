@@ -48,9 +48,9 @@ export function Footer() {
 
   return (
     <footer className="mt-16 bg-orange-50/50 text-ink">
-  <Reveal variant="up"><FooterCrowd /></Reveal>
+  <Reveal variant="fade"><FooterCrowd /></Reveal>
   <div className="mx-auto grid max-w-8xl grid-cols-1 gap-10 px-4 py-14 md:grid-cols-2">
-  <Reveal variant="fade">
+  <Reveal variant="pop">
         <div className="min-w-0">
           <div className="mb-4">
             <Link to="/" aria-label="Bazzo home">
@@ -137,7 +137,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-orange-100">
-        <Reveal variant="fade">
+        <Reveal variant="pop">
                  <div className="mx-auto max-w-md px-4 pb-5 pt-4 text-center">
         <style>{`@keyframes payGlow{0%,100%{text-shadow:0 0 4px #86efac}50%{text-shadow:0 0 12px #22c55e,0 0 22px #22c55e}}`}</style>
         <h4 className="mb-2 text-xs font-black uppercase tracking-wider text-green-600" style={{ animation: 'payGlow 1.8s ease-in-out infinite' }}>
