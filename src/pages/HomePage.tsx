@@ -218,7 +218,7 @@ colors={GLOW.orange}
           <div className="mx-auto max-w-8xl px-4">
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {flashProducts.map((p, i) => (
-                <Reveal key={p.id} delay={i * 60}>
+                <Reveal key={p.id} delay={i * 60} once>
                   <ProductCard product={p} />
                 </Reveal>
               ))}
@@ -282,7 +282,7 @@ function ProductSection({ title, link, items, loading }: { title: string; link?:
       ) : (
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
           {items.map((p, i) => (
-            <Reveal key={p.id} delay={i * 60}>
+            <Reveal key={p.id} delay={i * 60} once>
               <ProductCard product={p} />
             </Reveal>
           ))}
