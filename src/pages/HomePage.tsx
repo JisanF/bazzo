@@ -91,7 +91,7 @@ export function HomePage() {
   });
 
   return (
-    <div className="bg-white">
+    <div>
       {/* ================= HERO SLIDER ================= */}
       <section
         className="relative h-[380px] overflow-hidden bg-flame-600 sm:h-[440px] md:h-[520px]"
@@ -211,33 +211,6 @@ colors={GLOW.orange}
           </div>
         )}
       </section>
-
-      {/* ================= FLASH DEAL — daily timer ================= */}
-      {flashProducts.length > 0 && (
-        <section className="bg-gradient-to-r from-orange-50 via-white to-red-50 py-14">
-          <div className="mx-auto max-w-8xl px-4">
-            <Reveal>
-              <div className="flex flex-col items-start justify-between gap-4 rounded-2xl border border-orange-200 bg-white px-5 py-5 shadow-lg shadow-orange-100 sm:px-6 md:flex-row md:items-center">
-                <div>
-                  <h2 className="text-xl font-black text-flame-700 sm:text-2xl md:text-3xl">
-                    ⚡ {tr('flashDeal')}
-                  </h2>
-                  <p className="mt-1 text-sm font-semibold text-neutral-600">
-                    {lang === 'bn' ? '🔥 আজকের বিশেষ দাম — রাত ১২টায় শেষ!' : '🔥 Today only prices — gone at midnight!'}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-            <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-              {flashProducts.map((p, i) => (
-                <Reveal key={p.id} delay={i * 60}>
-                  <ProductCard product={p} />
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ================= BEST SELLERS ================= */}
       <div className="bg-orange-50/40">
