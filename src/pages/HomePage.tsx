@@ -183,14 +183,15 @@ export function HomePage() {
       
       {/* ================= CATEGORIES (hidden by default, open with the arrow) ================= */}
       <section className="mx-auto max-w-8xl px-4 pt-6 pb-2">
-        <button
-          onClick={() => setCatsOpen((v) => !v)}
-          className="mx-auto flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-5 py-2.5 text-sm font-bold text-neutral-600 shadow-sm transition hover:border-flame-300 hover:text-flame-600"
-          aria-expanded={catsOpen}
-        >
-          {tr('categories')}
-          <ChevronDown size={16} className={`transition-transform duration-300 ${catsOpen ? 'rotate-180' : ''}`} />
-        </button>
+        <GlowButton
+  onClick={() => setCatsOpen((v) => !v)}
+  colors={GLOW.orange}
+  className="mx-auto text-sm"
+  aria-expanded={catsOpen}
+>
+  {tr('categories')}
+  <ChevronDown size={16} className={`transition-transform duration-300 ${catsOpen ? 'rotate-180' : ''}`} />
+</GlowButton>
         {catsOpen && (
           <div className="mt-6 grid grid-cols-4 gap-2 sm:gap-4 md:grid-cols-8">
             {CATEGORIES.map((c, i) => (
