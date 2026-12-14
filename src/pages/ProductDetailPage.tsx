@@ -184,7 +184,6 @@ export function ProductDetailPage() {
                       className="absolute inset-0 h-full w-full"
                     />
                   </div>
-                  </div>
                 );
               })}
             </div>
@@ -231,8 +230,9 @@ export function ProductDetailPage() {
             >
               {shared ? <Check size={18} /> : <Share2 size={18} />}
             </button>
-          </div>
-
+          </div> 
+        </div>
+        
           <div className="mt-8 grid gap-4 rounded-2xl bg-neutral-50 p-6 sm:grid-cols-2">
             <div className="flex items-start gap-3">
               <Truck size={20} className="mt-0.5 shrink-0 text-flame-600" />
