@@ -253,8 +253,8 @@ export function PrivacyPage() {
   <div>
             <h2 className="text-lg font-black text-ink">{lang === 'bn' ? s.bnT : s.t}</h2>
             <p className="mt-2 leading-relaxed text-neutral-600">{lang === 'bn' ? s.bnA : s.a}</p>
-  </Reveal>   
   </div>
+  </Reveal>
         ))}
       </div>
     </div>
