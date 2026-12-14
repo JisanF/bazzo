@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { useStore } from '../context/StoreContext';
 import { Truck, ShieldCheck, RefreshCcw, PhoneCall } from 'lucide-react';
 
 const BADGES = [
@@ -21,15 +23,28 @@ export function CheckoutTrustBadges() {
   );
 }
 
-/* Glowing free-shipping announcement bar for the storefront. */
+function useFlashLeft() {
+  const left = () => {
+    const off = 6 * 36e5, day = 864e5, now = Date.now(); // midnight in Dhaka (UTC+6)
+    return Math.floor((now + off) / day + 1) * day - off - now;
+  };
+  const [ms, setMs] = useState(left);
+  useEffect(() => { const id = setInterval(() => setMs(left()), 1000); return () => clearInterval(id); }, []);
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${p(Math.floor(ms / 36e5))}:${p(Math.floor((ms % 36e5) / 6e4))}:${p(Math.floor((ms % 6e4) / 1e3))}`;
+}
+
 export function FreeShippingBar() {
+  const { lang } = useStore();
+  const t = useFlashLeft();
+  const txt = lang === 'bn' ? `⚡ আজকের ফ্ল্যাশ ডিল শেষ হতে ${t}` : `⚡ DAILY FLASH DEAL ENDS IN ${t}`;
   return (
     <div className="relative overflow-hidden bg-gradient-flame py-2">
       <div className="flex w-max animate-marquee items-center gap-12 text-xs font-black tracking-widest text-white sm:text-sm">
         {[0, 1].map((n) => (
           <div key={n} className="flex items-center gap-12">
-            {['🚚 DELIVERY EVERYWHERE IN BANGLADESH', '💵 CASH ON DELIVERY AVAILABLE', '⚡ ORDER TODAY — DELIVERED IN 24-72 HOURS'].map((txt) => (
-              <span key={txt} className="flex items-center gap-3">
+            {[0, 1, 2].map((k) => (
+              <span key={k} className="flex items-center gap-3">
                 {txt} <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
               </span>
             ))}
