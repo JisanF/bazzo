@@ -5,7 +5,7 @@ import * as React from "react"
 
 export interface GlowButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** "always" loops the glow on its own. "hover" holds a still glow and plays while hovered or focused. */
-  trigger?: "always" | "hover"
+  trigger?: "always" | "hover" | "still"
   /** Seconds per loop. Each loop is two laps of the rim, a hold at the top and a split. */
   duration?: number
   /** The two highlight tints as hex: [blue, magenta]. */
@@ -266,7 +266,7 @@ export const GlowButton = React.forwardRef<HTMLButtonElement, GlowButtonProps>(f
 
     function sync() {
       const still = motion.matches || el!.disabled
-      const play = !still && visible && (trigger === "always" || hovered || stopAt < Infinity)
+      const play = !still && visible && trigger !== "still" && (trigger === "always" || hovered || stopAt < Infinity)
       if (still) frame = 0
       if (play && !raf) {
         from = frame
