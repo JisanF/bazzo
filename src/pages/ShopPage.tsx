@@ -184,8 +184,8 @@ export function ShopPage() {
       </div>
 
       {filtersOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 lg:hidden" onClick={() => setFiltersOpen(false)}>
-          <div className="absolute bottom-0 max-h-[80vh] w-full overflow-y-auto rounded-t-3xl bg-white p-6" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4 lg:hidden" onClick={() => setFiltersOpen(false)}>
+  <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-6 flex items-center justify-between">
               <h2 className="text-lg font-bold">{lang === 'bn' ? 'ফিল্টার' : 'Filters'}</h2>
               <button onClick={() => setFiltersOpen(false)} aria-label="close"><X size={22} /></button>
