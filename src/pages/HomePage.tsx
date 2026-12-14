@@ -123,7 +123,6 @@ export function HomePage() {
                     <p className="mt-3 text-sm text-white/90 drop-shadow sm:mt-4 sm:text-base md:text-lg">{ht.subtitle}</p>
                     <GlowButton
                       onClick={() => navigate(b.cta_link)}
-                      trigger="hover"
                       colors={GLOW.orange}
                       className="mt-6 text-sm sm:mt-8"
                     >
