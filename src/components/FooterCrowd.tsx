@@ -325,7 +325,7 @@ function avatar(s: Spec): string {
   if (pose === 'wave') o.push(L('M34,46 L27,72 L28,92'), hand(28, 95), L('M66,46 L80,54 L82,32'), openHand(82, 26, 8));
   if (pose === 'shrug') o.push(L('M34,46 L22,64 L10,58'), openHand(8, 53, -95), L('M66,46 L78,64 L90,58'), openHand(92, 53, 95));
   if (pose === 'crossed') o.push(L('M34,46 L28,70 L62,64'), L('M66,46 L72,72 L38,70'), hand(62, 63), hand(38, 71));
-  if (pose === 'chin') o.push(L('M34,46 L27,72 L28,92'), hand(28, 95), L('M66,46 L74,62 L54,38'), hand(55, 35, 4.2));
+  if (pose === 'chin') o.push(L('M34,46 L27,72 L28,92'), hand(28, 95), L('M66,46 L74,62 L54,38'), fist(55, 35, 4.2));
   if (pose === 'thumb') {
     o.push(L('M34,46 L27,72 L28,92'), hand(28, 95), L('M66,46 L78,62 L74,46'), fist(74, 43, 4.8));
     o.push(`<path d="M72,39 L72,30" ${st(3.6)} fill="none"/><path d="M72,39 L72,30" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`);
