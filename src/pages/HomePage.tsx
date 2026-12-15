@@ -71,7 +71,7 @@ export function HomePage() {
     return () => clearInterval(id);
   }, [banners.length]);
 
-  const flashProducts = products.filter((p) => p.flash_deal).slice(0, 4);
+  const flashProducts = products.filter((p) => p.featured).slice(0, 4);
   const featured = products.filter((p) => p.featured).slice(0, 8);
     // Best sellers = most sold. Until 4 products have sales, it is filled with products you marked as best seller.
   const bestsellers = (() => {
