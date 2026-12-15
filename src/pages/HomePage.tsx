@@ -194,7 +194,7 @@ colors={GLOW.orange}
         {catsOpen && (
           <div className="mt-6 grid grid-cols-4 gap-2 sm:gap-4 md:grid-cols-8">
             {CATEGORIES.map((c, i) => (
-              <Reveal key={c} delay={i * 50} variant="fade">
+              <Reveal key={c} delay={i * 70} variant="fade">
                 <Link
                   to={`/shop?category=${encodeURIComponent(c)}`}
                   className="group flex flex-col items-center gap-2.5 rounded-2xl p-1.5 transition active:scale-95 sm:gap-3"
@@ -218,7 +218,7 @@ colors={GLOW.orange}
           <div className="mx-auto max-w-8xl px-4">
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {flashProducts.map((p, i) => (
-                <Reveal key={p.id} delay={i * 60} variant="fade">
+                <Reveal key={p.id} delay={i * 60} variant="auto">
                   <ProductCard product={p} />
                 </Reveal>
               ))}
