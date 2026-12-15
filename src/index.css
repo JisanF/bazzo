@@ -79,8 +79,9 @@
   50% { transform: translateX(90%); }
   100% { transform: translateX(220%); }
 }
-.page-enter {
-  animation: bazzo-page-enter 0.55s ease-out both;
+  .page-enter {
+  animation: bazzo-page-enter 0.55s ease-out backwards;
+  }
 }
 
 @keyframes bazzo-soft-float {
