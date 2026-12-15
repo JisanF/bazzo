@@ -177,7 +177,7 @@ export function ShopPage() {
             </div>
           ) : (
             <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-              {filtered.map((p, i) => <Reveal key={p.id} variant="pop" once delay={(i % 4) * 60}><ProductCard product={p} /></Reveal>)}
+              {filtered.map((p, i) => <Reveal key={p.id} variant="auto" delay={(i % 4) * 60}><ProductCard product={p} /></Reveal>)}
             </div>
           )}
         </div>
