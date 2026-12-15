@@ -212,7 +212,7 @@ colors={GLOW.orange}
         )}
       </section>
       
-      {/* ================= random ================= */}
+      {/* ================= featured ================= */}
       {flashProducts.length > 0 && (
         <section className="py-14">
           <div className="mx-auto max-w-8xl px-4">
