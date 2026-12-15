@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useState, type ErrorInfo, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useEffect, useLayoutEffect, useState, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { supabaseConfigError } from './lib/supabase';
@@ -33,7 +33,6 @@ const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage').t
 const AdminVisitorsPage = lazy(() => import('./pages/admin/AdminVisitorsPage').then(({ AdminVisitorsPage: page }) => ({ default: page })));
 import { STORAGE_KEYS } from './lib/constants';
 import { Wrench } from 'lucide-react';
-import { useLayoutEffect } from 'react'; // add to your existing react import
 setTimeout(() => { void import('./pages/ProductDetailPage'); void import('./pages/CheckoutPage'); }, 2000);
 
 function ScrollToTop() {
@@ -78,12 +77,6 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
   render() {
     return this.state.hasError ? <RuntimeError /> : this.props.children;
   }
-}
-
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [pathname]);
-  return null;
 }
 
 function PageLoading() {
