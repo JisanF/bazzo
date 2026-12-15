@@ -218,7 +218,7 @@ colors={GLOW.orange}
           <div className="mx-auto max-w-8xl px-4">
             <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
               {flashProducts.map((p, i) => (
-                <Reveal key={p.id} delay={i * 60} once>
+                <Reveal key={p.id} delay={i * 60} variant="fade">
                   <ProductCard product={p} />
                 </Reveal>
               ))}
