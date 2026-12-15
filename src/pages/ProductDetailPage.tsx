@@ -4,6 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { useProducts } from '../hooks/useProducts';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
+import { RichDescription } from '../components/RichDescription';
 import { formatTaka, computeDiscount } from '../lib/constants';
 import { recordProductView, relatedFor } from '../lib/recommend';
 import { mediaKind, embedUrl, isHttpUrl } from '../lib/media';
@@ -160,7 +161,7 @@ export function ProductDetailPage() {
             )}
           </div>
 
-          <p className="mt-6 leading-relaxed text-neutral-600">{product.description}</p>
+          <div className="mt-6"><RichDescription text={product.description} name={product.name} /></div>
 
           {(product.media_urls || []).filter(isHttpUrl).length > 0 && (
             <div className="mt-6 space-y-4">
