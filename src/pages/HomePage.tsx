@@ -282,7 +282,7 @@ function ProductSection({ title, link, items, loading }: { title: string; link?:
       ) : (
         <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
           {items.map((p, i) => (
-            <Reveal key={p.id} delay={i * 60} once>
+            <Reveal key={p.id} delay={i * 60}>
               <ProductCard product={p} />
             </Reveal>
           ))}
