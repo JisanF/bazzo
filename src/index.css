@@ -81,6 +81,7 @@
 }
   .page-enter {
   animation: bazzo-page-enter 0.55s ease-out backwards;
+   }
   }
 }
 
