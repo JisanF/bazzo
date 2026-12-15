@@ -33,7 +33,14 @@ const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage').t
 const AdminVisitorsPage = lazy(() => import('./pages/admin/AdminVisitorsPage').then(({ AdminVisitorsPage: page }) => ({ default: page })));
 import { STORAGE_KEYS } from './lib/constants';
 import { Wrench } from 'lucide-react';
+import { useLayoutEffect } from 'react'; // add to your existing react import
 setTimeout(() => { void import('./pages/ProductDetailPage'); void import('./pages/CheckoutPage'); }, 2000);
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useLayoutEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }, [pathname]);
+  return null;
+}
 
 function RuntimeError() {
   return (
@@ -115,6 +122,7 @@ function MaintenanceScreen() {
 }
 
 function StorefrontLayout() {
+  const { pathname } = useLocation();
   const { settings } = useStore();
   if (settings.maintenance_mode) return <MaintenanceScreen />;
   return (
@@ -122,7 +130,7 @@ function StorefrontLayout() {
   <ShaderBackground />
       <Header />
       <FreeShippingBar />
-      <main className="page-enter min-h-[60vh]">
+      <main key={pathname} className="page-enter min-h-[60vh]">
         <Suspense fallback={<PageLoading />}>
           <Routes>
           <Route path="/" element={<HomePage />} />
