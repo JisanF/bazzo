@@ -298,7 +298,7 @@ export function AdminProductsPage() {
                 <div className="flex flex-wrap gap-4">
                   {([
                     ['featured', 'Featured'], ['bestseller', 'Best Seller'],
-                    ['new_arrival', 'New'], ['flash_deal', 'Random Products'],
+                    ['new_arrival', 'New'],
                   ] as const).map(([key, label]) => (
                     <label key={key} className="flex items-center gap-2 text-sm font-semibold text-neutral-700">
                       <input
