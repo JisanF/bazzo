@@ -25,7 +25,7 @@ type Env = { canvas: HTMLCanvasElement; gl: Gl; lost: (on: boolean) => void };
 type Scene = NonNullable<ReturnType<typeof buildScene>>;
 const RANGE = { intensity: [0, 1, 0.7], scale: [0.25, 4, 1], speed: [0, 4, 1] }; // min, max, default
 /** DPR cap, pixel budget, pull easing (per s), first second of flow, longest frame step (s). */
-const LIMITS = { dpr: 1, ease: 3, pixels: 250_000, start: 80, step: 0.1 };
+const LIMITS = { dpr: 1, ease: 3, pixels: 700_000, start: 80, step: 0.1 };
 const UNIFORMS = ["view", "field", "base", "accent", "ink"];
 const VERTEX = `attribute vec2 position;
 void main() { gl_Position = vec4(position, 0.0, 1.0); }`;
