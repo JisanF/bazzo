@@ -72,36 +72,168 @@ export function GlassStyles() {
 }
 
 const CSS = `
-.gp{position:relative;border-radius:24px;
-  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
-  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 40px -20px rgba(201,63,8,.32);
-  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
-  transition:transform .5s cubic-bezier(.22,1,.36,1)}
-.gp:hover{transition-duration:.12s}
-/* rim light: a thin bright edge that fades to orange, like light catching the glass */
-.gp::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
-  background:conic-gradient(from 210deg,rgba(255,255,255,.95),rgba(251,124,60,.5),rgba(255,255,255,.25),rgba(253,168,115,.6),rgba(255,255,255,.95));
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
-  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
-/* glare that follows the mouse */
-.gp::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(220px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.7),transparent 65%);
-  opacity:var(--go,0);transition:opacity .4s}
-.gp-in{position:relative;z-index:1}
-/* glowing outline: a solid orange ring that pulses */
-.gp-glow{animation:gpGlow 2s ease-in-out infinite}
-@keyframes gpGlow{
-  0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 2px rgba(251,124,60,.55),0 0 10px rgba(234,88,12,.35),0 18px 40px -20px rgba(201,63,8,.32)}
-  50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 2px rgba(249,106,31,.95),0 0 26px rgba(234,88,12,.75),0 18px 40px -20px rgba(201,63,8,.32)}}
-/* liquid button: the light inside the glass drifts slowly */
-.liquid-btn{animation:liquidMove 7s ease-in-out infinite}
-@keyframes liquidMove{
-  0%,100%{background-position:0% 0%,100% 100%,0 0}
-  50%{background-position:100% 40%,0% 60%,0 0}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.gp{background:rgba(255,255,255,.92)}}
-@media(prefers-reduced-motion:reduce){
-  .gp{transform:none!important;transition:none}.gp::after{display:none}
-  .liquid-btn{animation:none}
-  .gp-glow{animation:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 0 0 2px rgba(249,106,31,.8),0 0 16px rgba(234,88,12,.5)}}
-`;
+@property --gp-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.gp {
+  position: relative;
+  isolation: isolate;
+  border-radius: 24px;
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.72),
+    rgba(255,255,255,.38)
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(1.55);
+  backdrop-filter: blur(22px) saturate(1.55);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.85),
+    inset 0 0 25px rgba(255,255,255,.12),
+    0 18px 45px -24px rgba(201,63,8,.28);
+
+  transform: perspective(1000px)
+    rotateX(var(--rx,0deg))
+    rotateY(var(--ry,0deg));
+
+  transition: transform .5s cubic-bezier(.22,1,.36,1);
+}
+
+.gp:hover {
+  transition-duration: .15s;
+}
+
+/* Subtle glass rim on normal cards */
+.gp::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 2;
+
+  background: linear-gradient(
+    145deg,
+    rgba(255,255,255,.9),
+    rgba(251,124,60,.24) 45%,
+    rgba(255,255,255,.55)
+  );
+
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Moving light around the glowing card */
+.gp-glow::before {
+  padding: 1.8px;
+
+  background: conic-gradient(
+    from var(--gp-angle),
+    rgba(255,255,255,.12) 0deg,
+    rgba(255,255,255,.12) 220deg,
+    rgba(255,150,90,.65) 245deg,
+    rgba(255,255,255,1) 265deg,
+    rgba(255,115,45,1) 280deg,
+    rgba(255,175,110,.7) 300deg,
+    rgba(255,255,255,.12) 330deg,
+    rgba(255,255,255,.12) 360deg
+  );
+
+  animation: gpRotate 5s linear infinite;
+
+  filter: drop-shadow(0 0 3px rgba(249,106,31,.65));
+}
+
+@keyframes gpRotate {
+  to {
+    --gp-angle: 360deg;
+  }
+}
+
+/* Soft external orange aura */
+.gp-glow {
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.85),
+    0 0 9px rgba(234,88,12,.18),
+    0 0 22px rgba(234,88,12,.14),
+    0 18px 45px -24px rgba(201,63,8,.3);
+}
+
+/* Subtle mouse-following reflection */
+.gp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+
+  background: radial-gradient(
+    260px circle at var(--gx,50%) var(--gy,0%),
+    rgba(255,255,255,.38),
+    transparent 70%
+  );
+
+  opacity: var(--go,0);
+  transition: opacity .4s;
+}
+
+.gp-in {
+  position: relative;
+  z-index: 1;
+}
+
+/* Liquid glass button */
+.liquid-btn {
+  animation: liquidMove 7s ease-in-out infinite;
+}
+
+@keyframes liquidMove {
+  0%,100% {
+    background-position: 0% 0%,100% 100%,0 0;
+  }
+  50% {
+    background-position: 100% 40%,0% 60%,0 0;
+  }
+}
+
+@supports not (
+  (backdrop-filter: blur(1px)) or
+  (-webkit-backdrop-filter: blur(1px))
+) {
+  .gp {
+    background: rgba(255,255,255,.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gp {
+    transform: none !important;
+    transition: none;
+  }
+
+  .gp::after {
+    display: none;
+  }
+
+  .gp-glow::before,
+  .liquid-btn {
+    animation: none;
+  }
+
+  .gp-glow::before {
+    background: linear-gradient(
+      145deg,
+      rgba(255,255,255,.9),
+      rgba(251,124,60,.8),
+      rgba(255,255,255,.9)
+    );
+  }
+}
