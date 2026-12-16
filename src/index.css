@@ -97,10 +97,11 @@
 }
 .reveal {
   opacity: 0;
-  filter: blur(10px);
   transform: translate3d(0, 40px, 0);
-  transition: opacity .8s var(--ease), filter .8s var(--ease), transform .9s var(--spring);
-  will-change: opacity, transform, filter;
+  transition: opacity .8s var(--ease), transform .9s var(--spring);
+}
+@media (hover: hover) and (pointer: fine) {
+  .reveal { filter: blur(10px); transition: opacity .8s var(--ease), filter .8s var(--ease), transform .9s var(--spring); }
 }
 .reveal.r-up    { transform: translate3d(0, 70px, 0); }
 .reveal.r-up.from-above { transform: translate3d(0, -70px, 0); }
