@@ -22,7 +22,7 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-orange-100/80 bg-white/75 shadow-[0_8px_30px_rgba(255,106,0,0.08)] backdrop-blur-2xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/60">
+    <header className="sticky top-0 z-50 border-b border-orange-100/80 bg-white/65 shadow-[0_8px_30px_rgba(255,106,0,0.08)] backdrop-blur-2xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/60">
       <div className="relative mx-auto flex max-w-8xl items-center gap-3 px-3 py-2.5 sm:gap-5 sm:px-4 sm:py-3">
         <Link to="/" className="shrink-0 transition-transform duration-300 hover:scale-105">
           <TextLogo />
