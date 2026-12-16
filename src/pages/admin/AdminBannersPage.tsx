@@ -4,7 +4,7 @@ import type { Banner } from '../../lib/types';
 import { Plus, Pencil, Trash2, X, Loader2 } from 'lucide-react';
 
 const EMPTY: Partial<Banner> = {
-  image_url: '', title_en: '', title_bn: '', subtitle_en: '', subtitle_bn: '',
+  image_url: '', title_en: '', subtitle_en: '',
   badge: '', cta_link: '/shop', sort_order: 0, active: true,
 };
 
@@ -91,7 +91,6 @@ export function AdminBannersPage() {
                 )}
               </div>
               <p className="mt-2 font-black text-ink">{b.title_en}</p>
-              <p className="text-sm text-neutral-500">{b.title_bn}</p>
               <p className="mt-1 text-xs text-neutral-400">{b.subtitle_en}</p>
               <div className="mt-4 flex gap-2">
                 <button onClick={() => setEditing(b)} className="flex flex-1 items-center justify-center gap-1.5 rounded-full bg-gradient-flame py-2 text-xs font-bold text-white">
@@ -115,8 +114,8 @@ export function AdminBannersPage() {
             </div>
             <div className="space-y-4">
               {([
-                ['image_url', 'Image URL'], ['title_en', 'Title (English)'], ['title_bn', 'Title (Bangla)'],
-                ['subtitle_en', 'Subtitle (English)'], ['subtitle_bn', 'Subtitle (Bangla)'],
+                ['image_url', 'Image URL'], ['title_en', 'Title'],
+                ['subtitle_en', 'Subtitle'],
                 ['badge', 'Badge text'], ['cta_link', 'Button link (e.g. /shop)'],
               ] as const).map(([key, label]) => (
                 <label key={key} className="block">

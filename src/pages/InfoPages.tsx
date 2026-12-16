@@ -1,12 +1,8 @@
 import { useState } from 'react';
-import { useStore } from '../context/StoreContext';
 import { Reveal } from '../components/Reveal';
-import { Mail, MapPin, Phone, MessageCircle, Facebook, Send, ChevronDown, Music2, Loader2 } from 'lucide-react';
-import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
-import { GlowButton, GLOW } from '../components/GlowButton';
+import { ChevronDown } from 'lucide-react';
 
 export function AboutPage() {
-  const { lang } = useStore();
   return (
     <div className="mx-auto max-w-4xl px-4 py-14">
       <Reveal variant="fade">
@@ -14,28 +10,23 @@ export function AboutPage() {
           <span className="rounded-full bg-flame-50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-flame-600">
             About Bazzo
           </span>
-          <h1 className="mt-5 text-4xl font-black text-ink md:text-5xl">
-            {lang === 'bn' ? 'সবকিছু, এক জায়গায়।' : 'Everything, in one place.'}
-          </h1>
+          <h1 className="mt-5 text-4xl font-black text-ink md:text-5xl">Everything, in one place.</h1>
         </div>
       </Reveal>
       <Reveal variant="fade">
         <div className="prose prose-neutral mt-10 max-w-none space-y-5 text-[15px] leading-relaxed text-neutral-600">
           <p>
-            {lang === 'bn'
-              ? 'ব্যাজো বাংলাদেশের একটি আধুনিক অনলাইন শপিং প্ল্যাটফর্ম, যেখানে আপনি পাবেন ফ্যাশন, কসমেটিক্স, ইলেকট্রনিক্স, খাবার, গ্রোসারি, হোম প্রোডাক্ট এবং বাচ্চাদের জিনিস — সব একসাথে।'
-              : 'Bazzo is a modern online shopping platform built for Bangladesh. From fashion and cosmetics to electronics, groceries, home essentials and kids products — everything you need, in one trusted place.'}
+            Bazzo is a modern online shopping platform built for Bangladesh. From fashion and cosmetics to electronics,
+            groceries, home essentials and kids products — everything you need, in one trusted place.
           </p>
           <p>
-            {lang === 'bn'
-              ? 'তমাদের লক্ষ্য একটাই — সারা বাংলাদেশের মানুষ যেন সঠিক দামে ১০০% আসল পণ্য কিনতে পারে, ঘরে বসেই।'
-              : 'One simple mission: let every person in Bangladesh buy 100% authentic products at honest prices, without leaving home.'}
+            One simple mission: let every person in Bangladesh buy 100% authentic products at honest prices, without leaving home.
           </p>
           <div className="grid gap-4 sm:grid-cols-3">
             {[
-              { n: '8+', l: lang === 'bn' ? 'সন্তুষ্ট গ্রাহক' : 'Happy Customers' },
-              { n: '64', l: lang === 'bn' ? 'জেলায় ডেলিভারি' : 'Districts Served' },
-              { n: '19+', l: lang === 'bn' ? 'প্রোডাক্ট' : 'Products Listed' },
+              { n: '8+', l: 'Happy Customers' },
+              { n: '64', l: 'Districts Served' },
+              { n: '19+', l: 'Products Listed' },
             ].map((s) => (
               <div key={s.n} className="rounded-2xl bg-neutral-50 p-6 text-center">
                 <p className="text-3xl font-black text-gradient-flame">{s.n}</p>
@@ -44,9 +35,8 @@ export function AboutPage() {
             ))}
           </div>
           <p>
-            {lang === 'bn'
-              ? 'ক্যাশ অন ডেলিভারি, বিকাশ ও নগদে পেমেন্ট সুবিধা এবং ২৪-৭২ ঘণ্টায় সারাদেশে ডেলিভারি — ব্যাজো আপনার বিশ্বাসের যোগ্য হতে প্রতিদিন কাজ করে।'
-              : 'With Cash on Delivery, bKash and Nagad payment options, and 24-72 hour nationwide delivery, Bazzo works every day to earn your trust.'}
+            With Cash on Delivery, bKash and Nagad payment options, and 24-72 hour nationwide delivery, Bazzo works
+            every day to earn your trust.
           </p>
         </div>
       </Reveal>
@@ -57,45 +47,32 @@ export function AboutPage() {
 const FAQS = [
   {
     q: 'How long does delivery take?',
-    bnQ: 'ডেলিভারিতে কত সময় লাগে?',
     a: 'Inside Khulna: next day (24 hours). Outside Khulna: 48-72 hours depending on your district.',
-    bnA: 'খুলনার ভিতরে: পরের দিন (২৪ ঘণ্টা)। খুলনার বাইরে: ৪৮-৭২ ঘণ্টা।',
   },
   {
     q: 'What payment methods do you accept?',
-    bnQ: 'কোন কোন পেমেন্ট মেথড আছে?',
     a: 'Cash on Delivery, plus manual bKash / Nagad send money. For mobile payments, send the money and upload the payment screenshot at checkout.',
-    bnA: 'ক্যাশ অন ডেলিভারি, এবং বিকাশ / নগদ সেন্ড মানি। মোবাইল ব্যাংকিংয়ে টাকা পাঠিয়ে চেকআউটে পেমেন্টের স্ক্রিনশট দিন।',
   },
   {
     q: 'Are the products authentic?',
-    bnQ: 'প্রোডাক্ট কি আসল?',
     a: 'Yes. Every product is sourced from authorized suppliers and checked before dispatch. If you ever receive a fake item, we refund 100%.',
-    bnA: 'হ্যাঁ। সব প্রোডাক্ট অনুমোদিত সরবরাহকারীর কাছ থেকে আসে এবং পাঠানোর আগে পরীক্ষা করা হয়। নকল পণ্য পেলে ১০০% টাকা ফেরত।',
   },
   {
     q: 'Can I return a product?',
-    bnQ: 'প্রোডাক্ট ফেরত দেওয়া যাবে কি?',
     a: 'Yes, within 4 days of receiving it, if the product is unused and in original packaging. Delivery charge is non-refundable.',
-    bnA: 'হ্যাঁ, পাওয়ার ৪ দিনের মধ্যে, অব্যবহৃত ও আসল প্যাকেজিংয়ে থাকলে। ডেলিভারি চার্জ ফেরতযোগ্য নয়।',
   },
   {
     q: 'How can I track my order?',
-    bnQ: 'অর্ডার কীভাবে ট্র্যাক করব?',
     a: 'Go to the Track Order page and enter the phone number you used at checkout. You will see the live status of every order.',
-    bnA: 'ট্র্যাক অর্ডার পেজে গিয়ে যে নম্বরে অর্ডার করেছেন সেটি দিন। প্রতিটি অর্ডারের বর্তমান অবস্থা দেখতে পাবেন।',
   },
 ];
 
 export function FaqPage() {
   const [open, setOpen] = useState<number | null>(0);
-  const { lang } = useStore();
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14">
-      <h1 className="text-center text-4xl font-black text-ink">
-        {lang === 'bn' ? 'সাধারণ প্রশ্ন' : 'Frequently Asked Questions'}
-      </h1>
+      <h1 className="text-center text-4xl font-black text-ink">Frequently Asked Questions</h1>
       <div className="mt-10 space-y-3">
         {FAQS.map((f, i) => (
           <Reveal variant="fade" key={i} delay={i * 40}>
@@ -104,12 +81,12 @@ export function FaqPage() {
                 onClick={() => setOpen(open === i ? null : i)}
                 className="flex w-full items-center justify-between gap-4 p-5 text-left"
               >
-                <span className="font-bold text-ink">{lang === 'bn' ? f.bnQ : f.q}</span>
+                <span className="font-bold text-ink">{f.q}</span>
                 <ChevronDown size={18} className={`shrink-0 text-flame-600 transition-transform ${open === i ? 'rotate-180' : ''}`} />
               </button>
               <div className={`grid transition-all duration-300 ${open === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}>
                 <div className="overflow-hidden">
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-neutral-600">{lang === 'bn' ? f.bnA : f.a}</p>
+                  <p className="px-5 pb-5 text-sm leading-relaxed text-neutral-600">{f.a}</p>
                 </div>
               </div>
             </div>
@@ -121,52 +98,41 @@ export function FaqPage() {
 }
 
 export function PrivacyPage() {
-  const { lang } = useStore();
   const sections = [
     {
       t: 'Information We Collect',
-      bnT: 'আমরা যা তথ্য সংগ্রহ করি',
       a: 'When you place an order, we collect your phone number and delivery address.',
-      bnA: 'অর্ডার করার সময় আমরা আপনার ফোন নম্বর ও ঠিকানা সংগ্রহ করি।'
     },
     {
       t: 'How We Use Your Information',
-      bnT: 'তথ্য যেভাবে ব্যবহার হয়',
       a: 'Your information is used only to process orders, contact you about your order, and improve our store. We never sell your data to third parties.',
-      bnA: 'আপনার তথ্য শুধু অর্ডার প্রক্রিয়াকরণ, যোগাযোগ এবং দোকান উন্নয়নে ব্যবহার হয়। আমরা কখনো তথ্য বিক্রি করি না।',
     },
     {
       t: 'Payment Information',
-      bnT: 'পেমেন্ট তথ্য',
       a: 'We never see or store your bKash/Nagad PIN. For mobile payments, the payment screenshot is sent to our order notification inbox.',
-      bnA: 'আমরা কখনো আপনার বিকাশ/নগদ PIN দেখি বা সংরক্ষণ করি না। মোবাইল পেমেন্টের স্ক্রিনশট শুধু অর্ডার নোটিফিকেশনের জন্য পাঠানো হয়।'
     },
     {
       t: 'Cookies & Local Storage',
-      bnT: 'কুকিজ ও লোকাল স্টোরেজ',
       a: 'We use browser local storage to keep your cart and wishlist between visits. No third-party tracking cookies are used.',
-      bnA: 'কার্ট ও উইশলিস্ট মনে রাখতে আমরা ব্রাউজার লোকাল স্টোরেজ ব্যবহার করি। কোনো থার্ড-পার্টি ট্র্যাকিং কুকি নেই।',
     },
     {
       t: 'Contact',
-      bnT: 'যোগাযোগ',
       a: 'For any privacy question, email bazzobd@gmail.com or call +8801344224546.',
-      bnA: 'গোপনীয়তা নিয়ে প্রশ্ন থাকলে bazzobd@gmail.com এ ইমেইল করুন বা +৮৮০১৩৪৪২২৪৫৪৬ এ কল করুন।'
     },
   ];
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14">
-      <h1 className="text-4xl font-black text-ink">{lang === 'bn' ? 'গোপনীয়তা নীতি' : 'Privacy Policy'}</h1>
+      <h1 className="text-4xl font-black text-ink">Privacy Policy</h1>
       <p className="mt-2 text-sm text-neutral-400">Last updated: December 2026</p>
       <div className="mt-8 space-y-8">
         {sections.map((s, i) => (
-  <Reveal key={s.t} variant="fade" delay={i * 40}>
-  <div>
-            <h2 className="text-lg font-black text-ink">{lang === 'bn' ? s.bnT : s.t}</h2>
-            <p className="mt-2 leading-relaxed text-neutral-600">{lang === 'bn' ? s.bnA : s.a}</p>
-  </div>
-  </Reveal>
+          <Reveal key={s.t} variant="fade" delay={i * 40}>
+            <div>
+              <h2 className="text-lg font-black text-ink">{s.t}</h2>
+              <p className="mt-2 leading-relaxed text-neutral-600">{s.a}</p>
+            </div>
+          </Reveal>
         ))}
       </div>
     </div>

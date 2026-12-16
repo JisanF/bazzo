@@ -6,11 +6,11 @@ import type { OrderStatus } from '../lib/types';
 import { Search, Loader2, PackageSearch, MapPin, CreditCard } from 'lucide-react';
 import { GlowButton, GLOW } from '../components/GlowButton';
 
-const STEPS: Array<{ id: OrderStatus; en: string; bn: string }> = [
-  { id: 'pending', en: 'Pending', bn: 'অপেক্ষমাণ' },
-  { id: 'confirmed', en: 'Confirmed', bn: 'নিশ্চিত' },
-  { id: 'shipped', en: 'Shipped', bn: 'পাঠানো হয়েছে' },
-  { id: 'delivered', en: 'Delivered', bn: 'ডেলিভারি হয়েছে' },
+const STEPS: Array<{ id: OrderStatus; en: string }> = [
+  { id: 'pending', en: 'Pending' },
+  { id: 'confirmed', en: 'Confirmed' },
+  { id: 'shipped', en: 'Shipped' },
+  { id: 'delivered', en: 'Delivered' },
 ];
 
 const STATUS_STYLE: Record<OrderStatus, string> = {
@@ -34,7 +34,7 @@ interface TrackedOrder {
 }
 
 export function TrackOrderPage() {
-  const { lang, tr } = useStore();
+  const { tr } = useStore();
   const [phone, setPhone] = useState('');
   const [orders, setOrders] = useState<TrackedOrder[] | null>(null);
   const [loading, setLoading] = useState(false);
@@ -45,7 +45,7 @@ export function TrackOrderPage() {
     setError('');
     const normalizedPhone = phone.replace(/[\s-]/g, '');
     if (!/^01[3-9]\d{8}$/.test(normalizedPhone)) {
-      setError(lang === 'bn' ? 'সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন' : 'Please enter a valid 11-digit mobile number');
+      setError('Please enter a valid 11-digit mobile number');
       return;
     }
     setLoading(true);
@@ -90,8 +90,7 @@ export function TrackOrderPage() {
         </div>
         <GlowButton type="submit" disabled={loading} colors={GLOW.white} className="mt-4 w-full">
           {loading ? <Loader2 size={16} className="animate-spin" /> : <Search size={16} />}
-          {lang === 'bn' ? 'খুঁজুন' : 'Find My Order'}
-        </GlowButton>
+          Find My Order        </GlowButton>
       </form>
 
       {error && (
@@ -103,13 +102,13 @@ export function TrackOrderPage() {
       )}
 
       <div className="mt-10 space-y-6">
-        {orders?.map((o) => <OrderCard key={o.order_code} order={o} lang={lang} />)}
+        {orders?.map((o) => <OrderCard key={o.order_code} order={o} />)}
       </div>
     </div>
   );
 }
 
-function OrderCard({ order, lang }: { order: TrackedOrder; lang: 'en' | 'bn' }) {
+function OrderCard({ order }: { order: TrackedOrder }) {
   const cancelled = order.status === 'cancelled';
   const currentIdx = STEPS.findIndex((s) => s.id === order.status);
 
@@ -125,9 +124,7 @@ function OrderCard({ order, lang }: { order: TrackedOrder; lang: 'en' | 'bn' }) 
           <p className="text-lg font-black text-ink">{order.order_code}</p>
         </div>
         <span className={`rounded-full px-4 py-1.5 text-sm font-bold ${STATUS_STYLE[order.status]}`}>
-          {lang === 'bn'
-            ? (STEPS.find((s) => s.id === order.status)?.bn ?? order.status)
-            : order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+          {order.status.charAt(0).toUpperCase() + order.status.slice(1)}
         </span>
       </div>
 
@@ -142,7 +139,7 @@ function OrderCard({ order, lang }: { order: TrackedOrder; lang: 'en' | 'bn' }) 
                   {i + 1}
                 </div>
                 <span className={`mt-1.5 whitespace-nowrap text-[10px] font-semibold sm:text-xs ${i <= currentIdx ? 'text-flame-600' : 'text-neutral-400'}`}>
-                  {lang === 'bn' ? s.bn : s.en}
+                  {s.en}
                 </span>
               </div>
               {i < STEPS.length - 1 && (
@@ -171,7 +168,7 @@ function OrderCard({ order, lang }: { order: TrackedOrder; lang: 'en' | 'bn' }) 
       </div>
 
       <p className="mt-3 text-xs text-neutral-400">
-        {new Date(order.created_at).toLocaleString(lang === 'bn' ? 'bn-BD' : 'en-GB', { timeZone: 'Asia/Dhaka' })}
+        {new Date(order.created_at).toLocaleString('en-GB', { timeZone: 'Asia/Dhaka' })}
       </p>
     </div>
   );

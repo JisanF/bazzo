@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Check, FileText, Loader2, Mail, MapPin, Paperclip, Send, X } from 'lucide-react';
-import { useStore } from '@/context/StoreContext';
 import { FUNCTIONS_URL, supabaseAnonKey } from '@/lib/supabase';
 import { GlowButton, GLOW } from '@/components/GlowButton';
 import { GlassPane, GlassStyles, LIQUID_BUTTON } from '@/components/GlassPane';
@@ -28,8 +27,6 @@ async function shrinkImage(file: File): Promise<File> {
 const sizeLabel = (n: number) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
 export function ContactPage() {
-  const { lang } = useStore();
-  const bn = lang === 'bn';
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ phone: '', message: '' });
   const [sending, setSending] = useState(false);
@@ -58,14 +55,14 @@ export function ContactPage() {
     setFileErr('');
     const ok = f.type.startsWith('image/') || f.type === 'video/mp4' || f.type === 'application/pdf';
     if (!ok) {
-      setFileErr(bn ? 'শুধু ছবি, MP4 ভিডিও বা PDF দেওয়া যাবে।' : 'Only photos, MP4 videos and PDF files are allowed.');
+      setFileErr('Only photos, MP4 videos and PDF files are allowed.');
       return;
     }
     setPicking(true);
     const small = await shrinkImage(f);
     setPicking(false);
     if (small.size > MAX_FILE) {
-      setFileErr(bn ? 'ফাইল ১০ MB এর বেশি বড়।' : 'This file is larger than 10 MB.');
+      setFileErr('This file is larger than 10 MB.');
       return;
     }
     setFile(small);
@@ -101,7 +98,7 @@ export function ContactPage() {
     { icon: Mail, title: 'Email', value: 'bazzobd@gmail.com', href: 'mailto:bazzobd@gmail.com' },
     {
       icon: MapPin,
-      title: bn ? 'ঠিকানা' : 'Address',
+      title: 'Address',
       value: 'Press Club Khulna, Khulna, Bangladesh',
       href: 'https://www.google.com/maps/search/?api=1&query=Khulna+Press+Club',
     },
@@ -121,25 +118,23 @@ export function ContactPage() {
       />
 
       <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
-        <h1 className="text-4xl font-black text-ink md:text-5xl">{bn ? 'যোগাযোগ করুন' : 'Contact Us'}</h1>
-        <p className="mt-2 text-neutral-600">{bn ? 'আমরা আপনার কথা শুনতে চাই।' : 'We would love to hear from you.'}</p>
+        <h1 className="text-4xl font-black text-ink md:text-5xl">Contact Us</h1>
+        <p className="mt-2 text-neutral-600">We would love to hear from you.</p>
 
         <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-5 md:gap-6">
           {/* message form: big pane, no tilt so typing stays steady */}
           <GlassPane className="md:col-span-3">
             <form onSubmit={submit} className="p-5 sm:p-7">
-              <h2 className="text-lg font-black text-ink">{bn ? 'মেসেজ পাঠান' : 'Send us a Message'}</h2>
+              <h2 className="text-lg font-black text-ink">Send us a Message</h2>
               {sent ? (
                 <div className="mt-6 rounded-2xl bg-mint-500/10 p-5 text-sm font-semibold text-mint-600" role="status">
                   <p className="flex items-start gap-3">
                     <Check size={18} className="mt-0.5 shrink-0" />
-                    {bn ? 'ধন্যবাদ! আমরা শীঘ্রই যোগাযোগ করব।' : 'Thank you! We will get back to you soon.'}
+                    Thank you! We will get back to you soon.
                   </p>
                   {fileLost && (
                     <p className="mt-2 pl-[30px] text-xs font-medium text-neutral-600">
-                      {bn
-                        ? 'মেসেজ পৌঁছেছে, কিন্তু ফাইলটি যুক্ত হয়নি। দরকার হলে WhatsApp-এ পাঠান।'
-                        : 'Your message arrived, but the file could not be attached. Send it on WhatsApp if needed.'}
+                      Your message arrived, but the file could not be attached. Send it on WhatsApp if needed.
                     </p>
                   )}
                 </div>
@@ -151,8 +146,8 @@ export function ContactPage() {
                     inputMode="tel"
                     autoComplete="tel"
                     dir="ltr"
-                    placeholder={bn ? 'ফোন নম্বর' : 'Phone number'}
-                    aria-label={bn ? 'ফোন নম্বর' : 'Phone number'}
+                    placeholder="Phone number"
+                    aria-label="Phone number"
                     value={form.phone}
                     onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     className="input bg-white/75"
@@ -161,8 +156,8 @@ export function ContactPage() {
                     required
                     rows={5}
                     maxLength={1000}
-                    placeholder={bn ? 'আপনার বার্তা...' : 'Your message...'}
-                    aria-label={bn ? 'আপনার বার্তা' : 'Your message'}
+                    placeholder="Your message..."
+                    aria-label="Your message"
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
                     className="input resize-none bg-white/75"
@@ -185,7 +180,7 @@ export function ContactPage() {
                       <button
                         type="button"
                         onClick={() => setFile(null)}
-                        aria-label={bn ? 'ফাইল সরান' : 'Remove file'}
+                        aria-label="Remove file"
                         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-neutral-500 transition hover:bg-white hover:text-ink"
                       >
                         <X size={16} />
@@ -195,7 +190,7 @@ export function ContactPage() {
                     <label className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-flame-200 bg-white/60 px-4 py-3 text-sm font-semibold text-flame-700 transition hover:border-flame-400 focus-within:ring-2 focus-within:ring-flame-500">
                       <input ref={fileRef} type="file" accept="image/*,video/mp4,application/pdf" onChange={pick} className="sr-only" />
                       {picking ? <Loader2 size={16} className="animate-spin" /> : <Paperclip size={16} />}
-                      {bn ? 'ছবি বা ফাইল যোগ করুন (ঐচ্ছিক)' : 'Add a photo or file (optional)'}
+                      Add a photo or file (optional)
                     </label>
                   )}
                   {fileErr && (
@@ -204,7 +199,7 @@ export function ContactPage() {
 
                   {sendErr && (
                     <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600" role="alert">
-                      {bn ? 'মেসেজ পাঠানো যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।' : 'Could not send the message. Please try again.'}
+                      Could not send the message. Please try again.
                     </p>
                   )}
 
@@ -217,7 +212,7 @@ export function ContactPage() {
                     style={LIQUID_BUTTON}
                   >
                     {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-                    {bn ? 'পাঠান' : 'Send Message'}
+                    Send Message
                   </GlowButton>
                 </div>
               )}

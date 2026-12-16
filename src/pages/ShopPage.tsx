@@ -128,7 +128,7 @@ export function ShopPage() {
           <input
             value={search}
             onChange={(e) => { setSearch(e.target.value); if (params.get('q')) setParam('q', e.target.value); }}
-            placeholder="Search products..."}
+            placeholder="Search products..."
             className="bare-field flex-1 bg-transparent px-3 py-2.5 text-sm outline-none"
           />
         </div>

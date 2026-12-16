@@ -228,7 +228,7 @@ class Field {
 
   private see(seen?: IntersectionObserverEntry[]) {
     this.box = this.env.canvas.getBoundingClientRect();
-    this.onScreen = seen?.at(-1)?.isIntersecting ?? this.onScreen;
+    this.onScreen = (seen?.[seen.length - 1] ?? { isIntersecting: this.onScreen }).isIntersecting;
     this.wake();
   }
 
