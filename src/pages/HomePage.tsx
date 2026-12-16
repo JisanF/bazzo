@@ -206,7 +206,7 @@ colors={GLOW.orange}
                     {cat(c)}
                   </span>
                 </Link>
-              </reveal>
+              </Reveal>
             ))}
           </div>
         )}
