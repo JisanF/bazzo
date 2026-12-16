@@ -192,9 +192,9 @@ colors={GLOW.orange}
   <ChevronDown size={16} className={`transition-transform duration-300 ${catsOpen ? 'rotate-180' : ''}`} />
 </button>
         {catsOpen && (
-          <div className="mt-6 grid grid-cols-4 gap-2 sm:gap-4 md:grid-cols-8">
-            {CATEGORIES.map((c, i) => (
-              <Reveal key={c} delay={i * 50} variant="fade">
+  <div className="mt-6 grid animate-[catIn_.2s_ease-out] grid-cols-4 gap-2 sm:gap-4 md:grid-cols-8">
+    {CATEGORIES.map((c) => (
+      <div key={c}>
                 <Link
                   to={`/shop?category=${encodeURIComponent(c)}`}
                   className="group flex flex-col items-center gap-2.5 rounded-2xl p-1.5 transition active:scale-95 sm:gap-3"
@@ -206,7 +206,7 @@ colors={GLOW.orange}
                     {cat(c)}
                   </span>
                 </Link>
-              </Reveal>
+              </div>
             ))}
           </div>
         )}
