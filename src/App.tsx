@@ -15,7 +15,7 @@ const CartPage = lazy(() => import('./pages/CartPage').then(({ CartPage: page })
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then(({ CheckoutPage: page }) => ({ default: page })));
 const TrackOrderPage = lazy(() => import('./pages/TrackOrderPage').then(({ TrackOrderPage: page }) => ({ default: page })));
 const WishlistPage = lazy(() => import('./pages/WishlistPage').then(({ WishlistPage: page }) => ({ default: page })));
-const AboutPage = lazy(() => import('./pages/InfoPages').then(({ AboutPage: page }) => ({ default: page })));
+lazy(() => import('./pages/ContactPage'))
 const ContactPage = lazy(() => import('./pages/InfoPages').then(({ ContactPage: page }) => ({ default: page })));
 const FaqPage = lazy(() => import('./pages/InfoPages').then(({ FaqPage: page }) => ({ default: page })));
 const PrivacyPage = lazy(() => import('./pages/InfoPages').then(({ PrivacyPage: page }) => ({ default: page })));
