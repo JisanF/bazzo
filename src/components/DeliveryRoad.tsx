@@ -22,6 +22,7 @@ function Sun({ id, x, y, r }: { id: string; x: number; y: number; r: number }) {
       <circle cx={x} cy={y} r={big} fill={`url(#${id}Halo)`}>
   <animate attributeName="r" values={`${big * 0.9};${big};${big * 0.9}`} dur="6s" repeatCount="indefinite" />
       </circle>
+      <circle cx={x} cy={y} r={r * 1.7} fill="#fff7d6" opacity="0.35" />
       <circle cx={x} cy={y} r={r} fill={`url(#${id}Core)`} />
     </g>
   );
