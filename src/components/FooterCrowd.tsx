@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useStore } from '../context/StoreContext';
 
 /* Walking crowd of 12 hand-drawn black & white shoppers (all drawn at the bottom of this file, no outside server) with
    "what are they doing" chat popups in Floo colours.
@@ -15,17 +14,6 @@ const EN = [
   'Found my headphones',
   'Cash on delivery, love it',
   'Delivering your order!', // only the Bazzo delivery boy says this one
-];
-const BN = [
-  'দারুণ একটা ডিল পেলাম',
-  'গিফট কার্টে যোগ করছি',
-  'বিকাশে চেকআউট করছি',
-  'দাম মিলিয়ে দেখছি',
-  'অর্ডার ট্র্যাক করছি',
-  'নতুন পণ্য দেখছি',
-  'পছন্দের হেডফোন পেলাম',
-  'ক্যাশ অন ডেলিভারি, দারুণ',
-  'আপনার অর্ডার নিয়ে আসছি!',
 ];
 const DELIVERY_ID = 11;
 const TALK = 8; // number of normal messages
@@ -58,8 +46,7 @@ const ChatIcon = () => (
 type P = { d: number; dir: number; speed: number; x: number; id: number };
 
 export default function FooterCrowd() {
-  const { lang } = useStore();
-  const tags = lang === 'bn' ? BN : EN;
+  const tags = EN;
   const mobile = useMedia('(max-width: 639px)');
   const reduced = useMedia('(prefers-reduced-motion: reduce)');
   const count = mobile ? 16 : 34;       // total people: phone / desktop

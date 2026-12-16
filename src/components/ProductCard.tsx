@@ -10,7 +10,7 @@ interface Props {
 }
 
 export function ProductCard({ product, compact = false }: Props) {
-  const { lang, tr, addToCart, wishlist, toggleWishlist } = useStore();
+  const { tr, addToCart, wishlist, toggleWishlist } = useStore();
   const discount = computeDiscount(product.price, product.old_price);
   const inWishlist = wishlist.includes(product.id);
   const inStock = product.stock > 0;

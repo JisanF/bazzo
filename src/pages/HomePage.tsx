@@ -28,7 +28,7 @@ const CATEGORY_ICONS: Record<string, React.ReactNode> = {
 };
 
 export function HomePage() {
-  const { lang, tr, cat } = useStore();
+  const { tr, cat } = useStore();
   const navigate = useNavigate();
   const { products, loading } = useProducts();
   const [banners, setBanners] = useState<Banner[]>([]);
@@ -86,8 +86,8 @@ export function HomePage() {
     .filter((p) => !bestIds.has(p.id))
     .slice(0, 8);
   const heroText = (b: Banner) => ({
-    title: lang === 'bn' ? b.title_bn : b.title_en,
-    subtitle: lang === 'bn' ? b.subtitle_bn : b.subtitle_en,
+    title: b.title_en,
+    subtitle: b.subtitle_en,
   });
 
   return (

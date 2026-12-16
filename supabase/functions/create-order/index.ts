@@ -91,6 +91,18 @@ Deno.serve(async (req: Request) => {
 
     const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
 
+    // If the caller is signed in (bearer token from the browser session), link
+    // the order to that account for their order history. Guests stay guests.
+    let userId: string | null = null;
+    const authHeader = req.headers.get("Authorization") || "";
+    if (authHeader.startsWith("Bearer ")) {
+      const accessToken = authHeader.slice("Bearer ".length).trim();
+      if (accessToken) {
+        const { data: userData } = await supabase.auth.getUser(accessToken);
+        if (userData?.user?.id) userId = userData.user.id;
+      }
+    }
+
     // Never trust prices from the browser: look up each product's real price
     // in the database and recompute everything from it.
     const requestedItems = Array.isArray(items) ? items : [];
@@ -154,6 +166,7 @@ Deno.serve(async (req: Request) => {
       total: cleanTotal,
       payment_method: payment,
       status: "pending",
+      ...(userId ? { user_id: userId } : {}),
     }).select("order_code, created_at").single();
 
     if (error) return json({ error: error.message }, 500);

@@ -1,22 +1,21 @@
 import { useEffect, useState } from 'react';
-import { useStore } from '../context/StoreContext';
 import { Truck, ShieldCheck, RefreshCcw, PhoneCall } from 'lucide-react';
 
 const BADGES = [
-  { icon: Truck, en: 'Nationwide Delivery', bn: 'সারাদেশে ডেলিভারি' },
-  { icon: ShieldCheck, en: '100% Authentic Products', bn: '১০০% আসল পণ্য' },
-  { icon: RefreshCcw, en: '7-Day Easy Returns', bn: '৭ দিনের সহজ রিটার্ন' },
-  { icon: PhoneCall, en: 'Support -24Hour', bn: '২৪ ঘন্টা —সাপোর্ট' },
+  { icon: Truck, en: 'Nationwide Delivery' },
+  { icon: ShieldCheck, en: '100% Authentic Products' },
+  { icon: RefreshCcw, en: '7-Day Easy Returns' },
+  { icon: PhoneCall, en: 'Support -24Hour' },
 ];
 
 /* Trust badges strip shown at the top of checkout. */
 export function CheckoutTrustBadges() {
   return (
     <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-      {BADGES.map(({ icon: Icon, en, bn }) => (
+      {BADGES.map(({ icon: Icon, en }) => (
         <div key={en} className="flex items-center gap-2.5 rounded-xl border border-mint-500/20 bg-mint-500/5 p-3">
           <Icon size={20} className="shrink-0 text-mint-600" />
-          <span className="text-xs font-bold leading-tight text-ink">{bn}</span>
+          <span className="text-xs font-bold leading-tight text-ink">{en}</span>
         </div>
       ))}
     </div>
@@ -35,9 +34,8 @@ function useFlashLeft() {
 }
 
 export function FreeShippingBar() {
-  const { lang } = useStore();
   const t = useFlashLeft();
-  const txt = lang === 'bn' ? `⚡ আজকের ফ্ল্যাশ ডিল শেষ হতে ${t}` : `⚡ DAILY FLASH DEAL ENDS IN ${t}`;
+  const txt = `⚡ DAILY FLASH DEAL ENDS IN ${t}`;
     return (
     <div className="relative overflow-hidden bg-gradient-flame py-2.5 text-center">
       <style>{`

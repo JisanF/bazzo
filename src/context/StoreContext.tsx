@@ -1,17 +1,25 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { getStoredLang, getStoredCart, getStoredWishlist } from '../lib/utils';
+import { getStoredCart, getStoredWishlist } from '../lib/utils';
 import { STORAGE_KEYS } from '../lib/constants';
-import { t, categoryName, type Lang, type TKey } from '../lib/i18n';
+import { t, categoryName, type TKey } from '../lib/i18n';
 import type { CartItem, Product } from '../lib/types';
 import { DEFAULT_SETTINGS } from '../lib/constants';
 import type { StoreSettings } from '../lib/types';
 import { supabase } from '../lib/supabase';
 
+export interface AccountUser {
+  id: string;
+  name: string;
+  email: string;
+  avatarUrl: string;
+}
+
 interface StoreContextShape {
-  lang: Lang;
-  setLang: (l: Lang) => void;
   tr: (key: TKey) => string;
   cat: (name: string) => string;
+  account: AccountUser | null;
+  signInWithGoogle: () => Promise<void>;
+  signOut: () => Promise<void>;
   cart: CartItem[];
   addToCart: (p: Product, qty?: number) => void;
   updateQty: (id: string, qty: number) => void;
@@ -26,21 +34,53 @@ interface StoreContextShape {
 
 const StoreContext = createContext<StoreContextShape | null>(null);
 
+function userFromSession(user: {
+  id?: string;
+  email?: string;
+  user_metadata?: Record<string, unknown>;
+} | null): AccountUser | null {
+  if (!user?.id) return null;
+  const meta = user.user_metadata ?? {};
+  const name = String(meta.full_name || meta.name || user.email || 'Shopper').trim();
+  return {
+    id: user.id,
+    name,
+    email: user.email ?? '',
+    avatarUrl: String(meta.avatar_url || meta.picture || ''),
+  };
+}
+
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>(() => getStoredLang());
   const [cart, setCart] = useState<CartItem[]>(() => getStoredCart());
   const [wishlist, setWishlist] = useState<string[]>(() => getStoredWishlist());
   const [settings, setSettings] = useState<StoreSettings>(DEFAULT_SETTINGS);
+  const [account, setAccount] = useState<AccountUser | null>(null);
 
   useEffect(() => {
     supabase
       .from('settings')
-      .select('store_name,tagline_en,tagline_bn,bkash_number,nagad_number,delivery_inside_khulna,delivery_outside_khulna,whatsapp_number,facebook_link,logo_url,maintenance_mode')
+      .select('store_name,tagline_en,bkash_number,nagad_number,delivery_inside_khulna,delivery_outside_khulna,whatsapp_number,facebook_link,logo_url,maintenance_mode')
       .eq('id', 1)
       .maybeSingle()
       .then(({ data }) => {
         if (data) setSettings({ ...DEFAULT_SETTINGS, ...data });
       });
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    supabase.auth.getSession().then(({ data }) => {
+      if (!cancelled) setAccount(userFromSession(data.session?.user ?? null));
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      void Promise.resolve().then(() => {
+        if (!cancelled) setAccount(userFromSession(session?.user ?? null));
+      });
+    });
+    return () => {
+      cancelled = true;
+      sub.subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -51,10 +91,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     localStorage.setItem(STORAGE_KEYS.wishlist, JSON.stringify(wishlist));
   }, [wishlist]);
 
-  const setLang = (l: Lang) => {
-    setLangState(l);
-    localStorage.setItem(STORAGE_KEYS.language, l);
-    document.documentElement.lang = l === 'bn' ? 'bn' : 'en';
+  const signInWithGoogle = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({ provider: 'google' });
+    if (error) throw error;
+  };
+
+  const signOut = async () => {
+    await supabase.auth.signOut();
+    setAccount(null);
   };
 
   const addToCart = (p: Product, qty = 1) => {
@@ -93,9 +137,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   return (
     <StoreContext.Provider
       value={{
-        lang, setLang,
-        tr: (key: TKey) => t(key, lang),
-        cat: (name: string) => categoryName(name, lang),
+        tr: (key: TKey) => t(key),
+        cat: (name: string) => categoryName(name),
+        account, signInWithGoogle, signOut,
         cart, addToCart, updateQty, removeFromCart, clearCart,
         cartCount: cart.reduce((s, i) => s + i.quantity, 0),
         wishlist, toggleWishlist, settings, deliveryCharge,

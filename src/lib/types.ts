@@ -59,9 +59,7 @@ export interface Banner {
   id: string;
   image_url: string;
   title_en: string;
-  title_bn: string;
   subtitle_en: string;
-  subtitle_bn: string;
   badge: string;
   cta_link: string;
   sort_order: number;
@@ -71,7 +69,6 @@ export interface Banner {
 export interface StoreSettings {
   store_name: string;
   tagline_en: string;
-  tagline_bn: string;
   bkash_number: string;
   nagad_number: string;
   delivery_inside_khulna: number;

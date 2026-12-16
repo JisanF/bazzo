@@ -8,14 +8,14 @@ import { CATEGORIES } from '../lib/types';
 import { Search, SlidersHorizontal, X, PackageX } from 'lucide-react';
 
 const SORTS = [
-  { id: 'newest', en: 'Newest', bn: 'নতুন' },
-  { id: 'price_low', en: 'Low Price', bn: 'কম দাম' },
-  { id: 'price_high', en: 'High Price', bn: 'বেশি দাম' },
-  { id: 'popular', en: 'Popular', bn: 'জনপ্রিয়' },
+  { id: 'newest', en: 'Newest' },
+  { id: 'price_low', en: 'Low Price' },
+  { id: 'price_high', en: 'High Price' },
+  { id: 'popular', en: 'Popular' },
 ] as const;
 
 export function ShopPage() {
-  const { lang, cat } = useStore();
+  const { cat } = useStore();
   const { products, loading } = useProducts();
   const [params, setParams] = useSearchParams();
 
@@ -59,14 +59,14 @@ export function ShopPage() {
     <div className="space-y-7">
       <div>
         <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink">
-          {lang === 'bn' ? 'ক্যাটাগরি' : 'Category'}
+          Category
         </h3>
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => { setCategory(''); setParam('category', ''); }}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${!category ? 'bg-gradient-flame text-white' : 'bg-neutral-100 text-neutral-600 hover:bg-flame-50'}`}
           >
-            {lang === 'bn' ? 'সব' : 'All'}
+            All
           </button>
           {CATEGORIES.map((c) => (
             <button
@@ -82,7 +82,7 @@ export function ShopPage() {
 
       <div>
         <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink">
-          {lang === 'bn' ? 'সর্বোচ্চ দাম' : 'Max Price'}
+          Max Price
         </h3>
         <input
           type="range" min={100} max={50000} step={100}
@@ -96,7 +96,7 @@ export function ShopPage() {
 
       <div>
         <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-ink">
-          {lang === 'bn' ? 'রেটিং' : 'Rating'}
+          Rating
         </h3>
         <div className="flex flex-wrap gap-2">
           {[0, 3, 4, 4.5].map((r) => (
@@ -105,7 +105,7 @@ export function ShopPage() {
               onClick={() => setMinRating(r)}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${minRating === r ? 'bg-gradient-flame text-white' : 'bg-neutral-100 text-neutral-600 hover:bg-flame-50'}`}
             >
-              {r === 0 ? (lang === 'bn' ? 'সব' : 'All') : `${r}★+`}
+              {r === 0 ? 'All' : `${r}★+`}
             </button>
           ))}
         </div>
@@ -116,9 +116,9 @@ export function ShopPage() {
   return (
     <div className="mx-auto max-w-8xl px-4 py-8">
       <div className="mb-8">
-        <h1 className="text-3xl font-black text-ink md:text-4xl">{tr_shopTitle(lang)}</h1>
+        <h1 className="text-3xl font-black text-ink md:text-4xl">Shop</h1>
         <p className="mt-2 text-neutral-500">
-          {loading ? '...' : `${filtered.length} ${lang === 'bn' ? 'প্রোডাক্ট পাওয়া গেছে' : 'products found'}`}
+          {loading ? '...' : `${filtered.length} products found`}
         </p>
       </div>
 
@@ -128,7 +128,7 @@ export function ShopPage() {
           <input
             value={search}
             onChange={(e) => { setSearch(e.target.value); if (params.get('q')) setParam('q', e.target.value); }}
-            placeholder={lang === 'bn' ? 'প্রোডাক্ট খুঁজুন...' : 'Search products...'}
+            placeholder="Search products..."}
             className="bare-field flex-1 bg-transparent px-3 py-2.5 text-sm outline-none"
           />
         </div>
@@ -139,7 +139,7 @@ export function ShopPage() {
             className="bare-field flex-1 bg-transparent px-3 py-2.5 text-sm font-semibold outline-none"
           >
             {SORTS.map((s) => (
-              <option key={s.id} value={s.id}>{lang === 'bn' ? s.bn : s.en}</option>
+              <option key={s.id} value={s.id}>{s.en}</option>
             ))}
           </select>
         </div>
@@ -147,7 +147,7 @@ export function ShopPage() {
           onClick={() => setFiltersOpen(true)}
           className="rounded-full bg-gradient-flame px-6 py-2.5 text-sm font-bold text-white shadow-md shadow-orange-200 lg:hidden"
         >
-          {lang === 'bn' ? 'ফিল্টার' : 'Filters'}
+          Filters
         </button>
       </div>
 
@@ -169,10 +169,10 @@ export function ShopPage() {
             <div className="flex flex-col items-center justify-center py-24 text-center">
               <PackageX size={56} className="text-neutral-300" />
               <p className="mt-4 text-lg font-bold text-ink">
-                {lang === 'bn' ? 'কোনো প্রোডাক্ট পাওয়া যায়নি' : 'No products found'}
+                No products found
               </p>
               <p className="mt-1 text-sm text-neutral-500">
-                {lang === 'bn' ? 'অন্য কিছু খুঁজে দেখুন' : 'Try a different search or filter'}
+                Try a different search or filter
               </p>
             </div>
           ) : (
@@ -187,7 +187,7 @@ export function ShopPage() {
         <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/40 p-4 lg:hidden" onClick={() => setFiltersOpen(false)}>
   <div className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}>
             <div className="mb-6 flex items-center justify-between">
-              <h2 className="text-lg font-bold">{lang === 'bn' ? 'ফিল্টার' : 'Filters'}</h2>
+              <h2 className="text-lg font-bold">Filters</h2>
               <button onClick={() => setFiltersOpen(false)} aria-label="close"><X size={22} /></button>
             </div>
             {filterPanel}
@@ -195,15 +195,11 @@ export function ShopPage() {
               onClick={() => setFiltersOpen(false)}
               className="mt-6 w-full rounded-full bg-gradient-flame py-3 font-bold text-white"
             >
-              {lang === 'bn' ? 'ফলাফল দেখুন' : 'Show Results'}
+              Show Results
             </button>
           </div>
         </div>
       )}
     </div>
   );
-}
-
-function tr_shopTitle(lang: 'en' | 'bn') {
-  return lang === 'bn' ? 'শপ' : 'Shop';
 }

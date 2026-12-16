@@ -10,7 +10,7 @@ import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
 import { ArrowRight, Loader2, Mail } from 'lucide-react';
 
 export function Footer() {
-  const { tr, settings, lang } = useStore();
+  const { tr, settings } = useStore();
   const [email, setEmail] = useState('');
   const [subscribeState, setSubscribeState] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
@@ -58,13 +58,13 @@ export function Footer() {
             </Link>
           </div>
           <p className="text-sm leading-relaxed text-neutral-600">
-            {lang === 'bn' ? settings.tagline_bn : settings.tagline_en}
+            {settings.tagline_en}
           </p>
           <p className="mt-3 text-sm text-neutral-600">
-            {lang === 'bn' ? 'বাংলাদেশের বিশ্বস্ত অনলাইন শপ— সারা দেশে ডেলিভারি।' : 'Bangladesh\u2019s trusted online store— delivery nationwide.'}
+            Bangladesh\u2019s trusted online store— delivery nationwide.
           </p>
           <div className="mt-6">
-            <h4 className="animate-text-glow mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'যোগাযোগ করুন' : 'Get in touch'}</h4>
+            <h4 className="animate-text-glow mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">Get in touch</h4>
             <Reveal variant="right" className="flex gap-3">
             <a href={settings.facebook_link} target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-[#1877F2] shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="Facebook"><FacebookIcon size={18} /></a>
             <a href="https://www.x.com/" target="_blank" rel="noreferrer" className="rounded-full bg-white p-2.5 text-black shadow-sm transition hover:scale-110 hover:shadow-md" aria-label="X.com"><XIcon size={18} /></a>
@@ -81,8 +81,8 @@ export function Footer() {
                 <span className="soft-float" role="img" aria-label="phone">💬</span>
               </span>
               <span className="min-w-0">
-                <span className="animate-text-glow block truncate text-sm font-black text-flame-600">{lang === 'bn' ? 'যোগাযোগ দরকার?' : 'Contact us?'}</span>
-                <span className="block text-xs font-semibold text-neutral-500">{lang === 'bn' ? <>কল, WhatsApp, ইমেইল বা <br /> মেসেজ — ২৪ ঘন্টা</> : <>Call, WhatsApp, email or <br /> message — 24H</>}</span>
+                <span className="animate-text-glow block truncate text-sm font-black text-flame-600">Contact us?</span>
+                <span className="block text-xs font-semibold text-neutral-500">Call, WhatsApp, email or <br /> message — 24H</span>
               </span>
             </span>
           </Link>
@@ -90,7 +90,7 @@ export function Footer() {
         </Reveal>
         <Reveal variant="left" delay={120}>
         <div className="min-w-0">
-          <h4 className="animate-text-glow mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'দ্রুত লিংক' : 'Quick Links'}</h4>
+          <h4 className="animate-text-glow mb-4 text-sm font-bold uppercase tracking-wider text-flame-700">Quick Links</h4>
           <ul className="space-y-2.5">
             {quickLinks.map((link) => (
               <li key={link.to}><Link to={link.to} className="text-sm text-neutral-600 transition hover:text-flame-600">{tr(link.key)}</Link></li>
@@ -102,7 +102,7 @@ export function Footer() {
               <div className="mailcard-inner">
                 <div className="mb-3 flex items-center gap-2.5">
                   <span className="soft-float flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-flame text-white shadow-md shadow-orange-200"><Mail size={17} /></span>
-                  <h4 className="animate-text-glow text-sm font-bold uppercase tracking-wider text-flame-700">{lang === 'bn' ? 'নতুন অফার পেতে সাবস্ক্রাইব করুন' : 'Get new offers by email'}</h4>
+                  <h4 className="animate-text-glow text-sm font-bold uppercase tracking-wider text-flame-700">Get new offers by email</h4>
                 </div>
                 <form onSubmit={subscribe} className="flex h-12 min-w-0 w-full overflow-hidden rounded-xl border border-orange-200 bg-white p-1 shadow-inner transition focus-within:border-flame-500">
                   <span className="mail-ring" aria-hidden="true" />
@@ -111,22 +111,22 @@ export function Footer() {
                     required
                     value={email}
                     onChange={(event) => { setEmail(event.target.value); setSubscribeState('idle'); }}
-                    placeholder={lang === 'bn' ? 'আপনার ইমেইল' : 'Your email address'}
+                    placeholder="Your email address"
                     className="bare-field min-w-0 flex-1 overflow-hidden bg-transparent px-3 py-2 text-sm text-ink outline-none placeholder:text-neutral-400"
-                    aria-label={lang === 'bn' ? 'ইমেইল ঠিকানা' : 'Email address'}
+                    aria-label="Email address"
                   />
                   <button type="submit" disabled={subscribeState === 'loading'} className="flex shrink-0 items-center justify-center rounded-lg bg-gradient-flame px-3 py-2 text-white transition hover:opacity-90 disabled:opacity-60" aria-label="Subscribe">
                     {subscribeState === 'loading' ? <Loader2 size={17} className="animate-spin" /> : <ArrowRight size={17} />}
                   </button>
                 </form>
                 <p className="mt-2 text-center text-[11px] font-medium text-neutral-500">
-                  {lang === 'bn' ? 'কোনো স্প্যাম নয় — শুধু আপনার কাজে লাগবে সুবিধা।' : 'No spam — only benefits that help you.'}
+                  No spam — only benefits that help you.
                 </p>
                 <p className={`mt-1 text-center text-xs font-semibold ${subscribeState === 'error' ? 'text-red-600' : 'text-mint-600'}`}>
                   {subscribeState === 'success'
-                    ? (lang === 'bn' ? 'সাবস্ক্রাইব সফল! আপনার ইমেইলে একটি স্বাগতম বার্তা পাঠানো হয়েছে।' : 'Subscribed! A welcome message is on its way to your inbox.')
+                    ? 'Subscribed! A welcome message is on its way to your inbox.'
                     : subscribeState === 'error'
-                      ? (lang === 'bn' ? 'আবার চেষ্টা করুন।' : 'Please try again.')
+                      ? 'Please try again.'
                       : ''}
                 </p>
               </div>
@@ -142,7 +142,7 @@ export function Footer() {
                  <div className="mx-auto max-w-md px-4 pb-2 pt-4 text-center">
         <style>{`@keyframes payGlow{0%,100%{text-shadow:0 0 4px #86efac}50%{text-shadow:0 0 12px #22c55e,0 0 22px #22c55e}}`}</style>
         <h4 className="mb-2 text-xs font-black uppercase tracking-wider text-green-600" style={{ animation: 'payGlow 1.8s ease-in-out infinite' }}>
-          {lang === 'bn' ? 'আমরা গ্রহণ করি' : 'We Accept'}
+          We Accept
         </h4>
         <div className="grid grid-cols-4 gap-1.5 text-[10px] font-bold">
           <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#e2136e]">
@@ -163,8 +163,8 @@ export function Footer() {
       </div>
       </Reveal>
           <DeliveryRoad>
-          <p>© {new Date().getFullYear()} Bazzo Bangladesh — {lang === 'bn' ? 'সর্বস্বত্ব সংরক্ষিত।' : 'All rights reserved.'}</p>
-          <p>{lang === 'bn' ? 'আখিরাতের ভয়, সততাই আমাদের পথ' : 'Mindful of Akhirah, always honest.'}</p>
+          <p>© {new Date().getFullYear()} Bazzo Bangladesh — All rights reserved.</p>
+          <p>Mindful of Akhirah, always honest.</p>
         </DeliveryRoad>
       </div>
     </footer>

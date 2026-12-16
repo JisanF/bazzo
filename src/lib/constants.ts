@@ -3,7 +3,6 @@ import type { StoreSettings } from './types';
 export const DEFAULT_SETTINGS: StoreSettings = {
   store_name: 'Bazzo',
   tagline_en: 'Everything, in one place.',
-  tagline_bn: 'সবকিছু, এক জায়গায়।',
   bkash_number: '01344224546',
   nagad_number: '01344224546',
   delivery_inside_khulna: 60,
@@ -45,7 +44,6 @@ export const FALLBACK_PRODUCTS = [
 export const STORAGE_KEYS = {
   cart: 'bazzo_cart',
   wishlist: 'bazzo_wishlist',
-  language: 'bazzo_lang',
   adminToken: 'bazzo_admin_token',
   adminEmail: 'bazzo_admin_email',
   lastTrackedPath: 'bazzo_last_tracked_path',

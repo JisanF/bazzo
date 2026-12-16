@@ -4,16 +4,16 @@ import { useStore } from '../context/StoreContext';
 import { useSettings } from '../hooks/useSettings';
 import { formatTaka } from '../lib/constants';
 import { DISTRICTS } from '../lib/types';
-import { FUNCTIONS_URL, supabaseAnonKey } from '../lib/supabase';
+import { FUNCTIONS_URL, supabaseAnonKey, supabase } from '../lib/supabase';
 import { Loader2, ArrowLeft, Upload, X, Minus, Plus, Trash2 } from 'lucide-react';
 import { BkashMark, NagadMark } from '../components/BrandIcons';
 import { CheckoutTrustBadges } from '../components/TrustBadges';
 import { GlowButton, GLOW } from '../components/GlowButton';
 
 const PAY_METHODS = [
-  { id: 'cod', label: 'Cash on Delivery', bn: 'ক্যাশ অন ডেলিভারি' },
-  { id: 'bkash', label: 'BKash (recommended)', bn: 'বিকাশ (সেরা-পছন্দ)' },
-  { id: 'nagad', label: 'Nagad', bn: 'নগদ' },
+  { id: 'cod', label: 'Cash on Delivery' },
+  { id: 'bkash', label: 'BKash (recommended)' },
+  { id: 'nagad', label: 'Nagad' },
 ] as const;
 
 const MAX_SCREENSHOT_BYTES = 4 * 1024 * 1024;
@@ -68,7 +68,7 @@ function compressScreenshot(file: File): Promise<{ base64: string; mime: string;
 }
 
 export function CheckoutPage() {
-  const { tr, cart, clearCart, updateQty, removeFromCart, lang } = useStore();
+  const { tr, cart, clearCart, updateQty, removeFromCart } = useStore();
   const settings = useSettings();
   const navigate = useNavigate();
 
@@ -135,9 +135,14 @@ export function CheckoutPage() {
     setPlacing(true);
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     try {
+      // Signed-in customers send their session token so the order is linked to
+      // their account and shows up in their order history.
+      const session = (await supabase.auth.getSession()).data.session;
+      const headers: Record<string, string> = { 'Content-Type': 'application/json', apikey: supabaseAnonKey };
+      if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
       const response = await fetch(`${FUNCTIONS_URL}/create-order`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: supabaseAnonKey },
+        headers,
         body: JSON.stringify({
           ...form,
           items: cart.map((item) => ({ id: item.id, name: item.name, price: item.price, quantity: item.quantity })),
@@ -170,12 +175,10 @@ export function CheckoutPage() {
             <span role="img" aria-label="Shopping cart" className="cart-drive text-5xl leading-none">🛒</span>
           </div>
           <h1 className="animate-text-glow mt-8 text-3xl font-black text-flame-600 sm:text-4xl">
-            {lang === 'bn' ? 'BazZõ হতে অভিনন্দন! 🎉' : 'Congratulations! 🎉'}
+            Congratulations! 🎉
           </h1>
           <p className="mx-auto mt-4 max-w-md text-base leading-relaxed text-neutral-600">
-            {lang === 'bn'
-              ? 'আপনার অর্ডার সফলভাবে গৃহীত হয়েছে। আমাদের টিম খুব শীঘ্রই এটি নিশ্চিত করবো। আমাদের সাথে থাকার জন্য ধন্যবাদ! ❤️'
-              : 'Your order has been received successfully. Our team will verify it shortly. Thank you for shopping with us! ❤️'}
+            Your order has been received successfully. Our team will verify it shortly. Thank you for shopping with us! ❤️
           </p>
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Link to="/track" className="animate-glow rounded-full border-2 border-flame-500 bg-white px-8 py-3 font-bold text-flame-600 transition hover:bg-flame-50">{tr('trackOrder')}</Link>
@@ -192,13 +195,9 @@ export function CheckoutPage() {
         <div className="animate-glow flex h-24 w-24 items-center justify-center rounded-full bg-gradient-flame shadow-xl">
           <span role="img" aria-label="Cart on its way" className="cart-drive text-5xl leading-none">🛒</span>
         </div>
-        <p className="animate-text-glow mt-7 text-xl font-black text-flame-600">
-          {lang === 'bn' ? 'আপনার অর্ডার পাঠানো হচ্ছে...' : 'Placing your order...'}
-        </p>
+        <p className="animate-text-glow mt-7 text-xl font-black text-flame-600">Placing your order...</p>
         <p className="mt-2 max-w-xs text-sm leading-relaxed text-neutral-500">
-          {isManual
-            ? (lang === 'bn' ? 'পেমেন্ট স্ক্রিনশট আপলোড হচ্ছে, এক মুহূর্ত অপেক্ষা করুন।' : 'Uploading your payment screenshot — one moment.')
-            : (lang === 'bn' ? 'এক মুহূর্ত অপেক্ষা করুন।' : 'One moment please.')}
+          {isManual ? 'Uploading your payment screenshot — one moment.' : 'One moment please.'}
         </p>
         <div className="mx-auto mt-6 h-1.5 w-40 overflow-hidden rounded-full bg-orange-100">
           <div className="h-full w-1/2 animate-[loadingBar_1.1s_ease-in-out_infinite] rounded-full bg-gradient-flame" />
@@ -261,7 +260,7 @@ export function CheckoutPage() {
                     <NagadMark />
                   )}
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-ink">{lang === 'bn' ? method.bn : method.label}</p>
+                    <p className="text-sm font-bold text-ink">{method.label}</p>
                     {method.id === 'cod' && <p className="text-xs text-neutral-400">Pay when you receive</p>}
                   </div>
                 </button>
@@ -272,9 +271,7 @@ export function CheckoutPage() {
               <div className="mt-4 flex items-start gap-3 rounded-xl border border-orange-200 bg-orange-50 p-4">
                 <span aria-hidden="true" className="text-lg leading-none">⚠️</span>
                 <p className="text-xs font-semibold leading-relaxed text-orange-800">
-                  {lang === 'bn'
-                    ? 'ক্যাশ অন ডেলিভারি শুধুমাত্র খুলনার ভিতরে দেওয়া হয়। খুলনার বাইরে কুরিয়ারের কাছে টাকা পরিশোধ করতে হতে পারে, অথবা আগে বিকাশ/নগদে পেমেন্ট করতে হবে।'
-                    : 'Cash on Delivery is only available inside Khulna. Outside Khulna, you may need to pay the courier directly or prepay via bKash/Nagad first.'}
+                  Cash on Delivery is only available inside Khulna. Outside Khulna, you may need to pay the courier directly or prepay via bKash/Nagad first.
                 </p>
               </div>
             )}
@@ -332,7 +329,7 @@ export function CheckoutPage() {
           <GlowButton type="submit" disabled={placing} colors={GLOW.orange} className="mt-5 w-full min-w-0 text-base font-bold lg:sticky lg:bottom-4">
           {placing ? <Loader2 size={18} className="animate-spin" /> : <>{tr('placeOrder')} • {formatTaka(total)}</>}
           </GlowButton>
-          <p className="mt-3 text-center text-xs text-neutral-400">{lang === 'bn' ? 'অর্ডার করার আগে তথ্য যাচাই করুন' : 'Please verify your information before placing the order'}</p>
+          <p className="mt-3 text-center text-xs text-neutral-400">Please verify your information before placing the order</p>
         </aside>
       </form>
     </div>

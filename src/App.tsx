@@ -15,6 +15,7 @@ const CartPage = lazy(() => import('./pages/CartPage').then(({ CartPage: page })
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then(({ CheckoutPage: page }) => ({ default: page })));
 const TrackOrderPage = lazy(() => import('./pages/TrackOrderPage').then(({ TrackOrderPage: page }) => ({ default: page })));
 const WishlistPage = lazy(() => import('./pages/WishlistPage').then(({ WishlistPage: page }) => ({ default: page })));
+const OrderHistoryPage = lazy(() => import('./pages/OrderHistoryPage'));
 const AboutPage = lazy(() => import('./pages/InfoPages').then(({ AboutPage: page }) => ({ default: page })));
 const ContactPage = lazy(() => import('./pages/ContactPage'));
 const FaqPage = lazy(() => import('./pages/InfoPages').then(({ FaqPage: page }) => ({ default: page })));
@@ -93,7 +94,6 @@ function PageLoading() {
 }
 
 function MaintenanceScreen() {
-  const { lang } = useStore();
   return (
     <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-5 py-10">
       <section className="w-full max-w-lg rounded-3xl bg-white p-8 text-center shadow-xl sm:p-12">
@@ -101,13 +101,9 @@ function MaintenanceScreen() {
         <div className="mx-auto mt-7 flex h-16 w-16 items-center justify-center rounded-full bg-flame-50">
           <Wrench size={28} className="text-flame-600" />
         </div>
-        <h1 className="mt-5 text-2xl font-black text-ink">
-          {lang === 'bn' ? 'আমরা সাময়িক কিছুখুন বন্ধ' : 'We are closed for maintenance'}
-        </h1>
+        <h1 className="mt-5 text-2xl font-black text-ink">We are closed for maintenance</h1>
         <p className="mt-3 text-sm leading-relaxed text-neutral-500">
-          {lang === 'bn'
-            ? 'আমরা এই মুহূর্তে ওয়েবসাইটটি হালনাগাদ করছি। খুব শীঘ্রই ফিরে আসছি — ধন্যবাদ ধৈর্যের জন্য!'
-            : 'We are currently updating the website and will be back very soon. Thank you for your patience!'}
+          We are currently updating the website and will be back very soon. Thank you for your patience!
         </p>
       </section>
     </main>
@@ -133,6 +129,7 @@ function StorefrontLayout() {
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/track" element={<TrackOrderPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
+          <Route path="/orders" element={<OrderHistoryPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/faq" element={<FaqPage />} />
