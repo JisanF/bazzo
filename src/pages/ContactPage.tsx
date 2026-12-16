@@ -4,6 +4,7 @@ import { useStore } from '@/context/StoreContext';
 import { FUNCTIONS_URL, supabaseAnonKey } from '@/lib/supabase';
 import { GlowButton, GLOW } from '@/components/GlowButton';
 import { GlassPane, GlassStyles, LIQUID_BUTTON } from '@/components/GlassPane';
+import { Reveal } from '@/components/Reveal';
 
 const MAX_FILE = 10 * 1024 * 1024; // 10 MB, same limit as the Telegram function
 
@@ -247,13 +248,13 @@ export function ContactPage() {
           </div>
 
           {/* map with a glowing outline */}
-          <GlassPane glow className="p-2 md:col-span-5">
+          <GlassPane glow className="p-1.5 md:col-span-5">
             <iframe
               title="Press Club Khulna map"
               src="https://www.google.com/maps?q=Khulna+Press+Club&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="block h-64 w-full rounded-[18px] border-0 sm:h-80"
+              className="block h-64 w-full rounded-[20px] border-0 outline-none sm:h-80"
             />
           </GlassPane>
         </div>
