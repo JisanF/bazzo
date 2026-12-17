@@ -61,7 +61,7 @@ export function Footer() {
             {settings.tagline_en}
           </p>
           <p className="mt-3 text-sm text-neutral-600">
-            Bangladesh\u2019s trusted online store— delivery nationwide.
+            Bangladesh 🇧🇩 trusted online store— delivery nationwide.
           </p>
           <div className="mt-6">
             <h4 className="animate-text-glow mb-3 text-sm font-bold uppercase tracking-wider text-flame-700">Get in touch</h4>
