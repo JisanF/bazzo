@@ -171,7 +171,7 @@ export function Header() {
       {/* mobile search and tracking controls */}
       <div className="flex items-center gap-2 border-t border-neutral-100 px-3 pb-3 pt-2 md:hidden">
         <form onSubmit={submitSearch} className="min-w-0 flex-1">
-        <div className="group flex h-11 w-full min-w-0 items-center overflow-hidden rounded-full border-2 border-neutral-200 bg-white/10 shadow-sm transition-all duration-300 focus-within:border-flame-500 focus-within:shadow-md focus-within:shadow-orange-100">
+        <div className="group flex h-11 w-full min-w-0 items-center overflow-hidden rounded-full border-2 border-neutral-200 bg-white/55 shadow-sm transition-all duration-300 focus-within:border-flame-500 focus-within:shadow-md focus-within:shadow-orange-100">
           <Search size={17} className="ml-4 shrink-0 text-neutral-400 transition-colors group-focus-within:text-flame-600" />
           <input
             value={query}
@@ -186,7 +186,7 @@ export function Header() {
         </form>
         <Link
           to="/track"
-          className="animate-glow flex h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-flame-500 bg-white/10 px-3 text-xs font-bold text-flame-600 transition hover:bg-flame-50"
+          className="animate-glow flex h-11 shrink-0 items-center gap-1.5 rounded-full border-2 border-flame-500 bg-white/55 px-3 text-xs font-bold text-flame-600 transition hover:bg-flame-50"
         >
           <PackageSearch size={15} />
           <span>Track</span>
