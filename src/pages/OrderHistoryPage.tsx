@@ -53,7 +53,7 @@ export function OrderHistoryPage() {
   if (!account) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-20 text-center">
-        <Package size={56} className="mx-auto text-neutral-300" />
+        <div className="text-5xl">🛍️</div>
         <h1 className="mt-4 text-2xl font-black text-ink">Sign in to see your orders</h1>
         <p className="mt-2 text-sm text-neutral-500">
           Your order history appears here after you sign in and place an order while signed in.
