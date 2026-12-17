@@ -238,10 +238,14 @@ export function ContactPage() {
     ) : (
       <Send size={19} />
     )}
-  </span>
-</button>
+            </span>
+                </button>
+                </div>
+              )}
+            </form>
+          </GlassPane>
 
-          {/* contact tiles: small panes that tilt toward the mouse on desktop */}
+          {/* contact tiles */}
           <div className="space-y-5 md:col-span-2 md:space-y-6">
             {tiles.map((c) => (
               <GlassPane key={c.title} tilt={9}>
