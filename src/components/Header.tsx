@@ -148,24 +148,47 @@ export function Header() {
               </span>
             )}
           </Link>
-          <div className="relative" ref={menuRef}>
-            <button
-  onClick={() => setMenuOpen((v) => !v)}
-  className="flex items-center gap-2 rounded-full bg-flame-50 px-3.5 py-2 text-sm font-bold text-flame-700 transition hover:bg-flame-100"
-  aria-label="Account"
-  aria-expanded={menuOpen}
->
-  {account?.avatarUrl ? (
-    <img src={account.avatarUrl} alt="" className="h-5 w-5 shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
-  ) : (
-    <CircleUserRound size={18} />
-  )}
-  <span>Profile</span>
-</button>
-            {menuOpen && profileMenu}
-          </div>
-        </div>
-      </div>
+          <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
+  <div className="relative mr-1" ref={menuRef}>
+    <button
+      onClick={() => setMenuOpen((v) => !v)}
+      className="flex items-center gap-1.5 rounded-full bg-[#fff1e6] px-3.5 py-3 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0]"
+      aria-label="Account"
+      aria-expanded={menuOpen}
+    >
+      {account?.avatarUrl ? (
+        <img src={account.avatarUrl} alt="" className="h-[15px] w-[15px] shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
+      ) : (
+        <CircleUserRound size={15} />
+      )}
+      Profile
+    </button>
+    {menuOpen && profileMenu}
+  </div>
+  <Link
+    to="/track"
+    className="animate-glow mr-1 hidden shrink-0 items-center gap-1.5 rounded-full border-2 border-flame-500 bg-white px-4 py-2 text-xs font-bold text-flame-600 transition hover:bg-flame-50 sm:flex"
+  >
+    <PackageSearch size={15} />
+    {tr('trackOrder')}
+  </Link>
+  <Link to="/wishlist" className="relative rounded-full p-2.5 active:scale-90 hover:bg-neutral-100" aria-label="wishlist">
+    <Heart size={22} className={wishlist.length ? 'text-flame-600' : ''} />
+    {wishlist.length > 0 && (
+      <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-flame-600 text-[10px] font-bold text-white">
+        {wishlist.length}
+      </span>
+    )}
+  </Link>
+  <Link to="/cart" className="relative rounded-full p-2.5 active:scale-90 hover:bg-neutral-100" aria-label="cart">
+    <ShoppingCart size={22} />
+    {cartCount > 0 && (
+      <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-flame-600 text-[10px] font-bold text-white">
+        {cartCount}
+      </span>
+    )}
+  </Link>
+</div>
 
       {/* mobile search and tracking controls */}
       <div className="flex items-center gap-2 border-t border-neutral-100 px-3 pb-3 pt-2 md:hidden">
