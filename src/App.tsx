@@ -35,6 +35,7 @@ const AdminVisitorsPage = lazy(() => import('./pages/admin/AdminVisitorsPage').t
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 import { STORAGE_KEYS } from './lib/constants';
 import { Wrench } from 'lucide-react';
+import { LoadingReveal } from './components/LoadingReveal';
 setTimeout(() => { void import('./pages/ProductDetailPage'); void import('./pages/CheckoutPage'); }, 2000);
 
 function ScrollToTop() {
@@ -91,24 +92,8 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
 }
 
 function PageLoading() {
-  return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#fff7f0] animate-[ldIn_.3s_ease-out_.12s_both]">
-      <div
-        className="absolute inset-x-0 bottom-0 h-[110vh] animate-[ldHill_2.4s_cubic-bezier(.4,0,.2,1)_infinite_alternate]"
-        style={{
-          background:
-            'radial-gradient(ellipse 75% 60% at 50% 100%, #c2410c 0%, #ff7a1a 30%, #ffb27a 52%, #ffe2cc 70%, rgba(255,247,240,0) 85%)',
-        }}
-      />
-      <div className="relative rounded-3xl bg-transparent px-8 py-6 text-center shadow-xl">
-        <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-12 w-40 object-contain" />
-        <div className="mx-auto mt-4 h-1.5 w-28 overflow-hidden rounded-full bg-orange-100">
-          <div className="h-full w-1/2 animate-[loadingBar_1.1s_ease-in-out_infinite] rounded-full bg-gradient-flame" />
-        </div>
-      </div>
-    </div>
-  );
-} 
+  return <LoadingReveal />;
+}
 
 function MaintenanceScreen() {
   return (
