@@ -23,6 +23,7 @@ const PrivacyPage = lazy(() => import('./pages/InfoPages').then(({ PrivacyPage: 
 const RefundPolicyPage = lazy(() => import('./pages/PolicyPages').then(({ RefundPolicyPage: page }) => ({ default: page })));
 const TermsPage = lazy(() => import('./pages/PolicyPages').then(({ TermsPage: page }) => ({ default: page })));
 const SourcingPage = lazy(() => import('./pages/PolicyPages').then(({ SourcingPage: page }) => ({ default: page })));
+const ShippingPolicyPage = lazy(() => import('./pages/PolicyPages').then(({ ShippingPolicyPage: page }) => ({ default: page })));
 const MarketingPage = lazy(() => import('./pages/PolicyPages').then(({ MarketingPage: page }) => ({ default: page })));
 const AdminLoginPage = lazy(() => import('./pages/admin/AdminLoginPage').then(({ AdminLoginPage: page }) => ({ default: page })));
 const AdminLayout = lazy(() => import('./pages/admin/AdminLayout').then(({ AdminLayout: page }) => ({ default: page })));
