@@ -1,4 +1,3 @@
-
 import { createPortal } from 'react-dom';
 
 // Full-screen loader: a glass orb with rotating violet and white rim lighting.
@@ -19,8 +18,29 @@ const CSS = `
 }
 
 @keyframes orbLetter {
-  0%, 100% { opacity: .35 }
-  50% { opacity: 1 }
+  0%, 100% {
+    opacity: .35;
+    transform: translateY(0) scale(1);
+    text-shadow: 0 0 0 rgba(255,255,255,0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.34);
+    text-shadow:
+      0 0 14px rgba(255,255,255,.95),
+      0 0 30px rgba(159,115,255,.85);
+  }
+}
+
+@keyframes orbTextGlow {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.16);
+    filter: brightness(1.35);
+  }
 }
 
 @keyframes orbBreathe {
@@ -72,18 +92,26 @@ export function OrbLoader() {
         <div
           className="absolute inset-0 rounded-full"
           style={{
-            boxShadow: 'inset 0 0 0 1px rgba(255,255,255,.2)',
+            boxShadow: 'inset 0 0 0 1px rgba(255,69,0,.2)',
           }}
         />
 
         {/* Animated loading text */}
-        <div className="absolute inset-0 flex items-center justify-center text-base font-light tracking-wide text-white">
+        <div
+          className="absolute inset-0 flex items-center justify-center text-base font-light tracking-wide text-white"
+          style={{
+            animation: 'orbTextGlow 4.8s ease-in-out infinite',
+          }}
+        >
           {WORD.split('').map((ch, i) => (
             <span
               key={i}
+              className="inline-block"
               style={{
                 animation: 'orbLetter 2s ease-in-out infinite',
                 animationDelay: `${i * 0.12}s`,
+                transformOrigin: 'center',
+                willChange: 'transform, opacity',
               }}
             >
               {ch}
