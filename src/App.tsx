@@ -35,7 +35,7 @@ const AdminVisitorsPage = lazy(() => import('./pages/admin/AdminVisitorsPage').t
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 import { STORAGE_KEYS } from './lib/constants';
 import { Wrench } from 'lucide-react';
-import { LoadingReveal } from './components/LoadingReveal';
+import { OrbLoader } from './components/OrbLoader';
 setTimeout(() => { void import('./pages/ProductDetailPage'); void import('./pages/CheckoutPage'); }, 2000);
 
 function ScrollToTop() {
@@ -92,7 +92,7 @@ class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: bo
 }
 
 function PageLoading() {
-  return <LoadingReveal />;
+  return <OrbLoader />;
 }
 
 function MaintenanceScreen() {
@@ -140,6 +140,7 @@ function StorefrontLayout() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/sourcing" element={<SourcingPage />} />
           <Route path="/marketing" element={<MarketingPage />} />
+          <Route path="/loading" element={<OrbLoader />} />
           <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
