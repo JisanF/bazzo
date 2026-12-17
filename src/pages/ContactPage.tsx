@@ -105,7 +105,7 @@ export function ContactPage() {
     {
       icon: MapPin,
       title: 'Address',
-      value: 'Press Club Khulna, Khulna, Bangladesh',
+      value: 'Press Club, Khulna, Bangladesh',
       href: 'https://www.google.com/maps/search/?api=1&query=Khulna+Press+Club',
     },
   ];
@@ -129,7 +129,7 @@ export function ContactPage() {
 
         <div className="mt-8 grid gap-5 md:mt-10 md:grid-cols-5 md:gap-6">
           {/* message form: big pane, no tilt so typing stays steady */}
-          <GlassPane className="md:col-span-3">
+          <GlassPane className="min-w-0 md:col-span-3">
             <form onSubmit={submit} className="p-5 sm:p-7">
               <h2 className="text-lg font-black text-ink">Send us a Message</h2>
               {sent ? (
@@ -210,20 +210,36 @@ export function ContactPage() {
                   )}
 
                   {/* same glow button as checkout, filled with liquid glass */}
-                  <GlowButton
-                    type="submit"
-                    disabled={sending || picking}
-                    colors={GLOW.orange}
-                    className="liquid-btn w-full min-w-0 text-base"
-                    style={LIQUID_BUTTON}
-                  >
-                    {sending ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
-                    Send Message
-                  </GlowButton>
-                </div>
-              )}
-            </form>
-          </GlassPane>
+                  <button
+  type="submit"
+  disabled={sending || picking}
+  className="group animate-glow flex w-full items-center justify-between gap-3 rounded-full px-5 py-3 text-base font-bold text-[#252936] transition-all duration-300 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60"
+  style={{
+    background: `
+      radial-gradient(120% 100% at 15% 0%, #ffffff 0%, transparent 55%),
+      radial-gradient(100% 100% at 90% 100%, rgba(190,215,255,.65), transparent 60%),
+      linear-gradient(135deg, #ffffff, #e9edf5 48%, #ffffff)
+    `,
+    boxShadow: `
+      inset 0 2px 3px rgba(255,255,255,1),
+      inset 0 -7px 14px rgba(150,165,195,.18),
+      inset 0 0 0 1px rgba(255,255,255,.95),
+      0 6px 20px rgba(100,120,150,.18)
+    `,
+  }}
+>
+  <span className="flex-1 text-center">
+    {sending ? 'Sending...' : 'Send Message'}
+  </span>
+
+  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white shadow-lg transition-transform duration-300 group-hover:translate-x-1 group-active:translate-x-1">
+    {sending ? (
+      <Loader2 size={19} className="animate-spin" />
+    ) : (
+      <Send size={19} />
+    )}
+  </span>
+</button>
 
           {/* contact tiles: small panes that tilt toward the mouse on desktop */}
           <div className="space-y-5 md:col-span-2 md:space-y-6">
@@ -247,16 +263,16 @@ export function ContactPage() {
             ))}
           </div>
 
-          {/* map with a glowing outline */}
-          <GlassPane glow className="p-2 md:col-span-5">
+                    {/* map with the same pulsing glow as the Track button */}
+          <div className="animate-glow overflow-hidden rounded-[22px] border-2 border-flame-500 bg-white md:col-span-5">
             <iframe
               title="Press Club Khulna map"
               src="https://www.google.com/maps?q=Khulna+Press+Club&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="block h-64 w-full rounded-[18px] border-0 sm:h-80"
+              className="block h-64 w-full border-0 sm:h-80"
             />
-          </GlassPane>
+          </div>
         </div>
       </div>
     </div>
