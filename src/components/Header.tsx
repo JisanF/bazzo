@@ -130,7 +130,7 @@ export function Header() {
   className={`flex items-center gap-2 rounded-full border-[1.5px] border-black p-0.5 pr-3.5 text-xs font-bold text-[#ff2c2c] shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(0,0,0,0.08)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 ease-out active:scale-90 active:bg-white/60 active:shadow-inner ${
   menuOpen
     ? 'scale-95 bg-white/60 shadow-inner'
-    : 'bg-white/10 hover:bg-white/45'
+    : 'bg-white/10 hover:bg-black/75'
 }`}
   aria-label="Account"
   aria-expanded={menuOpen}
@@ -138,7 +138,7 @@ export function Header() {
   {account?.avatarUrl ? (
     <img src={account.avatarUrl} alt="" className="h-5 w-5 shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
   ) : (
-    <CircleUserRound size={16} strokeWidth={1.6} className="shrink-0 text-black" />
+    <CircleUserRound size={16} strokeWidth={1.6} className="shrink-0 text-[#5b21ff]" />
   )}
   <span className="max-w-[4.5rem] truncate">
     {account ? account.name.split(' ')[0] : 'Profile'}
