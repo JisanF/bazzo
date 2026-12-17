@@ -47,7 +47,7 @@ export function AboutPage() {
 const FAQS = [
   {
     q: 'How long does delivery take?',
-    a: 'Inside Khulna: next day (24 hours). Outside Khulna: 48-72 hours depending on your district.',
+    a: 'Inside Khulna: next day (24 hours). Outside Khulna: 24-72 hours depending on your district.',
   },
   {
     q: 'What payment methods do you accept?',
@@ -65,7 +65,23 @@ const FAQS = [
     q: 'How can I track my order?',
     a: 'Go to the Track Order page and enter the phone number you used at checkout. You will see the live status of every order.',
   },
-];
+  {
+    q: 'Where do you deliver?',
+    a: 'We deliver all across Bangladesh from our base in Khulna.',
+  },
+  {
+    q: 'How long does delivery take?',
+    a: 'Inside Khulna: next day (24 hours). Outside Khulna: 24-72 hours depending on your district. It can take longer during holidays, extreme weather or supplier delays.',
+  },
+  {
+    q: 'How much is the delivery charge?',
+    a: 'The charge is shown at checkout before you place the order: ৳60 inside Khulna and ৳130 outside Khulna. Delivery charges are non-refundable.',
+  },
+  {
+    q: 'What should I do when my order arrives?',
+    a: 'Someone must be available at the address to receive it, and your phone should be on because our delivery partner may call. For Cash on Delivery, keep the exact amount ready. Check the parcel at delivery, and if an item is damaged or wrong, contact us within 5 days.',
+  },
+  ];
 
 export function FaqPage() {
   const [open, setOpen] = useState<number | null>(0);
