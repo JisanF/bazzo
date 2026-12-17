@@ -47,10 +47,19 @@ function RuntimeError() {
     <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-5 py-10">
       <section className="w-full max-w-lg rounded-3xl bg-white p-7 text-center shadow-xl sm:p-10">
         <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-14 w-44 object-contain object-center" />
-        <h1 className="mt-7 text-2xl font-black text-ink">Bazzo is taking a quick refresh</h1>
+        <h1 className="mt-7 text-2xl font-black text-ink">Website taking a quick refresh</h1>
         <p className="mt-3 text-sm leading-relaxed text-neutral-500">
           The store could not finish loading. Please refresh this page. If the problem continues,
-          check that the Cloudflare deployment is connected to the Supabase project.
+          message 💬 in{" "}
+<a
+  href="https://wa.me/jisanw"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="font-semibold text-green-600 underline underline-offset-2 hover:text-green-700"
+>
+  WhatsApp
+</a>{" "}
+💔.
         </p>
         <button
           type="button"
