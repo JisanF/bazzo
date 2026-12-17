@@ -132,7 +132,7 @@ export function Header() {
   aria-expanded={menuOpen}
 >
   {account?.avatarUrl ? (
-    <img src={account.avatarUrl} alt="" className="h-4.5 w-3.5 shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
+    <img src={account.avatarUrl} alt="" className="h-6 w-6 shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
   ) : (
     <CircleUserRound size={17} strokeWidth={1.6} className="shrink-0 text-black" />
   )}
