@@ -138,6 +138,7 @@ function StorefrontLayout() {
           <Route path="/refund-policy" element={<RefundPolicyPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/sourcing" element={<SourcingPage />} />
+          <Route path="/shipping-policy" element={<ShippingPolicyPage />} />
           <Route path="/marketing" element={<MarketingPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
