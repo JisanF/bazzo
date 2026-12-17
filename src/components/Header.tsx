@@ -134,7 +134,7 @@ export function Header() {
       {account?.avatarUrl ? (
         <img src={account.avatarUrl} alt="" className="h-[15px] w-[15px] shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
       ) : (
-        <CircleUserRound size={18} className="text-black" />
+        <CircleUserRound size={16.5} className="text-black" />
       )}
       <span className="max-w-[4.5rem] truncate">
   {account ? account.name.split(' ')[0] : 'Profile'}
