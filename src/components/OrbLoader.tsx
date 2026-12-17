@@ -2,7 +2,7 @@ import { createPortal } from 'react-dom';
 
 // Full-screen white loader: a glass orb whose rim light travels around it,
 // with the word "Loading" breathing letter by letter. Pure CSS, very light.
-const WORD = 'Loading';
+const WORD = 'Loading...';
 
 const CSS = `
 @keyframes orbIn { from { opacity: 0 } to { opacity: 1 } }
