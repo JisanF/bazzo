@@ -50,7 +50,7 @@ export function Header() {
   ];
 
   const profileMenu = (
-    <div className="absolute right-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-2xl border border-neutral-100 bg-white shadow-2xl">
+    <div className="profile-menu-enter absolute right-0 top-full z-50 mt-2 w-60 origin-top-right overflow-hidden rounded-2xl border border-neutral-100 bg-white shadow-2xl">
       {account ? (
         <>
           <div className="flex items-center gap-3 border-b border-neutral-100 p-4">
@@ -127,7 +127,11 @@ export function Header() {
   <div className="relative mr-1" ref={menuRef}>
     <button
   onClick={() => setMenuOpen((v) => !v)}
-  className="flex items-center gap-2 rounded-full border-[1.5px] border-black bg-white/10 p-0.5 pr-3.5 text-xs font-bold text-[#ff2c2c] shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(0,0,0,0.08)] backdrop-blur-md backdrop-saturate-150 transition hover:bg-white/45 active:bg-white/60"
+  className={`flex items-center gap-2 rounded-full border-[1.5px] border-black p-0.5 pr-3.5 text-xs font-bold text-[#ff2c2c] shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(0,0,0,0.08)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 ease-out active:scale-90 active:bg-white/60 active:shadow-inner ${
+  menuOpen
+    ? 'scale-95 bg-white/60 shadow-inner'
+    : 'bg-white/10 hover:bg-white/45'
+}`}
   aria-label="Account"
   aria-expanded={menuOpen}
 >
