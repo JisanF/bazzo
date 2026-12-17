@@ -28,7 +28,7 @@ export function AboutPage() {
               { n: '64', l: 'Districts Served' },
               { n: '19+', l: 'Products Listed' },
             ].map((s) => (
-              <div key={s.n} className="rounded-auto bg-white/50 p-6 text-center">
+              <div key={s.n} className="rounded-2x1 bg-white/65 p-6 text-center">
                 <p className="text-3xl font-black text-gradient-flame">{s.n}</p>
                 <p className="mt-1 text-sm font-semibold text-neutral-500">{s.l}</p>
               </div>
