@@ -100,7 +100,7 @@ function PageLoading() {
             'radial-gradient(ellipse 75% 60% at 50% 100%, #c2410c 0%, #ff7a1a 30%, #ffb27a 52%, #ffe2cc 70%, rgba(255,247,240,0) 85%)',
         }}
       />
-      <div className="relative rounded-3xl bg-white/85 px-8 py-6 text-center shadow-xl">
+      <div className="relative rounded-3xl bg-transparent px-8 py-6 text-center shadow-xl">
         <img src="/BAZZO.png" alt="Bazzo" className="mx-auto h-12 w-40 object-contain" />
         <div className="mx-auto mt-4 h-1.5 w-28 overflow-hidden rounded-full bg-orange-100">
           <div className="h-full w-1/2 animate-[loadingBar_1.1s_ease-in-out_infinite] rounded-full bg-gradient-flame" />
