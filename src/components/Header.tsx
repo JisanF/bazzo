@@ -132,9 +132,9 @@ export function Header() {
   aria-expanded={menuOpen}
 >
   {account?.avatarUrl ? (
-    <img src={account.avatarUrl} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
+    <img src={account.avatarUrl} alt="" className="h-4 w-4 shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
   ) : (
-    <CircleUserRound size={32} strokeWidth={1.6} className="shrink-0 text-black" />
+    <CircleUserRound size={16} strokeWidth={1.6} className="shrink-0 text-black" />
   )}
   <span className="max-w-[4.5rem] truncate">
     {account ? account.name.split(' ')[0] : 'Profile'}
