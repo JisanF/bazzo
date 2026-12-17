@@ -102,18 +102,6 @@ export function SourcingPage() {
   return <PolicyPage title="Our Sourcing — Why Prices Are So Low" sections={SOURCING_SECTIONS} />;
 }
 
-const SHIPPING_SECTIONS: Section[] = [
-  { t: 'Where We Deliver', a: 'We deliver all across Bangladesh from our base in Khulna.' },
-  { t: 'Delivery Time', a: 'Delivery usually takes 24-72 hours, and next day inside Khulna. It can take longer during holidays, extreme weather or supplier delays. We will confirm the timing when we confirm your order.' },
-  { t: 'Delivery Charges', a: 'The delivery charge is shown at checkout before you place the order: ৳60 inside Khulna and ৳130 outside Khulna. Delivery charges are non-refundable.' },
-  { t: 'Receiving Your Order', a: 'Someone must be available at the address to receive the order. Please keep your phone on, because our delivery partner may call you. For Cash on Delivery, please keep the exact amount ready.' },
-  { t: 'Damaged or Wrong Items', a: 'Check your parcel at delivery. If an item is damaged or wrong, contact us within 4-5 days and see our Refund Policy.' },
-];
-
-export function ShippingPolicyPage() {
-  return <PolicyPage title="Shipping & Delivery" sections={SHIPPING_SECTIONS} />;
-}
-
 const MARKETING_SECTIONS: Section[] = [
   {
     t: 'Advertise With Bazzo',
