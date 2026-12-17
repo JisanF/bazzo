@@ -127,7 +127,7 @@ export function Header() {
   <div className="relative mr-1" ref={menuRef}>
     <button
   onClick={() => setMenuOpen((v) => !v)}
-  className="flex items-center gap-2 rounded-full bg-[#696969] p-0.5 pr-3.5 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0] active:bg-[#ffd2b0]"
+  className="flex items-center gap-2 rounded-full bg-[#ee6b6e] p-0.5 pr-3.5 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0] active:bg-[#ffd2b0]"
   aria-label="Account"
   aria-expanded={menuOpen}
 >
