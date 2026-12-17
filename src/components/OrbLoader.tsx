@@ -2,7 +2,7 @@ import { createPortal } from 'react-dom';
 
 // Full-screen white loader: a glass orb whose rim light travels around it,
 // with the word "Loading" breathing letter by letter. Pure CSS, very light.
-const WORD = 'Loading';
+const WORD = 'Loading...';
 
 const CSS = `
 @keyframes orbIn { from { opacity: 0 } to { opacity: 1 } }
@@ -17,7 +17,7 @@ export function OrbLoader() {
     <div
       role="status"
       aria-label="Loading"
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-white"
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-white/10"
       style={{ animation: 'orbIn .3s ease-out .12s both' }}
     >
       <style>{CSS}</style>
@@ -34,7 +34,7 @@ export function OrbLoader() {
           className="absolute inset-0 rounded-full"
           style={{
             boxShadow:
-              'inset 0 -56px 64px -18px #5b21ff, inset 0 -22px 30px -8px #9f73ff, inset 0 -7px 12px -2px #e9d5ff, inset 0 -2px 5px 0 #ffe0f4',
+              'inset 0 -56px 64px -18px #fa003f, inset 0 -22px 30px -8px #9f73ff, inset 0 -7px 12px -2px #e9d5ff, inset 0 -2px 5px 0 #ffe0f4',
             animation: 'orbSpin 4.8s linear infinite',
           }}
         />
