@@ -127,16 +127,18 @@ export function Header() {
   <div className="relative mr-1" ref={menuRef}>
     <button
       onClick={() => setMenuOpen((v) => !v)}
-      className="flex items-center gap-1.5 rounded-full bg-[#000] px-2 py-1.5 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0]"
+      className="flex items-center gap-1.5 rounded-full bg-[#fff1e6] px-2 py-1.5 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0]"
       aria-label="Account"
       aria-expanded={menuOpen}
     >
       {account?.avatarUrl ? (
         <img src={account.avatarUrl} alt="" className="h-[15px] w-[15px] shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
       ) : (
-        <CircleUserRound size={15} />
+        <CircleUserRound size={15} className="text-black" />
       )}
-      Profile
+      <span className="max-w-[4.5rem] truncate">
+  {account ? account.name.split(' ')[0] : 'Profile'}
+</span>
     </button>
     {menuOpen && profileMenu}
   </div>
