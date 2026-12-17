@@ -32,6 +32,7 @@ const AdminOrdersPage = lazy(() => import('./pages/admin/AdminOrdersPage').then(
 const AdminBannersPage = lazy(() => import('./pages/admin/AdminBannersPage').then(({ AdminBannersPage: page }) => ({ default: page })));
 const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage').then(({ AdminSettingsPage: page }) => ({ default: page })));
 const AdminVisitorsPage = lazy(() => import('./pages/admin/AdminVisitorsPage').then(({ AdminVisitorsPage: page }) => ({ default: page })));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 import { STORAGE_KEYS } from './lib/constants';
 import { Wrench } from 'lucide-react';
 setTimeout(() => { void import('./pages/ProductDetailPage'); void import('./pages/CheckoutPage'); }, 2000);
@@ -147,7 +148,7 @@ function StorefrontLayout() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/sourcing" element={<SourcingPage />} />
           <Route path="/marketing" element={<MarketingPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>
