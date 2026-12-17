@@ -80,7 +80,7 @@ export function OrderHistoryPage() {
 
       <div className="mt-8 space-y-4">
         {orders && orders.length === 0 && (
-          <EmptyState message="No orders yet. Your first order will appear here." />
+          <EmptyState icon="🛍️" message="No orders yet. Your first order will appear here." />
         )}
         {orders?.map((o) => (
           <div key={o.order_code} className="rounded-2xl border border-neutral-100 bg-white p-5 shadow-sm">
