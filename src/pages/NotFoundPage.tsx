@@ -10,7 +10,22 @@ const LINKS = [
   { to: '/contact', label: 'Contact Us', desc: 'We are happy to help' },
 ];
 
-export default function NotFoundPage() {
+export default function NotFoundPage()
+function Illustration() {
+  return (
+    <svg viewBox="0 0 160 96" width={200} height={120} fill="none" aria-hidden="true">
+      <rect x="16" y="14" width="96" height="68" rx="10" fill="#fff1e6" stroke="#c2410c" strokeWidth="2" />
+      <path d="M16 30h96" stroke="#c2410c" strokeWidth="2" />
+      <circle cx="28" cy="22" r="2.5" fill="#c2410c" />
+      <circle cx="37" cy="22" r="2.5" fill="#ff7a1a" />
+      <path d="M34 48h40M34 60h24" stroke="#c2410c" strokeWidth="2" strokeLinecap="round" strokeDasharray="4 6" />
+      <circle cx="112" cy="58" r="20" fill="#ffd9bd" />
+      <circle cx="112" cy="58" r="20" stroke="#c2410c" strokeWidth="2" />
+      <path d="M126 72l14 14" stroke="#c2410c" strokeWidth="4" strokeLinecap="round" />
+      <path d="M106 52l12 12M118 52l-12 12" stroke="#c2410c" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+} {
   const navigate = useNavigate();
   const [q, setQ] = useState('');
 
@@ -22,6 +37,9 @@ export default function NotFoundPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col items-center gap-5 px-4 py-14 text-center">
+      <Reveal variant="pop">
+  <Illustration />
+</Reveal>
       <Reveal variant="pop">
         <div className="bg-gradient-flame bg-clip-text text-[88px] font-black leading-none tracking-tight text-transparent">
           404
