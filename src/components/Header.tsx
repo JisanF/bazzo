@@ -127,7 +127,7 @@ export function Header() {
   <div className="relative mr-1" ref={menuRef}>
     <button
       onClick={() => setMenuOpen((v) => !v)}
-      className="flex items-center gap-1.5 rounded-full bg-[#fff1e6] px-3.5 py-3 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0]"
+      className="flex items-center gap-1.5 rounded-full bg-[#fff1e6] px-2.5 py-2 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0]"
       aria-label="Account"
       aria-expanded={menuOpen}
     >
@@ -144,7 +144,7 @@ export function Header() {
     to="/track"
     className="animate-glow mr-1 hidden shrink-0 items-center gap-1.5 rounded-full border-2 border-flame-500 bg-white px-4 py-2 text-xs font-bold text-flame-600 transition hover:bg-flame-50 sm:flex"
   >
-    <PackageSearch size={15} />
+    <PackageSearch size={14} />
     {tr('trackOrder')}
   </Link>
   <Link to="/wishlist" className="relative rounded-full p-2.5 active:scale-90 hover:bg-neutral-100" aria-label="wishlist">
