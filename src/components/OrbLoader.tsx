@@ -53,7 +53,7 @@ export function OrbLoader() {
           className="absolute inset-0 rounded-full"
           style={{
             boxShadow:
-              'inset 0 -56px 64px -18px #5b21ff, inset 0 -22px 30px -8px #9f73ff, inset 0 -7px 12px -2px #e9d5ff, inset 0 -2px 5px 0 #ffffff',
+              'inset 0 -56px 64px -18px #ff2c2c, inset 0 -22px 30px -8px #9f73ff, inset 0 -7px 12px -2px #e9d5ff, inset 0 -2px 5px 0 #ffffff',
             animation: 'orbSpin 4.8s linear infinite',
           }}
         />
