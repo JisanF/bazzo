@@ -318,3 +318,13 @@
     animation: none;
   }
 }
+
+.profile-button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.profile-button:active {
+  background-color: #ffe4d0 !important;
+  color: #c2410c !important;
+  transform: scale(0.95);
+}
