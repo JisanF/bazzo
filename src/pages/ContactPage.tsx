@@ -271,7 +271,7 @@ export function ContactPage() {
                     />
 
                     <p className="text-xs text-neutral-500">
-                      Enter your 11-digit Bangladesh mobile number.
+                      Enter your 11-digit mobile number.
                     </p>
                   </div>
 
