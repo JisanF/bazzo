@@ -150,22 +150,18 @@ export function Header() {
           </Link>
           <div className="relative" ref={menuRef}>
             <button
-              onClick={() => setMenuOpen((v) => !v)}
-              className="flex max-w-[9.5rem] items-center gap-2 rounded-full p-1 pr-2.5 transition hover:bg-neutral-100"
-              aria-label="Account"
-              aria-expanded={menuOpen}
-            >
-              {account?.avatarUrl ? (
-                <img src={account.avatarUrl} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
-              ) : (
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-flame-50 text-flame-600">
-                  <CircleUserRound size={20} />
-                </span>
-              )}
-              <span className="hidden min-w-0 max-w-[6.5rem] truncate text-sm font-bold text-ink sm:block">
-                {account ? account.name.split(' ')[0] : 'Sign in'}
-              </span>
-            </button>
+  onClick={() => setMenuOpen((v) => !v)}
+  className="flex items-center gap-2 rounded-full bg-flame-50 px-3.5 py-2 text-sm font-bold text-flame-700 transition hover:bg-flame-100"
+  aria-label="Account"
+  aria-expanded={menuOpen}
+>
+  {account?.avatarUrl ? (
+    <img src={account.avatarUrl} alt="" className="h-5 w-5 shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
+  ) : (
+    <CircleUserRound size={18} />
+  )}
+  <span>Profile</span>
+</button>
             {menuOpen && profileMenu}
           </div>
         </div>
