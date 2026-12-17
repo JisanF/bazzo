@@ -271,7 +271,7 @@ export function ContactPage() {
                     />
 
                     <p className="text-xs text-neutral-500">
-                      Enter your 11-digit Bangladesh mobile number, e.g. 01712345678.
+                      Enter your 11-digit Bangladesh mobile number.
                     </p>
                   </div>
 
@@ -314,7 +314,7 @@ export function ContactPage() {
                     />
 
                     <p className="text-xs text-neutral-500">
-                      Maximum 150 words. Please describe your issue clearly.
+                      Please describe your issue clearly.
                     </p>
                   </div>
 
