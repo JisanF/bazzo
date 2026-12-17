@@ -127,7 +127,7 @@ export function Header() {
   <div className="relative mr-1" ref={menuRef}>
     <button
       onClick={() => setMenuOpen((v) => !v)}
-      className="flex items-center gap-1.5 rounded-full bg-[#fff1e6] px-2 py-1.5 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0]"
+      className="flex items-center gap-1.5 rounded-full bg-[#000] px-2 py-1.5 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0]"
       aria-label="Account"
       aria-expanded={menuOpen}
     >
@@ -147,7 +147,7 @@ export function Header() {
     <PackageSearch size={14} />
     {tr('trackOrder')}
   </Link>
-  <Link to="/wishlist" className="relative rounded-full p-2.5 active:scale-90 hover:bg-neutral-100" aria-label="wishlist">
+  <Link to="/wishlist" className="relative rounded-full p-2.5 active:scale-90 transition hover:bg-[#ffe4d0] hover:text-[#c2410c] active:bg-[#ffd2b0]" aria-label="wishlist">
     <Heart size={22} className={wishlist.length ? 'text-flame-600' : ''} />
     {wishlist.length > 0 && (
       <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-flame-600 text-[10px] font-bold text-white">
@@ -155,7 +155,7 @@ export function Header() {
       </span>
     )}
   </Link>
-  <Link to="/cart" className="relative rounded-full p-2.5 active:scale-90 hover:bg-neutral-100" aria-label="cart">
+  <Link to="/cart" className="relative rounded-full p-2.5 active:scale-90 transition hover:bg-[#ffe4d0] hover:text-[#c2410c] active:bg-[#ffd2b0]" aria-label="cart">
     <ShoppingCart size={22} />
     {cartCount > 0 && (
       <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-flame-600 text-[10px] font-bold text-white">
