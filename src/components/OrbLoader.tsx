@@ -74,7 +74,7 @@ export function OrbLoader() {
           style={{
             boxShadow:
               'inset 0 -56px 64px -18px #ff2c2c, inset 0 -22px 30px -8px #9f73ff, inset 0 -7px 12px -2px #e9d5ff, inset 0 -2px 5px 0 #ffffff',
-            animation: 'orbSpin 4.8s linear infinite',
+            animation: 'orbSpin 6.8s linear infinite',
           }}
         />
 
@@ -84,7 +84,7 @@ export function OrbLoader() {
           style={{
             boxShadow:
               'inset 22px 0 36px -16px #ffffff, inset 6px 0 12px -3px #ffffff',
-            animation: 'orbSpinBack 7.2s linear infinite',
+            animation: 'orbSpinBack 8.2s linear infinite',
           }}
         />
 
@@ -100,7 +100,7 @@ export function OrbLoader() {
         <div
           className="absolute inset-0 flex items-center justify-center text-base font-light tracking-wide text-white"
           style={{
-            animation: 'orbTextGlow 4.8s ease-in-out infinite',
+            animation: 'orbTextGlow 6.8s ease-in-out infinite',
           }}
         >
           {WORD.split('').map((ch, i) => (
@@ -108,8 +108,8 @@ export function OrbLoader() {
               key={i}
               className="inline-block"
               style={{
-                animation: 'orbLetter 2s ease-in-out infinite',
-                animationDelay: `${i * 0.12}s`,
+                animation: 'orbLetter 4s ease-in-out infinite',
+                animationDelay: `${i * 0.18}s`,
                 transformOrigin: 'center',
                 willChange: 'transform, opacity',
               }}
