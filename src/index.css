@@ -294,6 +294,6 @@
 
 @keyframes ldIn { from { opacity: 0 } to { opacity: 1 } }
 @keyframes ldHill {
-  from { transform: translateY(55%) scale(0.9) }
-  to   { transform: translateY(0) scale(1.1) }
+  from { transform: translateY(78%) }
+  to   { transform: translateY(0) }
 }
