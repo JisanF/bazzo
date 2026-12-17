@@ -88,7 +88,7 @@ export function Header() {
           <button
             onClick={handleSignIn}
             disabled={signingIn}
-            className="flex w-full items-center gap-3 px-4 py-3.5 text-sm font-bold text-ink transition hover:bg-neutral-50 disabled:opacity-60"
+            className="flex w-full items-center gap-3 px-4 py-3.5 text-sm font-bold text-[#ff2c2c] transition hover:bg-neutral-50 disabled:opacity-60"
           >
             {signingIn ? (
               <Loader2 size={18} className="animate-spin text-neutral-400" />
@@ -127,14 +127,18 @@ export function Header() {
   <div className="relative mr-1" ref={menuRef}>
     <button
   onClick={() => setMenuOpen((v) => !v)}
-  className="profile-button flex items-center gap-2 rounded-full border-[1.5px] border-black bg-white p-0.5 pr-3.5 text-xs font-bold text-[#ff2c2c] shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(0,0,0,0.08)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 active:scale-95 touch-manipulation"
+  className={`profile-button flex items-center gap-2 rounded-full border-[1.5px] border-black p-0.5 pr-3.5 text-xs font-bold shadow-[inset_0_1px_1px_rgba(255,255,255,0.9),0_4px_14px_rgba(0,0,0,0.08)] backdrop-blur-md backdrop-saturate-150 transition-all duration-200 touch-manipulation ${
+    menuOpen
+      ? 'bg-[#ffe4d0] text-[#c2410c]'
+      : 'bg-white text-[#ff2c2c]'
+  }`}
   aria-label="Account"
   aria-expanded={menuOpen}
 >
   {account?.avatarUrl ? (
     <img src={account.avatarUrl} alt="" className="h-5 w-5 shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
   ) : (
-    <CircleUserRound size={16} strokeWidth={1.6} className="shrink-0 text-[#5b21ff]" />
+    <CircleUserRound size={16} strokeWidth={1.6} className="shrink-0 text-black" />
   )}
   <span className="max-w-[4.5rem] truncate">
     {account ? account.name.split(' ')[0] : 'Profile'}
