@@ -126,20 +126,20 @@ export function Header() {
           <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
   <div className="relative mr-1" ref={menuRef}>
     <button
-      onClick={() => setMenuOpen((v) => !v)}
-      className="flex items-center gap-1.5 rounded-full bg-[#fff1e6] px-2 py-1.5 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0]"
-      aria-label="Account"
-      aria-expanded={menuOpen}
-    >
-      {account?.avatarUrl ? (
-        <img src={account.avatarUrl} alt="" className="h-[15px] w-[15px] shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
-      ) : (
-        <CircleUserRound size={16.5} className="text-black" />
-      )}
-      <span className="max-w-[4.5rem] truncate">
-  {account ? account.name.split(' ')[0] : 'Profile'}
-</span>
-    </button>
+  onClick={() => setMenuOpen((v) => !v)}
+  className="flex items-center gap-2 rounded-full bg-[#fff1e6] p-0.5 pr-3.5 text-xs font-bold text-[#c2410c] transition hover:bg-[#ffe4d0] active:bg-[#ffd2b0]"
+  aria-label="Account"
+  aria-expanded={menuOpen}
+>
+  {account?.avatarUrl ? (
+    <img src={account.avatarUrl} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" referrerPolicy="no-referrer" />
+  ) : (
+    <CircleUserRound size={32} strokeWidth={1.6} className="shrink-0 text-black" />
+  )}
+  <span className="max-w-[4.5rem] truncate">
+    {account ? account.name.split(' ')[0] : 'Profile'}
+  </span>
+</button>
     {menuOpen && profileMenu}
   </div>
   <Link
