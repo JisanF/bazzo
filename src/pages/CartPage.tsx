@@ -2,7 +2,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { EmptyState } from '../components/EmptyState';
 import { GlowButton, GLOW } from '../components/GlowButton';
-import { SlideToSend } from '../components/SlideToSend';
 import { formatTaka } from '../lib/constants';
 import { Minus, Plus, Trash2, ArrowRight } from 'lucide-react';
 
@@ -81,13 +80,9 @@ export function CartPage() {
             <span className="font-bold">{tr('total')}</span>
             <span className="font-black text-flame-600">{formatTaka(subtotal)}</span>
           </div>
-          <SlideToSend
-  label={tr('proceedCheckout')}
-  onComplete={() => {
-    navigate('/checkout');
-    return true;
-  }}
-/>
+          <GlowButton onClick={() => navigate('/checkout')} colors={GLOW.gold} className="w-full">
+            {tr('proceedCheckout')} <ArrowRight size={18} />
+          </GlowButton>
           <Link to="/shop" className="mt-3 block text-center text-sm font-semibold text-neutral-500 hover:text-flame-600">
             {tr('continueShopping')}
           </Link>
