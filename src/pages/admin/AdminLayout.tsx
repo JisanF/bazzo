@@ -3,7 +3,7 @@ import { useNavigate, Outlet, useLocation } from 'react-router-dom';
 import { FUNCTIONS_URL, supabaseAnonKey } from '../../lib/supabase';
 import { STORAGE_KEYS } from '../../lib/constants';
 import {
-  LayoutDashboard, Package, ShoppingCart, ImageIcon, Settings, Users,
+  LayoutDashboard, Package, ShoppingCart, ImageIcon, Settings, Users, CircleUserRound,
   LogOut, Loader2, ChevronDown,
 } from 'lucide-react';
 
