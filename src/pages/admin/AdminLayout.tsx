@@ -55,6 +55,7 @@ const NAV = [
   { to: '/admin/orders', label: 'Orders', icon: ShoppingCart },
   { to: '/admin/banners', label: 'Banners', icon: ImageIcon },
   { to: '/admin/visitors', label: 'Visitors', icon: Users },
+  { to: '/admin/customers', label: 'Customers', icon: CircleUserRound },
   { to: '/admin/settings', label: 'Settings', icon: Settings },
 ];
 
