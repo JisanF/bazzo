@@ -210,16 +210,6 @@ export function ContactPage() {
     <div className="relative isolate overflow-hidden">
       <GlassStyles />
 
-      {/* Background glass lighting */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            'radial-gradient(520px 320px at 10% 6%,rgba(251,124,60,.30),transparent 70%),radial-gradient(480px 380px at 95% 38%,rgba(253,186,116,.40),transparent 70%),radial-gradient(420px 300px at 28% 96%,rgba(249,106,31,.18),transparent 70%)',
-        }}
-      />
-
       <div className="mx-auto max-w-5xl px-4 py-12 md:py-16">
         <Reveal variant="fade">
           <h1 className="text-4xl font-black text-ink md:text-5xl">
