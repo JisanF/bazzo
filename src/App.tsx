@@ -32,6 +32,7 @@ const AdminOrdersPage = lazy(() => import('./pages/admin/AdminOrdersPage').then(
 const AdminBannersPage = lazy(() => import('./pages/admin/AdminBannersPage').then(({ AdminBannersPage: page }) => ({ default: page })));
 const AdminSettingsPage = lazy(() => import('./pages/admin/AdminSettingsPage').then(({ AdminSettingsPage: page }) => ({ default: page })));
 const AdminVisitorsPage = lazy(() => import('./pages/admin/AdminVisitorsPage').then(({ AdminVisitorsPage: page }) => ({ default: page })));
+const AdminCustomersPage = lazy(() => import('./pages/admin/AdminCustomersPage').then(({ AdminCustomersPage: page }) => ({ default: page })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 import { STORAGE_KEYS } from './lib/constants';
 import { Wrench } from 'lucide-react';
@@ -176,6 +177,7 @@ function AdminRoutes() {
         <Route path="/admin/orders" element={<AdminOrdersPage />} />
         <Route path="/admin/banners" element={<AdminBannersPage />} />
         <Route path="/admin/visitors" element={<AdminVisitorsPage />} />
+        <Route path="/admin/customers" element={<AdminCustomersPage />} />
         <Route path="/admin/settings" element={<AdminSettingsPage />} />
       </Route>
         <Route path="*" element={<Navigate to="/admin" replace />} />
