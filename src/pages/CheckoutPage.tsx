@@ -346,7 +346,7 @@ export function CheckoutPage() {
           </div>
           {error && <p className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-600">{error}</p>}
           <div className="mt-5 lg:sticky lg:bottom-4">
-            <SlideToSend label={`${tr('placeOrder')} • ${formatTaka(total)}`} busy={placing} onComplete={sendBySlide} />
+            <SlideToSend variant="flame" label={`${tr('placeOrder')} • ${formatTaka(total)}`} busy={placing} onComplete={sendBySlide} />
           </div>
           <p className="mt-3 text-center text-xs text-neutral-400">Please verify your information before placing the order</p>
         </aside>
