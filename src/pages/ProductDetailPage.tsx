@@ -210,10 +210,10 @@ export function ProductDetailPage() {
             <GlowButton
               onClick={handleBuyNow}
               disabled={!inStock}
-              colors={['#00d46a', '#b8ffd9']}
+              colors={[GLOW.gold]}
               className="flex-1 justify-center sm:flex-none"
             >
-              <Zap size={22} className="text-emerald-300" /> {tr('buyNow')}
+              <Zap size={22} className="text-amber-300" /> {tr('buyNow')}
             </GlowButton>
 
             <button
