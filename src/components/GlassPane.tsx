@@ -73,8 +73,7 @@ export function GlassStyles() {
 
 const CSS = `
 .gp{position:relative;border-radius:24px;
-  background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.5));
-  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);
+    background:rgba(255,255,255,.03);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 18px 40px -20px rgba(201,63,8,.32);
   transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
   transition:transform .5s cubic-bezier(.22,1,.36,1)}
