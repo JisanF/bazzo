@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { CATEGORIES } from '../lib/types';
-import { Search, ShoppingCart, Heart, PackageSearch, CircleUserRound, LogIn, LogOut, Package, Loader2 } from 'lucide-react';
+import { Search, ShoppingCart, Heart, PackageSearch, CircleUserRound, LogOut, Package, Loader2 } from 'lucide-react';
 
 export function Header() {
   const { tr, cat, cartCount, wishlist, account, signInWithGoogle, signOut } = useStore();

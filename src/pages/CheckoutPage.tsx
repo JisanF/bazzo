@@ -5,7 +5,7 @@ import { useSettings } from '../hooks/useSettings';
 import { formatTaka } from '../lib/constants';
 import { DISTRICTS } from '../lib/types';
 import { FUNCTIONS_URL, supabaseAnonKey, supabase } from '../lib/supabase';
-import { Loader2, ArrowLeft, Upload, X, Minus, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Upload, X, Minus, Plus, Trash2 } from 'lucide-react';
 import { BkashMark, NagadMark } from '../components/BrandIcons';
 import { CheckoutTrustBadges } from '../components/TrustBadges';
 import { GlowButton, GLOW } from '../components/GlowButton';

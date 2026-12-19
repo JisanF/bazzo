@@ -4,7 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { supabase } from '../lib/supabase';
 import { formatTaka } from '../lib/constants';
 import type { OrderStatus } from '../lib/types';
-import { Package, Loader2, MapPin, CreditCard } from 'lucide-react';
+import { Loader2, MapPin, CreditCard } from 'lucide-react';
 import { GlowButton, GLOW } from '../components/GlowButton';
 import { EmptyState } from '../components/EmptyState';
 

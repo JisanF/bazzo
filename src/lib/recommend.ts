@@ -57,7 +57,6 @@ export function pickedForUser(products: Product[], limit = 4): Product[] {
 /* Related products on a product page: same category first, then topped up
    with the visitor's other interests so the row is always full. */
 export function relatedFor(product: Product, products: Product[], limit = 4): Product[] {
-  const stats = getViewStats();
   const sameCategory = products.filter((p) => p.category === product.category && p.id !== product.id);
   const fillers = pickedForUser(products, products.length)
     .filter((p) => p.id !== product.id && !sameCategory.some((s) => s.id === p.id));

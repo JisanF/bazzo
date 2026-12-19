@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
 import { formatTaka, computeDiscount } from '../lib/constants';
 import type { Product } from '../lib/types';
-import { Heart, ShoppingBag, Star, Eye } from 'lucide-react';
+import { Heart, ShoppingBag, Star } from 'lucide-react';
 
 interface Props {
   product: Product;

@@ -3,7 +3,6 @@ import { useAdminApi, AdminLoading, AdminError, PageHeader } from './AdminLayout
 import { CATEGORIES } from '../../lib/types';
 import type { Product } from '../../lib/types';
 import { Plus, Pencil, Trash2, X, Loader2, Search } from 'lucide-react';
-import { isHttpUrl, type MediaKind } from '../../lib/media';
 import { RichDescription } from '../../components/RichDescription';
 import { ProductCard } from '../../components/ProductCard';
 
@@ -344,13 +343,6 @@ export function AdminProductsPage() {
       )}
     </div>
   );
-}
-
-function nextDhakaMidnight(): number {
-  const now = new Date();
-  const dhaka = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
-  dhaka.setHours(24, 0, 0, 0);
-  return dhaka.getTime();
 }
 
 function FlagChip({ label }: { label: string }) {

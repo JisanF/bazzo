@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
 import { useAdminApi, AdminLoading, AdminError, useAdminData } from './AdminLayout';
 import { formatTaka } from '../../lib/constants';
 import {
-  TrendingUp, ShoppingCart, Package, Eye, AlertTriangle, Loader2,
+  TrendingUp, ShoppingCart, Package, Eye, AlertTriangle,
 } from 'lucide-react';
 
 interface Stats {

@@ -6,14 +6,13 @@ import { GlowButton, GLOW } from '../components/GlowButton';
 import { useProducts } from '../hooks/useProducts';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
-import { Countdown } from '../components/Countdown';
 import { CATEGORIES } from '../lib/types';
 import { ChevronDown } from 'lucide-react';
 import type { Banner, Product } from '../lib/types';
 import { FALLBACK_BANNERS } from '../lib/catalog';
 import {
   Shirt, Sparkles, UtensilsCrossed, Smartphone, Armchair, Flower2, Baby, ShoppingBasket,
-  Truck, ShieldCheck, BadgePercent, Headphones, ChevronLeft, ChevronRight, Star, Quote,
+  ChevronLeft, ChevronRight,
 } from 'lucide-react';
 
 const CATEGORY_ICONS: Record<string, React.ReactNode> = {
@@ -35,13 +34,6 @@ export function HomePage() {
   const [slide, setSlide] = useState(0);
   const touchStartX = { current: null as { x: number } | null };
 
-  const [flashEnd, setFlashEnd] = useState(() => {
-    // daily flash deal resets every night at midnight Dhaka time
-    const now = new Date();
-    const dhaka = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Dhaka' }));
-    dhaka.setHours(24, 0, 0, 0);
-    return dhaka.getTime();
-  });
   const [catsOpen, setCatsOpen] = useState(false);
 
   const onTouchStart = (e: React.TouchEvent) => {
@@ -72,7 +64,6 @@ export function HomePage() {
   }, [banners.length]);
 
   const flashProducts = products.filter((p) => p.featured).slice(0, 4);
-  const featured = products.filter((p) => p.featured).slice(0, 8);
     // Best sellers = most sold. Until 4 products have sales, it is filled with products you marked as best seller.
   const bestsellers = (() => {
     const sold = products.filter((p) => (p.sold_count ?? 0) > 0).sort((a, b) => (b.sold_count ?? 0) - (a.sold_count ?? 0));
@@ -258,14 +249,6 @@ function SectionTitle({ title, link }: { title: string; link?: string }) {
         </Link>
       )}
     </div>
-  );
-}
-
-function Section({ title, link }: { title: string; link?: string }) {
-  return (
-    <section className="mx-auto max-w-8xl px-4 py-14">
-      <Reveal><SectionTitle title={title} link={link} /></Reveal>
-    </section>
   );
 }
 

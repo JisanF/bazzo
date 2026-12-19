@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
-import { useStore } from '../context/StoreContext';
+import { useParams, useNavigate, Link } from 'react-router-dom';import { useStore } from '../context/StoreContext';
 import { useProducts } from '../hooks/useProducts';
 import { ProductCard } from '../components/ProductCard';
 import { Reveal } from '../components/Reveal';
@@ -9,7 +8,6 @@ import { formatTaka, computeDiscount } from '../lib/constants';
 import { recordProductView, relatedFor } from '../lib/recommend';
 import { mediaKind, embedUrl, isHttpUrl } from '../lib/media';
 import { GlowButton, GLOW } from '../components/GlowButton';
-import type { Product } from '../lib/types';
 import {
   Star, Heart, Share2, Zap, Minus, Plus, ChevronRight, Truck, ShieldCheck, Check,
 } from 'lucide-react';

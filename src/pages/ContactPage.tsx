@@ -1,6 +1,6 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Check, FileText, Loader2, Mail, MapPin, Paperclip, Send, X } from 'lucide-react';
+import { Check, FileText, Loader2, Mail, MapPin, Paperclip, X } from 'lucide-react';
 import { FUNCTIONS_URL, supabaseAnonKey } from '@/lib/supabase';
 import { GlassPane, GlassStyles } from '@/components/GlassPane';
 import { Reveal } from '@/components/Reveal';

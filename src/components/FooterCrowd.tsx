@@ -255,8 +255,6 @@ let SK = '#f6d2b5'; // skin tone of the person being drawn
 
 const INK = '#111';
 const st = (w = 2.3) => `stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"`;
-const dark = (t: Top) => t === 'jacket' || t === 'coat' || t === 'vest' || t === 'uniform';
-
 // an arm drawn as an outlined tube (ink edge, thin white keyline, fill)
 const tube = (d: string, fill: string, w = 8.4) =>
   `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 3}" stroke-linecap="round" stroke-linejoin="round"/>` +
