@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { useAdminApi, AdminLoading, AdminError, PageHeader } from './AdminLayout';
-import { supabase } from '../../lib/supabase';
 import { Loader2, ShieldCheck, Wrench } from 'lucide-react';
 
 export function AdminSettingsPage() {
