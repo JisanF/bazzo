@@ -15,8 +15,8 @@ interface Props {
 }
 
 const CSS = `
-.sl-flame{animation:slGlow 2s ease-in-out infinite;transition:transform .25s ease}
-@keyframes slGlow{0%,100%{box-shadow:0 0 8px rgba(0,168,94,.45),inset 0 0 0 1px rgba(0,168,94,.2)}50%{box-shadow:0 0 24px rgba(0,210,115,.9),inset 0 0 0 1px rgba(0,168,94,.45)}}
+.sl-flame{animation:slGlow 6s ease-in-out infinite;transition:transform .25s ease}
+@keyframes slGlow{0%,100%{box-shadow:0 0 8px rgba(0,168,94,.45),inset 0 0 0 1px rgba(0,168,94,.2)}50%{box-shadow:0 0 12px rgba(50,205,50,.6),inset 0 0 0 1px rgba(0,168,94,.45)}}
 .sl-flame:hover{transform:translateY(-2px)}
 .sl-flame:active{transform:scale(.985)}
 .sl-shimmer{color:transparent;background:linear-gradient(100deg,#00a85e 0%,#00a85e 38%,#a8ffd6 50%,#00a85e 62%,#00a85e 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;animation:slShimmer 5s linear infinite}
