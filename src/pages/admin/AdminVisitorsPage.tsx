@@ -15,6 +15,8 @@ interface Visitor {
   id: string;
   country: string;
   country_code: string;
+  city?: string | null;
+  user_agent?: string | null;
   device: string;
   source: string;
   created_at: string;
@@ -98,6 +100,7 @@ export function AdminVisitorsPage() {
                         <Globe size={15} className="mr-1 inline text-neutral-400" />
                       )}
                       {v.country || v.country_code || 'Unknown'}
+                      {v.city && <span className="block text-xs text-neutral-400">📍 {v.city}</span>}
                     </td>
                     <td className="px-4 py-3 text-neutral-600">
                       <span className="inline-flex items-center gap-1.5" dir="ltr">
@@ -114,6 +117,7 @@ export function AdminVisitorsPage() {
                         )}
                         {v.device || 'Unknown'}
                       </span>
+                      {v.user_agent && <span className="block text-xs text-neutral-400">{v.user_agent}</span>}
                     </td>
                   </tr>
                 );
