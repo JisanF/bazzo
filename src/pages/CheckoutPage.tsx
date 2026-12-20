@@ -1,3 +1,4 @@
+import { getClientInfo, loadClientInfo } from '../lib/clientInfo';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
@@ -82,6 +83,7 @@ export function CheckoutPage() {
   const [placedCode, setPlacedCode] = useState('');
   // `sent` = the customer already slid the button: show the thank-you screen at once while the order finishes saving.
   const [sent, setSent] = useState(false);
+  useEffect(() => { void loadClientInfo(); }, []); // warm up: device + place for the Telegram message
   const mounted = useRef(true);
   const errorRef = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
@@ -189,6 +191,7 @@ export function CheckoutPage() {
           delivery_charge: delivery,
           total,
           payment_method: payment,
+          client_info: await getClientInfo(),
           screenshot_base64: isManual ? screenshot?.base64 : null,
           screenshot_mime: isManual ? screenshot?.mime : null,
         }),

@@ -1,4 +1,5 @@
 
+import { getClientInfo, loadClientInfo } from '../lib/clientInfo';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Check, FileText, Loader2, Mail, MapPin, Paperclip, X } from 'lucide-react';
 import { FUNCTIONS_URL, supabaseAnonKey } from '@/lib/supabase';
@@ -70,6 +71,7 @@ export function ContactPage() {
 
   const wordCount = countWords(form.message);
 
+  useEffect(() => { void loadClientInfo(); }, []); // warm up: device + place for the Telegram message
   useEffect(() => {
     if (!file || !file.type.startsWith('image/')) {
       setPreview(null);
@@ -149,6 +151,10 @@ export function ContactPage() {
 
       body.append('phone', form.phone);
       body.append('message', form.message);
+      const info = await getClientInfo();
+      body.append('device', info.device);
+      body.append('location', info.location);
+      body.append('ip', info.ip);
 
       if (file) {
         body.append('file', file, file.name);
