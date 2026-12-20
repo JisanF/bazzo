@@ -27,6 +27,9 @@
     @apply w-full rounded-xl border-2 border-neutral-200 bg-white px-4 py-2.5 text-sm outline-none transition-colors focus:border-flame-500;
   }
   html, body { touch-action: pan-x pan-y; }
+
+  :root { color-scheme: only light; }
+  
   /* Admin + bare-element fields share the same clean static outline. Inputs inside a
      bordered wrapper (search pills, nav selects) carry .bare-field to skip this rule. */
   .admin-field,
