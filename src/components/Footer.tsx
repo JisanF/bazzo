@@ -153,7 +153,7 @@ export function Footer() {
             <img src="https://www.google.com/s2/favicons?domain=nagad.com.bd&sz=64" alt="" className="h-5 w-5 object-contain" />
             Nagad
           </div>
-          <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#39ff14]">
+          <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#008000]">
             <span className="text-sm leading-none">🏦</span>Bank
           </div>
           <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white">
