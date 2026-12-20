@@ -62,7 +62,7 @@ void main() {
   vec3 color = mix(shade, mix(base, accent, mix(0.12, 0.08, light)), smoothstep(0.2, 0.8, v));
   float halo = pow(smoothstep(0.3, 1.0, lift), 2.0), core = pow(smoothstep(0.7, 1.05, lift), 2.0);
   float glow = (halo + core) * 0.75 * mix(1.0, 0.7, light) + near * 0.3;
-  color = mix(color, accent, clamp(glow * field.z, 0.0, 0.8)
+  color = mix(color, accent, clamp(glow * field.z, 0.0, 0.8));
   float sheen = exp(-abs(q.x - q.y) * 18.0) * smoothstep(0.3, 0.8, v) * mix(0.1, 0.05, light);
   color = mix(color, ink, core * core * mix(0.4, 0.0, light) * field.z + sheen);
   color = mix(color, shade, smoothstep(0.35, 1.25, length(uv)) * 0.5);
