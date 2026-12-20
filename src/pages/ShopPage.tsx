@@ -5,7 +5,7 @@ import { useProducts } from '../hooks/useProducts';
 import { Reveal } from '../components/Reveal';
 import { ProductCard } from '../components/ProductCard';
 import { CATEGORIES } from '../lib/types';
-import { Search, SlidersHorizontal, X, PackageX } from 'lucide-react';
+import { SlidersHorizontal, X, PackageX } from 'lucide-react';
 
 const SORTS = [
   { id: 'newest', en: 'Newest' },
