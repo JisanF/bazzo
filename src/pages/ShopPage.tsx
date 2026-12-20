@@ -123,15 +123,6 @@ export function ShopPage() {
       </div>
 
       <div className="mb-6 flex flex-col gap-3 sm:flex-row">
-        <div className="flex flex-1 items-center overflow-hidden rounded-full border-2 border-neutral-200 focus-within:border-flame-500">
-          <Search size={18} className="ml-4 text-neutral-400" />
-          <input
-            value={search}
-            onChange={(e) => { setSearch(e.target.value); if (params.get('q')) setParam('q', e.target.value); }}
-            placeholder="Search products..."
-            className="bare-field flex-1 bg-transparent px-3 py-2.5 text-sm outline-none"
-          />
-        </div>
         <div className="flex items-center overflow-hidden rounded-full border-2 border-neutral-200">
           <SlidersHorizontal size={16} className="ml-4 text-neutral-500" />
           <select
