@@ -232,7 +232,7 @@ Deno.serve(async (req: Request) => {
         .from("visitors")
         .select("*")
         .order("created_at", { ascending: false })
-        .limit(300);
+        .limit(999);
       if (error) return json({ error: error.message }, 500);
 
       const today = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
