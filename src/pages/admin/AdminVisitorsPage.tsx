@@ -44,7 +44,7 @@ export function AdminVisitorsPage() {
 
   return (
     <div>
-      <PageHeader title="Visitors" subtitle="Live visitor analytics (latest 300 visits)" />
+      <PageHeader title="Visitors" subtitle="Live visitor analytics (latest 999 visits)" />
 
       <div className="mb-6 flex flex-wrap gap-4">
         <div className="flex items-center gap-4 rounded-2xl bg-white p-5 shadow-sm">
