@@ -200,5 +200,5 @@ function GoogleMark() {
 }
 
 export function TextLogo() {
-  return <img src="/BAZZO.png" alt="Bazzo — go to homepage" className="-translate-y-1.1 h-10 w-32 object-contain object-left sm:h-12 sm:w-40" />;
+  return <img src="/BAZZO.png" alt="Bazzo — go to homepage" className="-translate-y-0.9 h-10 w-32 object-contain object-left sm:h-12 sm:w-40" />;
 }
