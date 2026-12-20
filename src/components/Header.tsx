@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../context/StoreContext';
-import { CATEGORIES } from '../lib/types';
 import { Search, ShoppingCart, Heart, PackageSearch, CircleUserRound, LogOut, Package, Loader2 } from 'lucide-react';
 
 export function Header() {
-  const { tr, cat, cartCount, wishlist, account, signInWithGoogle, signOut } = useStore();
+  const { tr, cartCount, wishlist, account, signInWithGoogle, signOut } = useStore();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -41,13 +40,6 @@ export function Header() {
     setMenuOpen(false);
     navigate('/');
   };
-
-  const navLinks = [
-    { to: '/', label: tr('home') },
-    { to: '/shop', label: tr('shop') },
-    { to: '/about', label: tr('about') },
-    { to: '/contact', label: tr('contact') },
-  ];
 
   const profileMenu = (
     <div className="absolute right-0 top-full z-50 mt-2 w-60 origin-top-right animate-[menuPop_.18s_ease-out] overflow-hidden rounded-2xl border border-neutral-100 bg-white shadow-2xl">
