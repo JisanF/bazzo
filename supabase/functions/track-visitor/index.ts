@@ -64,6 +64,19 @@ Deno.serve(async (req: Request) => {
       String(typeof value === "string" ? value : "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
     const city = clean(clean(info.location, 120).split(",")[0], 80);
     const deviceDetails = clean(info.device, 120);
+    const placeParts = clean(info.location, 120).split(",").map((s) => s.trim());
+const clientCountry = placeParts.length > 1 ? placeParts[placeParts.length - 1] : "";
+if (clientCountry) {
+  for (let a = 65; a <= 90; a++) {
+    for (let b = 65; b <= 90; b++) {
+      const code = String.fromCharCode(a, b);
+      if (countryName(code) === clientCountry) {
+        countryCode = code;
+        country = clientCountry;
+      }
+    }
+  }
+}
 
     const supabase = createClient(
       Deno.env.get("SUPABASE_URL")!,
