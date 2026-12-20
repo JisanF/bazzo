@@ -192,30 +192,6 @@ export function Header() {
           <span>Track</span>
         </Link>
       </div>
-
-      <nav className="hidden border-t border-neutral-100 lg:block">
-        <div className="mx-auto flex max-w-8xl items-center gap-1 px-4">
-          {navLinks.map((l) => (
-            <Link
-              key={l.to}
-              to={l.to}
-              className="px-4 py-2.5 text-sm font-semibold text-neutral-700 transition-colors hover:text-flame-600"
-            >
-              {l.label}
-            </Link>
-          ))}
-          <span className="mx-2 h-4 w-px bg-neutral-200" />
-          {CATEGORIES.slice(0, 6).map((c) => (
-            <Link
-              key={c}
-              to={`/shop?category=${encodeURIComponent(c)}`}
-              className="px-3 py-2.5 text-sm text-neutral-500 transition-colors hover:text-flame-600"
-            >
-              {cat(c)}
-            </Link>
-          ))}
-        </div>
-      </nav>
     </header>
   );
 }
