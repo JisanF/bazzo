@@ -136,7 +136,7 @@ export function Header() {
           </div>
           <Link
             to="/track"
-            className="animate-glow mr-1 hidden shrink-0 items-center gap-1.5 rounded-full border-2 border-flame-500 bg-white px-4 py-2 text-xs font-bold text-flame-600 transition hover:bg-flame-50 sm:flex"
+            className="animate-glow order-first mr-1 hidden shrink-0 items-center gap-1.5 rounded-full border-2 border-flame-500 bg-white px-4 py-2 text-xs font-bold text-flame-600 transition hover:bg-flame-50 sm:flex"
           >
             <PackageSearch size={14} />
             {tr('trackOrder')}
