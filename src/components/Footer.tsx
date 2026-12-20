@@ -156,8 +156,8 @@ export function Footer() {
           <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white">
             <span className="text-sm leading-none">🏦</span>Bank
           </div>
-          <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white">
-            <span className="text-[#028A0F] leading-none">💵</span>Cash
+          <div className="flex h-11 flex-col items-center justify-center rounded-lg border border-green-200 bg-white text-[#028A0F]">
+            <span className="text-sm leading-none">💵</span>Cash
           </div>
         </div>
       </div>
