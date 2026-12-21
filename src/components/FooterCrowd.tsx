@@ -89,7 +89,7 @@ export default function FooterCrowd() {
     img.src = av.src;
     img.style.filter = `blur(${((1 - d) * 2.4).toFixed(2)}px)`;
     img.style.opacity = (0.5 + 0.5 * d).toFixed(2);
-    img.style.transform = `scaleX(${p.dir})`;
+    img.style.transform = 'none';
     img.parentElement!.className = d > 0.7 ? 'fc-hop' : 'fc-still';
     el.style.transform = `translate3d(calc(-50% + ${p.x.toFixed(2)}vw),0,0)`;
   };
