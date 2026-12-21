@@ -214,7 +214,7 @@ const CSS = `
 .fc-p{position:absolute;left:0;will-change:transform}
 .fc-talk{z-index:300!important}
 .fc-p img{display:block;width:100%;height:100%;user-select:none}
-.fc-p>.fc-hop,.fc-p>.fc-still{width:100%;height:100%}
+.fc-hop,.fc-still{position:relative;top:5.5%}
 .fc-hop{animation:fcHop .62s ease-out infinite}
 @keyframes fcHop{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
 .fc-tag{position:absolute;left:50%;bottom:100%;margin-bottom:7px;z-index:5;display:flex;align-items:center;gap:6px;white-space:nowrap;padding:4px 10px 4px 5px;border-radius:10px;font:600 10.5px/1.2 Poppins,system-ui,sans-serif;color:#ededef;border:1.5px solid transparent;background:linear-gradient(#121215,#121215) padding-box,linear-gradient(135deg,#78B8F9,#5667FF,#4D2FF9) border-box;box-shadow:0 8px 20px -8px rgba(86,103,255,.7);transform-origin:50% 100%;pointer-events:none;animation:fcPop .45s cubic-bezier(.34,1.56,.64,1) both,fcOut .35s ease-in 3.4s forwards}
