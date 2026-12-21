@@ -65,7 +65,7 @@ export default function FooterCrowd() {
   // sizes: [far, front] width in px, and how high the far ones stand above the floor
   const far = mobile ? 52 : 64;
   const front = mobile ? 92 : 124;
-  const lift = mobile ? 0;
+  const lift = 0;
 
   // Place one person. d = depth: 0 = far (small, blurred, faded, higher), 1 = front (big, sharp, on the floor line).
   const place = (i: number, anywhere: boolean) => {
