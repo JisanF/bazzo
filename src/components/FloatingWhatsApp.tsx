@@ -87,7 +87,7 @@ export function FloatingWhatsApp() {
   const small = 'absolute flex h-[52px] w-[52px] items-center justify-center rounded-full text-white shadow-lg shadow-black/20 pointer-events-auto wa-pop';
 
   return (
-    <div className="pointer-events-none fixed bottom-34 right-0 z-40 h-[52px] w-32">
+    <div className="pointer-events-none fixed bottom-32 right-0 z-40 h-[52px] w-32">
       <style>{CSS}</style>
 
       {/* download + call, popping out above WhatsApp */}
