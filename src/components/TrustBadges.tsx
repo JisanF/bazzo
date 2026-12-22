@@ -49,7 +49,7 @@ const FLASH_CSS = `
 /* Daily flash deal bar: black neon strip, big glowing countdown, beating HURRY badge, and a bar that shrinks as the day runs out. */
 export function FreeShippingBar() {
   const { time, left } = useFlashLeft();
-  const word = 'FLASH DEAL ⚡ '.repeat(8);
+  const word = 'FLASH DEAL ⚡ '.repeat(14);
   return (
     <div
       className="relative flex h-11 items-center justify-center gap-2.5 overflow-hidden bg-[#0a0a0a] shadow-[0_6px_22px_rgba(255,122,26,0.45)]"
