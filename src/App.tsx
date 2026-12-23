@@ -121,7 +121,7 @@ function StorefrontLayout() {
     <>
   <ShaderBackground />
       <Header />
-      <FreeShippingBar />
+      {(['/', '/shop', '/cart', '/checkout'].includes(pathname) || pathname.startsWith('/product/')) && <FreeShippingBar />}
       <main key={pathname} className="page-enter min-h-[60vh]">
         <Suspense fallback={<PageLoading />}>
           <Routes>
