@@ -32,6 +32,22 @@ function sourceFromReferrer(referrer: unknown): string {
   }
 }
 
+
+// Simple abuse protection: counts hits per key in the database (see rate_limit_hit). true = too many, block it.
+// Fails open: if the check itself breaks, real customers are never blocked.
+async function tooMany(supabase: ReturnType<typeof createClient>, key: string, max: number, windowSeconds: number): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc("rate_limit_hit", { p_key: key, p_max: max, p_window_seconds: windowSeconds });
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
+function ipOf(req: Request): string {
+  return (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim().slice(0, 64);
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 200, headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -43,25 +59,10 @@ Deno.serve(async (req: Request) => {
     let countryCode = (req.headers.get("CF-IPCountry") || "").toUpperCase();
     let country = countryCode && countryCode !== "XX" && countryCode !== "T1" ? countryName(countryCode) : "";
 
-    if (!country) {
-      try {
-        const geo = await fetch("https://ipapi.co/json/", {
-          headers: { "User-Agent": "bazzo-visitor-tracking/1.0" },
-        });
-        if (geo.ok) {
-          const data = await geo.json();
-          countryCode = String(data.country_code || "").toUpperCase();
-          country = String(data.country_name || "");
-        }
-      } catch {
-        // The hosting country header remains the primary source.
-      }
-    }
-
     // Device details and city sent by the website (shown to the shop owner in the admin Visitors page).
     const info = (body?.client_info && typeof body.client_info === "object" ? body.client_info : {}) as Record<string, unknown>;
     const clean = (value: unknown, max: number) =>
-      String(typeof value === "string" ? value : "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+      String(typeof value === "string" ? value : "").replace(/\p{Cc}/gu, " ").trim().slice(0, max);
     const city = clean(clean(info.location, 120).split(",")[0], 80);
     const deviceDetails = clean(info.device, 120);
     const placeParts = clean(info.location, 120).split(",").map((s) => s.trim());
@@ -83,6 +84,9 @@ if (clientCountry) {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
+    // Keeps the visitor list free of bot floods (many people share one IP on mobile networks, so this is generous).
+    if (await tooMany(supabase, `visit-ip:${ipOf(req)}`, 60, 3600)) return json({ ok: true, skipped: true });
+
     const baseRow = { country: country || "Unknown", country_code: countryCode, device, source };
     let { error: insertError } = await supabase.from("visitors").insert({
       ...baseRow,
@@ -96,7 +100,7 @@ if (clientCountry) {
     }
     if (insertError) {
       console.error("visitor insert failed:", insertError.message);
-      return json({ error: insertError.message }, 500);
+      return json({ error: "Could not record the visit." }, 500);
     }
 
     return json({ ok: true });

@@ -21,6 +21,22 @@ async function logBrevoError(stage: string, response: Response) {
   console.error(`Brevo ${stage} failed`, { status: response.status, details });
 }
 
+
+// Simple abuse protection: counts hits per key in the database (see rate_limit_hit). true = too many, block it.
+// Fails open: if the check itself breaks, real customers are never blocked.
+async function tooMany(supabase: ReturnType<typeof createClient>, key: string, max: number, windowSeconds: number): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc("rate_limit_hit", { p_key: key, p_max: max, p_window_seconds: windowSeconds });
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
+function ipOf(req: Request): string {
+  return (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim().slice(0, 64);
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 200, headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -36,6 +52,11 @@ Deno.serve(async (req: Request) => {
       Deno.env.get("SUPABASE_URL")!,
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
+
+    // Stops people using the form to send welcome emails to strangers.
+    if (await tooMany(supabase, `subscribe-ip:${ipOf(req)}`, 10, 3600)) {
+      return json({ error: "Too many attempts. Please try again later." }, 429);
+    }
 
     const { error: insertError } = await supabase
       .from("email_subscribers")

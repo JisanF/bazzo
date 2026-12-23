@@ -52,6 +52,22 @@ async function sendPhoto(token: string, chatId: string, bytes: Uint8Array, mime:
   return response.ok;
 }
 
+
+// Simple abuse protection: counts hits per key in the database (see rate_limit_hit). true = too many, block it.
+// Fails open: if the check itself breaks, real customers are never blocked.
+async function tooMany(supabase: ReturnType<typeof createClient>, key: string, max: number, windowSeconds: number): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc("rate_limit_hit", { p_key: key, p_max: max, p_window_seconds: windowSeconds });
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
+function ipOf(req: Request): string {
+  return (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim().slice(0, 64);
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 200, headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -59,7 +75,7 @@ Deno.serve(async (req: Request) => {
   try {
     const body = await req.json();
     const {
-      phone, address, district, note, items, subtotal, delivery_charge, total,
+      phone, address, district, note, items,
       payment_method, screenshot_base64, screenshot_mime, client_info,
     } = body ?? {};
     const payment = payment_method as PaymentMethod;
@@ -68,7 +84,7 @@ Deno.serve(async (req: Request) => {
       typeof phone !== "string" || !/^01[3-9]\d{8}$/.test(phone.replace(/[\s-]/g, "")) ||
       typeof address !== "string" || !address.trim() ||
       typeof district !== "string" || !district.trim() ||
-      !Array.isArray(items) || items.length === 0 ||
+      !Array.isArray(items) || items.length === 0 || items.length > 30 ||
       !["cod", "bkash", "nagad"].includes(payment)
     ) return json({ error: "Invalid order data" }, 400);
 
@@ -89,7 +105,7 @@ Deno.serve(async (req: Request) => {
     // Device and place the customer ordered from (shown to the shop owner in Telegram only).
     const info = (client_info && typeof client_info === "object" ? client_info : {}) as Record<string, unknown>;
     const field = (value: unknown, max: number) =>
-      String(typeof value === "string" ? value : "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
+      String(typeof value === "string" ? value : "").replace(/\p{Cc}/gu, " ").trim().slice(0, max);
     const serverIp = (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
     const clientIp = field(serverIp || info.ip, 64);
     const deviceLine = field(info.device, 120);
@@ -104,6 +120,11 @@ Deno.serve(async (req: Request) => {
     const cleanDistrict = district.trim().slice(0, 80);
 
     const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+
+    // Spam / fake-order protection. Generous on purpose: many Bangladeshi phones share one IP (carrier NAT).
+    if (await tooMany(supabase, `order-ip:${ipOf(req)}`, 40, 3600) || await tooMany(supabase, `order-phone:${cleanPhone}`, 6, 3600)) {
+      return json({ error: "Too many orders from this phone or network. Please try again in a little while, or contact us on WhatsApp." }, 429);
+    }
 
     // Run the account lookup and the product lookup at the same time to save a round trip.
     let accessToken = "";
@@ -141,6 +162,18 @@ Deno.serve(async (req: Request) => {
     const cleanDelivery = 0;
     const cleanTotal = cleanSubtotal + cleanDelivery;
 
+    // Take the stock first (atomic: it only succeeds if enough is really left), then save the order.
+    // This way two people can never buy the last item at the same moment.
+    const stockItems = cleanItems.map((item) => ({ id: item.id, quantity: item.quantity }));
+    const { data: deducted, error: deductError } = await supabase.rpc("deduct_product_stock", { p_items: stockItems });
+    if (deductError) {
+      console.error("deduct_product_stock failed", deductError.message);
+      return json({ error: "Could not place your order right now. Please try again." }, 500);
+    }
+    if (deducted === false) {
+      return json({ error: "Sorry, an item in your cart just ran out of stock. Please refresh your cart." }, 409);
+    }
+
     const { data, error } = await supabase.from("orders").insert({
       customer_name: "Online customer",
       phone: cleanPhone,
@@ -157,18 +190,11 @@ Deno.serve(async (req: Request) => {
       ...(userId ? { user_id: userId } : {}),
     }).select("order_code, created_at").single();
 
-    if (error) return json({ error: error.message }, 500);
-
-    // Reduce stock for every ordered product (stock was verified above).
-    try {
-      const { data: deducted, error: deductError } = await supabase.rpc("deduct_product_stock", {
-        p_items: cleanItems.map((item) => ({ id: item.id, quantity: item.quantity })),
-      });
-      if (deductError || deducted === false) {
-        console.error("deduct_product_stock failed", deductError?.message ?? "not enough stock", data.order_code);
-      }
-    } catch (stockError) {
-      console.error("deduct_product_stock threw", stockError);
+    if (error) {
+      console.error("order insert failed", error.message);
+      // give the stock back, the order was not saved
+      await supabase.rpc("restore_product_stock", { p_items: stockItems }).then(() => {}, () => {});
+      return json({ error: "Could not place your order right now. Please try again." }, 500);
     }
 
     const lines = cleanItems.map((item) => `${item.name} x${item.quantity} = ৳${item.price * item.quantity}`).join("\n");
@@ -205,11 +231,12 @@ Deno.serve(async (req: Request) => {
       }
     })();
     // EdgeRuntime.waitUntil keeps the background work alive after the response is sent.
-    // @ts-ignore EdgeRuntime is provided by the Supabase Edge Runtime
+    // @ts-expect-error EdgeRuntime is provided by the Supabase Edge Runtime
     if (typeof EdgeRuntime !== "undefined" && EdgeRuntime?.waitUntil) EdgeRuntime.waitUntil(notify);
 
     return json({ ok: true, order_code: data.order_code });
   } catch (error) {
-    return json({ error: error instanceof Error ? error.message : "Unknown error" }, 500);
+    console.error("create-order crashed", error);
+    return json({ error: "Could not place your order right now. Please try again." }, 500);
   }
 });

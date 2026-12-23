@@ -13,6 +13,29 @@ function json(body: unknown, status = 200) {
   });
 }
 
+
+// Simple abuse protection: counts hits per key in the database (see rate_limit_hit). true = too many, block it.
+// Fails open: if the check itself breaks, real customers are never blocked.
+async function tooMany(supabase: ReturnType<typeof createClient>, key: string, max: number, windowSeconds: number): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.rpc("rate_limit_hit", { p_key: key, p_max: max, p_window_seconds: windowSeconds });
+    return !error && data === true;
+  } catch {
+    return false;
+  }
+}
+
+function ipOf(req: Request): string {
+  return (req.headers.get("cf-connecting-ip") || req.headers.get("x-forwarded-for") || "unknown").split(",")[0].trim().slice(0, 64);
+}
+
+type StockLine = { id: string; quantity: number };
+function stockLines(items: unknown): StockLine[] {
+  return (Array.isArray(items) ? items : [])
+    .map((i) => ({ id: String((i as { id?: unknown })?.id ?? ""), quantity: Number((i as { quantity?: unknown })?.quantity ?? 0) }))
+    .filter((i) => i.id && i.quantity > 0);
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response(null, { status: 200, headers: corsHeaders });
 
@@ -31,6 +54,10 @@ Deno.serve(async (req: Request) => {
       const { email, password } = await req.json();
       if (typeof email !== "string" || typeof password !== "string" || !email || !password) {
         return json({ error: "Email and password required" }, 400);
+      }
+      // Brute-force protection: 8 tries per 15 minutes per network, and 20 per hour on the admin account.
+      if (await tooMany(supabase, `admin-login-ip:${ipOf(req)}`, 8, 900) || await tooMany(supabase, "admin-login-all", 20, 3600)) {
+        return json({ error: "Too many login attempts. Please wait 15 minutes and try again." }, 429);
       }
       const { data, error } = await supabase.rpc("admin_login", {
         p_email: email.trim().toLowerCase(),
@@ -64,8 +91,8 @@ Deno.serve(async (req: Request) => {
     // ---------------- change password ----------------
     if (req.method === "POST" && action === "change-password") {
       const { current_password, new_password } = await req.json();
-      if (typeof new_password !== "string" || new_password.length < 6) {
-        return json({ error: "New password must be at least 6 characters" }, 400);
+      if (typeof new_password !== "string" || new_password.length < 12) {
+        return json({ error: "New password must be at least 12 characters" }, 400);
       }
       const adminId = (session as unknown as { admins: { email: string } }).admins?.email;
       const email = typeof adminId === "string" ? adminId : null;
@@ -188,6 +215,20 @@ Deno.serve(async (req: Request) => {
         if (!id || !["pending", "confirmed", "shipped", "delivered", "cancelled"].includes(status)) {
           return json({ error: "Invalid order update" }, 400);
         }
+        const { data: before } = await supabase.from("orders").select("status, items").eq("id", id).maybeSingle();
+        if (!before) return json({ error: "Order not found" }, 404);
+        const wasRejected = before.status === "cancelled";
+        const nowRejected = status === "cancelled";
+        const lines = stockLines(before.items);
+        // Rejecting an order puts its items back in stock; un-rejecting takes them out again.
+        if (!wasRejected && nowRejected && lines.length) {
+          const { error: restoreErr } = await supabase.rpc("restore_product_stock", { p_items: lines });
+          if (restoreErr) return json({ error: "Could not return the stock. Order not changed." }, 500);
+        }
+        if (wasRejected && !nowRejected && lines.length) {
+          const { data: ok, error: takeErr } = await supabase.rpc("deduct_product_stock", { p_items: lines });
+          if (takeErr || ok === false) return json({ error: "Not enough stock to re-open this order." }, 409);
+        }
         const { data, error } = await supabase.from("orders").update({ status }).eq("id", id).select().single();
         if (error) return json({ error: error.message }, 400);
         return json({ order: data });
@@ -195,6 +236,11 @@ Deno.serve(async (req: Request) => {
       if (req.method === "DELETE") {
         const id = url.searchParams.get("id");
         if (!id) return json({ error: "Order id required" }, 400);
+        const { data: doomed } = await supabase.from("orders").select("status, items").eq("id", id).maybeSingle();
+        if (doomed && doomed.status !== "cancelled") {
+          const lines = stockLines(doomed.items);
+          if (lines.length) await supabase.rpc("restore_product_stock", { p_items: lines });
+        }
         const { error } = await supabase.from("orders").delete().eq("id", id);
         if (error) return json({ error: error.message }, 400);
         return json({ ok: true });
