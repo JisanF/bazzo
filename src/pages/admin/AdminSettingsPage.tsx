@@ -41,7 +41,7 @@ export function AdminSettingsPage() {
 
   const changePassword = async () => {
     setPwMsg(''); setPwErr('');
-    if (newPw.length < 6) return setPwErr('New password must be at least 6 characters');
+    if (newPw.length < 12) return setPwErr('New password must be at least 12 characters');
     setPwSaving(true);
     try {
       const d = await api('change-password', {
@@ -123,7 +123,7 @@ export function AdminSettingsPage() {
               />
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">New Password (min 6 chars)</span>
+              <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-neutral-500">New Password (min 12 chars)</span>
               <input
                 type="password" value={newPw} onChange={(e) => setNewPw(e.target.value)} dir="ltr"
                 className="w-full rounded-xl border-2 border-neutral-200 px-4 py-2.5 text-sm outline-none focus:border-flame-500"
