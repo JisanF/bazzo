@@ -22,9 +22,10 @@ export function Header() {
       requestAnimationFrame(() => {
         const y = Math.max(0, window.scrollY);
         const delta = y - lastY;
-        const typing = headerRef.current?.contains(document.activeElement) ?? false;
+        const el = document.activeElement as HTMLElement | null;
+        const typing = !!el && el.tagName === 'INPUT' && (headerRef.current?.contains(el) ?? false); // only a focused search box keeps it open (a tapped link/button keeps focus too, which used to block hiding)
         if (y < 80 || typing) setHidden(false);
-        else if (delta > 8) setHidden(true);
+        else if (delta > 8) { setHidden(true); setMenuOpen(false); }
         else if (delta < -8) setHidden(false);
         if (Math.abs(delta) > 8 || y < 80) lastY = y;
         ticking = false;
@@ -118,7 +119,7 @@ export function Header() {
   );
 
   return (
-    <header ref={headerRef} className={`sticky top-0 z-50 transition-transform duration-300 ease-out ${hidden && !menuOpen ? 'max-md:-translate-y-full' : ''} border-b border-orange-100/80 bg-white/65 shadow-[0_8px_30px_rgba(255,106,0,0.08)] backdrop-blur-2xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/60`}>
+    <header ref={headerRef} className={`sticky top-0 z-50 transition-transform duration-300 ease-out ${hidden ? 'max-md:-translate-y-full' : ''} border-b border-orange-100/80 bg-white/65 shadow-[0_8px_30px_rgba(255,106,0,0.08)] backdrop-blur-2xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/60`}>
       <div className="relative mx-auto flex max-w-8xl items-center gap-3 px-3 py-2.5 sm:gap-5 sm:px-4 sm:py-3">
         <Link to="/" className="shrink-0 transition-transform duration-300 hover:scale-105">
           <TextLogo />
