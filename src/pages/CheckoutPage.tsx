@@ -134,6 +134,30 @@ export function CheckoutPage() {
       .finally(() => setReading(false));
   };
 
+  // Save a "left checkout" draft once the customer has typed a real phone + address and stopped for a second.
+  // The server messages you on Telegram only if no order follows within 5 minutes.
+  useEffect(() => {
+    if (sent || placing) return;
+    const phone = form.phone.replace(/[\s-]/g, '');
+    if (!/^01[3-9]\d{8}$/.test(phone) || form.address.trim().length < 3 || cart.length === 0) return;
+    const timer = setTimeout(async () => {
+      try {
+        const info = await getClientInfo();
+        await fetch(`${FUNCTIONS_URL}/checkout-draft`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', apikey: supabaseAnonKey },
+          body: JSON.stringify({
+            phone, address: form.address, district: form.district,
+            items: cart.map((item) => ({ id: item.id, quantity: item.quantity })),
+            device: info.device, location: info.location,
+          }),
+          keepalive: true,
+        });
+      } catch { /* best effort, never bother the customer */ }
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [form.phone, form.address, form.district, cart, sent, placing]);
+
   const formRef = useRef<HTMLFormElement>(null);
 
   // Called when the black circle reaches the end. Returns false to snap it back.

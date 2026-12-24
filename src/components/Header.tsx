@@ -10,6 +10,29 @@ export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const [hidden, setHidden] = useState(false); // phone only: slides away while scrolling down, back on scroll up
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = Math.max(0, window.scrollY);
+        const delta = y - lastY;
+        const typing = headerRef.current?.contains(document.activeElement) ?? false;
+        if (y < 80 || typing) setHidden(false);
+        else if (delta > 8) setHidden(true);
+        else if (delta < -8) setHidden(false);
+        if (Math.abs(delta) > 8 || y < 80) lastY = y;
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const submitSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -95,7 +118,7 @@ export function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-orange-100/80 bg-white/65 shadow-[0_8px_30px_rgba(255,106,0,0.08)] backdrop-blur-2xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/60">
+    <header ref={headerRef} className={`sticky top-0 z-50 transition-transform duration-300 ease-out ${hidden && !menuOpen ? 'max-md:-translate-y-full' : ''} border-b border-orange-100/80 bg-white/65 shadow-[0_8px_30px_rgba(255,106,0,0.08)] backdrop-blur-2xl backdrop-saturate-150 supports-[backdrop-filter]:bg-white/60`}>
       <div className="relative mx-auto flex max-w-8xl items-center gap-3 px-3 py-2.5 sm:gap-5 sm:px-4 sm:py-3">
         <Link to="/" className="shrink-0 transition-transform duration-300 hover:scale-105">
           <TextLogo />
