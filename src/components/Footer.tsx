@@ -96,14 +96,6 @@ export function Footer() {
               <li key={link.to}><Link to={link.to} className="text-sm text-neutral-600 transition hover:text-flame-600">{tr(link.key)}</Link></li>
             ))}
           </ul>
-          <a
-            href="/Bazzo.apk"
-            download="Bazzo.apk"
-            className="mt-5 inline-flex items-center gap-2 rounded-full bg-gradient-flame px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-orange-200 transition hover:scale-[1.03] active:scale-95"
-          >
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" /></svg>
-            Download Android App
-          </a>
           <div className="mt-8">
             <Reveal variant="right">
             <div className="mailcard" onMouseMove={spotlight}>
