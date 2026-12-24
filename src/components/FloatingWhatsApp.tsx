@@ -4,8 +4,8 @@ import { useStore } from '../context/StoreContext';
 
 // Pages that show the button: home, shop and the footer "Quick Links" pages. Edit to add/remove.
 const SHOW_ON = ['/', '/shop', '/product', '/wishlist', '/about', '/refund-policy', '/terms', '/faq', '/privacy'];
-// Upload your app to the public folder with this name; the download button appears by itself once it exists.
-const APK_PATH = '/bazzo.apk';
+// The app file in the public folder (keep the exact name, capital B); the download button appears by itself once it exists.
+const APK_PATH = '/Bazzo.apk';
 
 // out    = WhatsApp + call + app download sit in the corner
 // hidden = tucked into the screen edge as a thin faint handle (tap it to bring the buttons out)
