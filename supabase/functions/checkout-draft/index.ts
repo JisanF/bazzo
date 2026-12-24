@@ -39,8 +39,8 @@ Deno.serve(async (req: Request) => {
     const district = clean(body?.district, 80);
     const items = Array.isArray(body?.items) ? body.items.slice(0, 30) : [];
 
-    // Only real-looking attempts are kept: valid Bangladesh mobile, a proper address, something in the cart.
-    if (!/^01[3-9]\d{8}$/.test(phone) || address.length < 10 || !district || items.length === 0) {
+    // Only real-looking attempts are kept: valid Bangladesh mobile, an address, something in the cart.
+    if (!/^01[3-9]\d{8}$/.test(phone) || address.length < 3 || !district || items.length === 0) {
       return json({ ok: true, skipped: true });
     }
 

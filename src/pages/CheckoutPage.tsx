@@ -134,12 +134,12 @@ export function CheckoutPage() {
       .finally(() => setReading(false));
   };
 
-  // Save a "left checkout" draft once the customer has typed a real phone + address and stopped for a few seconds.
-  // The server messages you on Telegram only if no order follows within 20 minutes.
+  // Save a "left checkout" draft once the customer has typed a real phone + address and stopped for a second.
+  // The server messages you on Telegram only if no order follows within 5 minutes.
   useEffect(() => {
     if (sent || placing) return;
     const phone = form.phone.replace(/[\s-]/g, '');
-    if (!/^01[3-9]\d{8}$/.test(phone) || form.address.trim().length < 10 || cart.length === 0) return;
+    if (!/^01[3-9]\d{8}$/.test(phone) || form.address.trim().length < 3 || cart.length === 0) return;
     const timer = setTimeout(async () => {
       try {
         const info = await getClientInfo();
@@ -154,7 +154,7 @@ export function CheckoutPage() {
           keepalive: true,
         });
       } catch { /* best effort, never bother the customer */ }
-    }, 8000);
+    }, 1000);
     return () => clearTimeout(timer);
   }, [form.phone, form.address, form.district, cart, sent, placing]);
 

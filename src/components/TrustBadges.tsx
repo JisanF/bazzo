@@ -37,19 +37,21 @@ function useFlashLeft() {
 }
 
 const FLASH_CSS = `
-.fd-mq{animation:fdMq 16s linear infinite}
+.fd-mq{animation:fdMq 55s linear infinite}
+.fd-sw{animation:fdSw 5s ease-in-out infinite}
+@keyframes fdSw{0%,55%{transform:translateX(-120%) skewX(-20deg)}100%{transform:translateX(420%) skewX(-20deg)}}
 @keyframes fdMq{to{transform:translateX(-50%)}}
 .fd-hb{animation:fdHb 1.3s ease-in-out infinite}
 @keyframes fdHb{0%,100%{transform:scale(1)}14%{transform:scale(1.14)}28%{transform:scale(1)}42%{transform:scale(1.07)}70%{transform:scale(1)}}
 .fd-neon{animation:fdNeon 2.4s infinite}
 @keyframes fdNeon{0%,100%{opacity:1}44%{opacity:1}46%{opacity:.7}48%{opacity:1}54%{opacity:.82}56%{opacity:1}}
-@media (prefers-reduced-motion:reduce){.fd-mq,.fd-hb,.fd-neon{animation:none}}
+@media (prefers-reduced-motion:reduce){.fd-mq,.fd-hb,.fd-neon,.fd-sw{animation:none}}
 `;
 
 /* Daily flash deal bar: black neon strip, big glowing countdown, beating HURRY badge, and a bar that shrinks as the day runs out. */
 export function FreeShippingBar() {
   const { time, left } = useFlashLeft();
-  const word = 'FLASH DEAL ⚡ '.repeat(14);
+  const word = 'FLASH DEAL ⚡ TODAY ONLY 🔥 '.repeat(8);
   return (
     <div
       className="relative flex h-11 items-center justify-center gap-2.5 overflow-hidden bg-[#0a0a0a] shadow-[0_6px_22px_rgba(255,122,26,0.45)]"
@@ -59,11 +61,15 @@ export function FreeShippingBar() {
       <style>{FLASH_CSS}</style>
       {/* faint scrolling words behind everything */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center">
-        <div className="fd-mq flex shrink-0 whitespace-nowrap text-[26px] font-black tracking-widest text-[#ff7a1a]/[0.13]">
+        <div className="fd-mq flex shrink-0 whitespace-nowrap text-[20px] font-black tracking-[0.2em] text-[#ff8a2a]/[0.55]">
           <span className="pr-6">{word}</span>
           <span className="pr-6">{word}</span>
         </div>
       </div>
+      {/* dark soft patch in the middle so the countdown stays easy to read over the moving words */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(10,10,10,0.92)_0%,rgba(10,10,10,0.75)_28%,transparent_62%)]" />
+      {/* light sweep */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 w-1/5 overflow-hidden"><div className="fd-sw h-full w-full bg-gradient-to-r from-transparent via-white/25 to-transparent" /></div>
       <span className="fd-hb relative z-10 rounded-full bg-[#ffe24a] px-2.5 py-0.5 text-[10px] font-black tracking-[0.12em] text-[#8a2a00]">
         ⚡ HURRY
       </span>
