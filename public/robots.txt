@@ -3,5 +3,10 @@ Allow: /
 Disallow: /admin
 Disallow: /checkout
 Disallow: /cart
+Disallow: /track
+Disallow: /wishlist
+Disallow: /orders
+Disallow: /loading
+Disallow: /api/
 
 Sitemap: https://bazzo.new.tg/sitemap.xml
