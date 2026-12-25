@@ -1,5 +1,6 @@
 import { Component, lazy, Suspense, useEffect, useLayoutEffect, useState, type ErrorInfo, type ReactNode } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { applyMeta } from './lib/seo';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { supabaseConfigError } from './lib/supabase';
 import { VisitorTracker } from './components/VisitorTracker';
@@ -116,6 +117,8 @@ function MaintenanceScreen() {
 function StorefrontLayout() {
   const { pathname } = useLocation();
   const { settings } = useStore();
+  // product pages set their own title/description (see ProductDetailPage)
+  useEffect(() => { if (!pathname.startsWith('/product/')) applyMeta(pathname); }, [pathname]);
   if (settings.maintenance_mode) return <MaintenanceScreen />;
   return (
     <>

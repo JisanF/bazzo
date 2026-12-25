@@ -6,6 +6,7 @@ import { Reveal } from '../components/Reveal';
 import { RichDescription } from '../components/RichDescription';
 import { formatTaka, computeDiscount } from '../lib/constants';
 import { recordProductView, relatedFor } from '../lib/recommend';
+import { applyMeta } from '../lib/seo';
 import { mediaKind, embedUrl, isHttpUrl } from '../lib/media';
 import { GlowButton, GLOW } from '../components/GlowButton';
 import {
@@ -30,6 +31,17 @@ export function ProductDetailPage() {
   }, [product]);
 
   useEffect(() => { setQty(1); setImgIdx(0); }, [slug]);
+
+  useEffect(() => {
+    if (!product) return;
+    const text = String(product.description || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    applyMeta(`/product/${product.slug}`, {
+      title: `${product.name} - ${formatTaka(product.price)} | Bazzo`,
+      description: (text.length > 155 ? text.slice(0, 154) + '…' : text) || `Buy ${product.name} online at Bazzo. Cash on delivery all over Bangladesh.`,
+      image: product.images?.[0] ? new URL(product.images[0], window.location.origin).toString() : undefined,
+      type: 'product',
+    });
+  }, [product]);
 
   if (loading) {
     return (
